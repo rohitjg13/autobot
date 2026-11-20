@@ -31,11 +31,10 @@ Measured 2026-11-17 with the `pinprobe` sketch (wheels lifted, motor driver powe
 
 ## Track width (skid steer)
 
-- Measured wheel spacing 0.22 m; **effective track ~0.43 m** (spin_cal.py, gyro, 2026-11-21: CCW and CW agree within 1%).
-  Skid steer needs ~2x the measured spacing. For diffdrive_controller: `wheel_separation: 0.43`.
-- Measured with front-left stalled on the floor (it spins when lifted), so computed from rear-left travel only.
-  With the firmware's FL+RL average the same runs give 0.325 m. Re-run `spin_cal.py 1 6` and `spin_cal.py 1 -6`
-  once FL drives on the floor.
+- Measured wheel spacing 0.22 m; **effective track 0.30 m** (spin_cal.py with gyro, all 4 wheels driving, 2026-11-21).
+  6 spins, alternating CCW/CW: 0.300 0.230 0.290 0.315 0.302 0.320 (median 0.301; the 0.230 is an outlier).
+  For diffdrive_controller: `wheel_separation: 0.30`. Re-run if the floor or the tyres change (carpet ≠ tile).
+- Front-left motor is weak under load (stalled on the floor until its wires were redone; still ~half rear-left's speed).
 
 ## Firmware (`firmware/ROSArduinoBridge`, on the Nano)
 
