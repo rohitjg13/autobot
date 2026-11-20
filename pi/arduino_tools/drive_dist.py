@@ -5,7 +5,8 @@ Distance = mean of the wheels that count (a dead encoder reading 0 is ignored).
 6.283 mm per count (80 mm wheel, 40 counts/turn). Safety stop after 6 s."""
 import sys, time, serial
 MM_PER_COUNT = 3.14159 * 80 / 40
-cm, pwm = float(sys.argv[1]), int(sys.argv[2]) if len(sys.argv) > 2 else 170
+cm, pwm = float(sys.argv[1]), int(sys.argv[2]) if len(sys.argv) > 2 else 155
+RAMP_S = 0.8   # soft start: motor inrush browned out the Pi (2026-11-20); drop when the 5V/5A supply is in
 target = abs(cm) * 10 / MM_PER_COUNT
 sgn = 1 if cm > 0 else -1
 s = serial.Serial("/dev/ttyUSB0", 57600, timeout=1)
@@ -14,7 +15,8 @@ def cmd(c): s.write((c + "\r").encode()); return s.readline().decode().strip()
 cmd("r"); t0 = time.time()
 try:
     while time.time() - t0 < 6:
-        cmd(f"o {sgn*pwm} {sgn*pwm}")
+        p = int(min(pwm, 120 + (pwm - 120) * (time.time() - t0) / RAMP_S))
+        cmd(f"o {sgn*p} {sgn*p}")
         w = [abs(int(x)) for x in cmd("E").split()]
         live = [x for x in w if x] or [0]
         if sum(live) / len(live) >= target: break
