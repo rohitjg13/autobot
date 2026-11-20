@@ -47,7 +47,8 @@ Serial 57600, commands end with CR:
 - Motors don't turn below ~PWM 120–140, so the PID output is mapped to start at `minPwm` (default 140).
 - Usable speed: ~40–90 encoder edges/s per side; slower is stop-start.
 - Gains 100:0:0:50, minPwm 140 (tuned 2026-11-21, wheels lifted, all 4 encoders; `RR_ENCODER_FITTED 1`).
-  Open loop at PWM 160, lifted: FL 87, FR 87, RL 65 (weak motor), RR 97 edges/s. Slow speeds (<50/s) still stutter on the left.
+  Open loop at PWM 160, lifted (after re-tightening left motor + FL encoder wires): FL ~75, FR ~93, RL ~79, RR ~100 edges/s.
+  If a wheel reads 0 or swings a lot, check its encoder jumper wires first (FL was intermittent).
 - Uploads from the Pi sometimes need several tries (flaky auto-reset); pressing reset as the upload starts helps.
 
 ## Test tools (on the Pi, `~/arduino/`)
