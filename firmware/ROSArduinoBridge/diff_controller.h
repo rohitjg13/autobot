@@ -33,9 +33,10 @@ SetPointInfo;
 SetPointInfo leftPID, rightPID;
 
 /* PID Parameters */
-/* Autobot: provisional tuning at 10 Hz (step tests 2026-11-17, rear-right encoder not fitted).
-   Re-tune once the RR disc is fitted (RR_ENCODER_FITTED 1): pi/arduino_tools/pid_test.py */
-int Kp = 60;
+/* Autobot: tuned at 10 Hz with all 4 encoders, wheels lifted (2026-11-21, pi/arduino_tools/pid_test.py).
+   Mean within 4% of target at 40/60/90 edges/s. Below ~50 edges/s the left side still stutters:
+   weak rear-left motor + deadband, a hardware limit, not a gain problem. Re-check on the floor. */
+int Kp = 100;
 int Kd = 0;
 int Ki = 0;
 int Ko = 50;

@@ -36,7 +36,7 @@ Serial 57600, commands end with CR:
 
 | Cmd | Does |
 |-----|------|
-| `e` | left/right encoder counts (left = avg FL+RL, right = FR until RR disc fitted) |
+| `e` | left/right encoder counts (left = avg FL+RL, right = avg FR+RR) |
 | `E` | all four wheels: FL FR RL RR |
 | `r` | reset encoders |
 | `o L R` | raw power -255..255 per side |
@@ -46,8 +46,8 @@ Serial 57600, commands end with CR:
 - Motors auto-stop 2 s after the last `o`/`m` command.
 - Motors don't turn below ~PWM 120–140, so the PID output is mapped to start at `minPwm` (default 140).
 - Usable speed: ~40–90 encoder edges/s per side; slower is stop-start.
-- Provisional gains 60:0:0:50 (10 Hz loop). **TODO when the RR disc arrives:** set
-  `RR_ENCODER_FITTED 1` in encoder_driver.h, re-upload, re-tune with `pi/arduino_tools/pid_test.py`.
+- Gains 100:0:0:50, minPwm 140 (tuned 2026-11-21, wheels lifted, all 4 encoders; `RR_ENCODER_FITTED 1`).
+  Open loop at PWM 160, lifted: FL 87, FR 87, RL 65 (weak motor), RR 97 edges/s. Slow speeds (<50/s) still stutter on the left.
 - Uploads from the Pi sometimes need several tries (flaky auto-reset); pressing reset as the upload starts helps.
 
 ## Test tools (on the Pi, `~/arduino/`)
