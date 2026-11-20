@@ -5,7 +5,22 @@ ponytail: raw accel/gyro only, no orientation; add imu_filter_madgwick if you ne
 """
 import struct, sys, math
 
-ADDR, BUS = 0x68, 1
+BUS = 1
+ADDRS = (0x68, 0x69)                        # 0x69 when the board's AD0 pin is high
+
+def open_imu():
+    """Find the MPU on the bus, wake it; returns (bus, addr)."""
+    from smbus2 import SMBus
+    bus = SMBus(BUS)
+    for addr in ADDRS:
+        try:
+            bus.read_byte_data(addr, 0x75)
+        except OSError:
+            continue
+        bus.write_byte_data(addr, 0x6B, 0x01)    # wake, PLL clock
+        bus.write_byte_data(addr, 0x1A, 0x03)    # DLPF ~41 Hz
+        return bus, addr
+    raise OSError(f"no MPU at {[hex(a) for a in ADDRS]} on I2C bus {BUS}")
 ACC_LSB, GYR_LSB = 16384.0, 131.0          # default ranges: +-2g, +-250 dps
 G = 9.80665
 # calibration knobs: still-sensor 10 s average, 2026-11-20 (gyro rad/s, accel m/s^2)
@@ -24,14 +39,7 @@ def main():
     import rclpy
     from rclpy.node import Node
     from sensor_msgs.msg import Imu
-    from smbus2 import SMBus
-
-    bus = SMBus(BUS)
-    who = bus.read_byte_data(ADDR, 0x75)
-    if who not in (0x70, 0x71, 0x73, 0x68):
-        print(f'warning: WHO_AM_I=0x{who:02x}, not an MPU6500?')
-    bus.write_byte_data(ADDR, 0x6B, 0x01)    # wake, PLL clock
-    bus.write_byte_data(ADDR, 0x1A, 0x03)    # DLPF ~41 Hz
+    bus, ADDR = open_imu()
 
     rclpy.init()
     node = Node('mpu6500')
