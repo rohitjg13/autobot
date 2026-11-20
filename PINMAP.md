@@ -29,6 +29,14 @@ Measured 2026-11-17 with the `pinprobe` sketch (wheels lifted, motor driver powe
   Wheels 80 mm diameter: **6.283 mm per count** (pi*80/40). diffdrive_arduino: `enc_counts_per_rev: 40`, wheel radius 0.040.
 - RR disc printed in white filament didn't count (white PLA lets the IR through); blackened 2026-11-21, now 208/5 turns like the others.
 
+## Track width (skid steer)
+
+- Measured wheel spacing 0.22 m; **effective track ~0.43 m** (spin_cal.py, gyro, 2026-11-21: CCW and CW agree within 1%).
+  Skid steer needs ~2x the measured spacing. For diffdrive_controller: `wheel_separation: 0.43`.
+- Measured with front-left stalled on the floor (it spins when lifted), so computed from rear-left travel only.
+  With the firmware's FL+RL average the same runs give 0.325 m. Re-run `spin_cal.py 1 6` and `spin_cal.py 1 -6`
+  once FL drives on the floor.
+
 ## Firmware (`firmware/ROSArduinoBridge`, on the Nano)
 
 Modified ros_arduino_bridge, so it works with ROS 2 `diffdrive_arduino` (set its loop_rate to 10).
