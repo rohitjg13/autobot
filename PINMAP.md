@@ -1,0 +1,57 @@
+# Autobot – Arduino Nano pin map
+
+Measured 2026-11-17 with the `pinprobe` sketch (wheels lifted, motor driver powered).
+
+## Motors (L298N-style driver, 2 channels, 2 motors in parallel per side)
+
+| Side  | Enable / speed (PWM) | Forward          | Backward         |
+|-------|----------------------|------------------|------------------|
+| Left  | D10                  | D11 HIGH, D12 LOW | D11 LOW, D12 HIGH |
+| Right | D5                   | D6 HIGH, D7 LOW   | D6 LOW, D7 HIGH   |
+
+- Enable pin LOW = side off (coast). Both direction pins equal = brake.
+- Forward and backward both confirmed by eye on both sides.
+- Front + rear wheels on each side move together; they can't be driven separately.
+- D8, D9: not connected to anything that moves.
+
+## Encoders (optical, single channel – count only, no direction)
+
+| Wheel       | Pin | Notes                                      |
+|-------------|-----|--------------------------------------------|
+| Front-left  | D13 | Works (D13's on-board LED doesn't stop it)  |
+| Front-right | D3  |                                            |
+| Rear-left   | D4  |                                            |
+| Rear-right  | D2  | Wired, but encoder disc missing (replacement on order) |
+
+- Encoders are powered from the motor driver: with the driver off, they read as floating (50 Hz hum).
+- Direction must come from the commanded motor direction, since the encoders can't tell.
+- 20-slot discs, both edges counted: **40 counts per wheel turn** (hand check 2026-11-20: 42-44/turn, i.e. a slight over-turn).
+  Wheels 80 mm diameter: **6.283 mm per count** (pi*80/40). diffdrive_arduino: `enc_counts_per_rev: 40`, wheel radius 0.040.
+- RR disc printed in white filament didn't count (white PLA lets the IR through); blacken it.
+
+## Firmware (`firmware/ROSArduinoBridge`, on the Nano)
+
+Modified ros_arduino_bridge, so it works with ROS 2 `diffdrive_arduino` (set its loop_rate to 10).
+Serial 57600, commands end with CR:
+
+| Cmd | Does |
+|-----|------|
+| `e` | left/right encoder counts (left = avg FL+RL, right = FR until RR disc fitted) |
+| `E` | all four wheels: FL FR RL RR |
+| `r` | reset encoders |
+| `o L R` | raw power -255..255 per side |
+| `m L R` | target speed, encoder ticks per 0.1 s frame |
+| `u Kp:Kd:Ki:Ko[:minPwm]` | PID gains (+ optional minimum PWM) |
+
+- Motors auto-stop 2 s after the last `o`/`m` command.
+- Motors don't turn below ~PWM 120–140, so the PID output is mapped to start at `minPwm` (default 140).
+- Usable speed: ~40–90 encoder edges/s per side; slower is stop-start.
+- Provisional gains 60:0:0:50 (10 Hz loop). **TODO when the RR disc arrives:** set
+  `RR_ENCODER_FITTED 1` in encoder_driver.h, re-upload, re-tune with `pi/arduino_tools/pid_test.py`.
+- Uploads from the Pi sometimes need several tries (flaky auto-reset); pressing reset as the upload starts helps.
+
+## Test tools (on the Pi, `~/arduino/`)
+
+- Nano runs `pinprobe` (serial 115200): set pins and count encoder edges, no re-upload needed.
+- `step.py <d8|d9|left|right|"pin=val ...">` runs one 2-second step, then stops.
+- `probe.py monitor <s>` reads all pins passively.
