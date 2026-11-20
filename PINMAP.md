@@ -27,7 +27,7 @@ Measured 2026-11-17 with the `pinprobe` sketch (wheels lifted, motor driver powe
 - Direction must come from the commanded motor direction, since the encoders can't tell.
 - 20-slot discs, both edges counted: **40 counts per wheel turn** (hand check 2026-11-20: 42-44/turn, i.e. a slight over-turn).
   Wheels 80 mm diameter: **6.283 mm per count** (pi*80/40). diffdrive_arduino: `enc_counts_per_rev: 40`, wheel radius 0.040.
-- RR disc printed in white filament didn't count (white PLA lets the IR through); blacken it.
+- RR disc printed in white filament didn't count (white PLA lets the IR through); blackened 2026-11-21, now 208/5 turns like the others.
 
 ## Firmware (`firmware/ROSArduinoBridge`, on the Nano)
 
