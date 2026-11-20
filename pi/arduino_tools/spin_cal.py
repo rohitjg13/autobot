@@ -14,15 +14,19 @@ M_PER_COUNT = math.pi * 0.080 / 40
 target = turns * math.pi * track / M_PER_COUNT          # counts per side for `turns` at the measured track
 
 yaw, stop = 0.0, False
+ready = threading.Event()
 try:
     bus, ADDR = open_imu()
 except OSError:
     bus = None; print("no IMU: tell me by eye how far it turned")
 def imu():
     global yaw
+    n = 100                                   # re-zero gyro z (bias drifts per power-up), robot still
+    bz = sum(convert(bus.read_i2c_block_data(ADDR, 0x3B, 14))[1][2] for _ in range(n)) / n
+    ready.set()
     t = time.time()
     while not stop:
-        gz = convert(bus.read_i2c_block_data(ADDR, 0x3B, 14))[1][2]
+        gz = convert(bus.read_i2c_block_data(ADDR, 0x3B, 14))[1][2] - bz
         now = time.time(); yaw += gz * (now - t); t = now
         time.sleep(0.004)
 
@@ -30,7 +34,7 @@ s = serial.Serial("/dev/ttyUSB0", 57600, timeout=1)
 time.sleep(2.5); s.reset_input_buffer()
 def cmd(c): s.write((c + "\r").encode()); return s.readline().decode().strip()
 cmd("r")
-th = threading.Thread(target=imu if bus else lambda: None); th.start()
+th = threading.Thread(target=imu if bus else ready.set); th.start(); ready.wait()
 t0 = time.time()
 try:
     while time.time() - t0 < 20:
