@@ -45,12 +45,18 @@ so the 4 GB Pi doesn't run out of memory). Without `--build` it only copies.
 
 ## 3. First time only: install the Pi's extra packages
 
-Follow the "first-time setup" part of `pi/README.md` (apt packages such as robot_localization).
-Then run step 2 again.
+```bash
+ssh -t rohitjg@172.20.10.4 'sudo apt install -y ros-jazzy-ros2-control ros-jazzy-ros2-controllers ros-jazzy-xacro ros-jazzy-robot-state-publisher ros-jazzy-robot-localization libserial-dev ros-jazzy-teleop-twist-keyboard'
+```
+Then run step 2 again. (Same list as `pi/README.md`.)
 
 ## 4. Start the robot (Pi)
 
-Follow `pi/README.md` to launch the robot drivers. Leave that Pi terminal open.
+```bash
+ssh rohitjg@172.20.10.4
+ros2 launch autobot_bringup robot.launch.py      # add camera:=true for the camera
+```
+Leave that Pi terminal open. Ctrl-C stops everything.
 
 ## 5. Check the Pi from the Mac
 
