@@ -1,0 +1,99 @@
+<?xml version="1.0"?>
+<!-- Autobot: 4-wheel skid steer, modelled as diff drive (one joint per side).
+     base_link sits on the floor under the chassis centre. Boxes/cylinders only. -->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="autobot">
+
+  <!-- Nano serial link (see PINMAP.md) -->
+  <xacro:arg name="device" default="/dev/serial/by-id/usb-1a86_USB_Serial-if00-port0"/>
+
+  <!-- CALIBRATION: 20-slot disc, both edges = 40 counts per wheel turn (PINMAP.md). Re-check after the motor swap. -->
+  <xacro:property name="enc_counts_per_rev" value="40"/>
+  <!-- Firmware PID_RATE (ROSArduinoBridge.ino); `m` speeds are counts per 1/loop_rate s. Must match the firmware. -->
+  <xacro:property name="loop_rate" value="10"/>
+
+  <!-- Geometry for visuals/TF only. Odometry uses wheel_radius/wheel_separation in autobot_bringup/config/controllers.yaml. -->
+  <xacro:property name="wheel_r" value="0.040"/>
+  <xacro:property name="wheel_w" value="0.025"/>
+  <xacro:property name="track" value="0.22"/>          <!-- physical spacing, wheel centre to centre -->
+  <xacro:property name="chassis_l" value="0.25"/>      <!-- MEASURE -->
+  <xacro:property name="chassis_w" value="0.17"/>      <!-- MEASURE -->
+  <xacro:property name="chassis_h" value="0.06"/>      <!-- MEASURE -->
+
+  <!-- MEASURE: sensor mounts relative to base_link (floor, chassis centre), metres / radians. Placeholders! -->
+  <xacro:property name="lidar_x" value="0.0"/>
+  <xacro:property name="lidar_z" value="0.15"/>
+  <xacro:property name="lidar_yaw" value="0.0"/>       <!-- X2 cable side faces back when yaw = 0 -->
+  <xacro:property name="imu_x" value="0.0"/>
+  <xacro:property name="imu_z" value="0.08"/>
+  <xacro:property name="camera_x" value="0.12"/>
+  <xacro:property name="camera_z" value="0.10"/>
+
+  <link name="base_link"/>
+
+  <link name="chassis">
+    <visual>
+      <geometry><box size="${chassis_l} ${chassis_w} ${chassis_h}"/></geometry>
+    </visual>
+  </link>
+  <joint name="chassis_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="chassis"/>
+    <origin xyz="0 0 ${wheel_r + chassis_h / 2}"/>
+  </joint>
+
+  <xacro:macro name="wheel" params="side y">
+    <link name="${side}_wheel">
+      <visual>
+        <origin rpy="${-pi / 2} 0 0"/>
+        <geometry><cylinder radius="${wheel_r}" length="${wheel_w}"/></geometry>
+      </visual>
+    </link>
+    <!-- ponytail: front+rear wheels of a side share one motor pair, so one joint per side -->
+    <joint name="${side}_wheel_joint" type="continuous">
+      <parent link="base_link"/>
+      <child link="${side}_wheel"/>
+      <origin xyz="0 ${y} ${wheel_r}"/>
+      <axis xyz="0 1 0"/>
+    </joint>
+  </xacro:macro>
+  <xacro:wheel side="left" y="${track / 2}"/>
+  <xacro:wheel side="right" y="${-track / 2}"/>
+
+  <xacro:macro name="sensor" params="name x z yaw:=0">
+    <link name="${name}"/>
+    <joint name="${name}_joint" type="fixed">
+      <parent link="base_link"/>
+      <child link="${name}"/>
+      <origin xyz="${x} 0 ${z}" rpy="0 0 ${yaw}"/>
+    </joint>
+  </xacro:macro>
+  <xacro:sensor name="laser_frame" x="${lidar_x}" z="${lidar_z}" yaw="${lidar_yaw}"/>
+  <xacro:sensor name="imu_link" x="${imu_x}" z="${imu_z}"/>
+  <!-- ponytail: camera_ros stamps images with camera_link, no separate optical frame; add camera_optical_frame when doing vision geometry -->
+  <xacro:sensor name="camera_link" x="${camera_x}" z="${camera_z}"/>
+
+  <ros2_control name="autobot_base" type="system">
+    <hardware>
+      <plugin>diffdrive_arduino/DiffDriveArduinoHardware</plugin>
+      <param name="left_wheel_name">left_wheel_joint</param>
+      <param name="right_wheel_name">right_wheel_joint</param>
+      <param name="loop_rate">${loop_rate}</param>
+      <param name="device">$(arg device)</param>
+      <param name="baud_rate">57600</param>
+      <!-- blocks the control loop on a missed reply, so keep it well under the 33 ms cycle x a few -->
+      <param name="timeout_ms">100</param>
+      <param name="enc_counts_per_rev">${enc_counts_per_rev}</param>
+      <!-- no pid_* params: keep the gains tuned in the firmware (PINMAP.md) -->
+    </hardware>
+    <joint name="left_wheel_joint">
+      <command_interface name="velocity"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="right_wheel_joint">
+      <command_interface name="velocity"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+  </ros2_control>
+</robot>
