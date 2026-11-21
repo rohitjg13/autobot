@@ -28,6 +28,8 @@ namespace diffdrive_arduino
 hardware_interface::CallbackReturn DiffDriveArduinoHardware::on_init(
   const hardware_interface::HardwareInfo & info)
 {
+  // ponytail: deprecated HardwareInfo on_init kept on purpose: it builds on every Jazzy
+  // hardware_interface (the Params overload only exists in newer 4.x releases).
   if (
     hardware_interface::SystemInterface::on_init(info) !=
     hardware_interface::CallbackReturn::SUCCESS)
@@ -227,8 +229,10 @@ hardware_interface::return_type diffdrive_arduino ::DiffDriveArduinoHardware::wr
     return hardware_interface::return_type::ERROR;
   }
 
-  int motor_l_counts_per_loop = wheel_l_.cmd / wheel_l_.rads_per_count / cfg_.loop_rate;
-  int motor_r_counts_per_loop = wheel_r_.cmd / wheel_r_.rads_per_count / cfg_.loop_rate;
+  // autobot: round, don't truncate. At 40 counts/rev, 10 Hz a frame count is ~0.063 m/s,
+  // so truncation lost up to a quarter of the commanded speed.
+  int motor_l_counts_per_loop = std::lround(wheel_l_.cmd / wheel_l_.rads_per_count / cfg_.loop_rate);
+  int motor_r_counts_per_loop = std::lround(wheel_r_.cmd / wheel_r_.rads_per_count / cfg_.loop_rate);
   comms_.set_motor_values(motor_l_counts_per_loop, motor_r_counts_per_loop);
   return hardware_interface::return_type::OK;
 }

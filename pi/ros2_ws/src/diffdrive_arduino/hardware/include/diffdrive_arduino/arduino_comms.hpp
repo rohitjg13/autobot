@@ -6,6 +6,8 @@
 // #include <cstdlib>
 #include <libserial/SerialPort.h>
 #include <iostream>
+#include <chrono>
+#include <thread>
 
 
 LibSerial::BaudRate convert_baud_rate(int baud_rate)
@@ -41,6 +43,8 @@ public:
     timeout_ms_ = timeout_ms;
     serial_conn_.Open(serial_device);
     serial_conn_.SetBaudRate(convert_baud_rate(baud_rate));
+    // autobot: opening the port resets the Nano; wait out its bootloader before talking to it.
+    std::this_thread::sleep_for(std::chrono::seconds(2));
   }
 
   void disconnect()
@@ -90,6 +94,8 @@ public:
 
     std::string delimiter = " ";
     size_t del_pos = response.find(delimiter);
+    // autobot: on timeout/garbage keep the last counts; atoi("") = 0 would make odom jump.
+    if (del_pos == std::string::npos) return;
     std::string token_1 = response.substr(0, del_pos);
     std::string token_2 = response.substr(del_pos + delimiter.length());
 
