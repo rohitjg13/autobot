@@ -28,6 +28,9 @@ GYRO_BIAS = (-0.03360, -0.02656, 0.00934)
 # ponytail: x/y bias assumes level mounting (tilt reads as offset); z = mean - G.
 # single-orientation cal can't separate z scale from offset; do 6-position cal if it matters.
 ACC_BIAS = (0.44574, -0.37778, 1.32651)
+# gyro noise variance (rad/s)^2 for the EKF; 0 would make robot_localization trust the gyro absolutely.
+# ponytail: guessed (~0.02 rad/s std), measure from a still log if yaw drifts
+GYRO_VAR = 0.0004
 
 def convert(raw14):
     ax, ay, az, _t, gx, gy, gz = struct.unpack('>7h', bytes(raw14))
@@ -52,6 +55,7 @@ def main():
         m.header.stamp = node.get_clock().now().to_msg()
         m.header.frame_id = frame
         m.orientation_covariance[0] = -1.0    # no orientation
+        m.angular_velocity_covariance[0] = m.angular_velocity_covariance[4] = m.angular_velocity_covariance[8] = GYRO_VAR
         m.linear_acceleration.x, m.linear_acceleration.y, m.linear_acceleration.z = acc
         m.angular_velocity.x, m.angular_velocity.y, m.angular_velocity.z = gyr
         pub.publish(m)
