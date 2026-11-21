@@ -1,0 +1,40 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 30  # Hz; each cycle is one `e` + one `m` on the 57600 serial link
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+    diff_drive_controller:
+      type: diff_drive_controller/DiffDriveController
+
+diff_drive_controller:
+  ros__parameters:
+    left_wheel_names: ["left_wheel_joint"]
+    right_wheel_names: ["right_wheel_joint"]
+
+    # CALIBRATION (PINMAP.md). Re-measure after the motor swap / on a new floor.
+    # Effective skid-steer track from spin_cal.py; the physical spacing is 0.22 m.
+    wheel_separation: 0.30
+    wheel_radius: 0.040  # 80 mm wheels
+
+    base_frame_id: base_link
+    odom_frame_id: odom
+    enable_odom_tf: false  # robot_localization EKF publishes odom -> base_link
+    publish_rate: 30.0
+    # 40 counts/rev is coarse: one count per 33 ms cycle ~ 0.19 m/s, so average wheel speed over ~0.33 s
+    velocity_rolling_window_size: 10
+    cmd_vel_timeout: 0.5  # s; firmware also stops the motors 2 s after the last `m`
+    # Twist covariance read by the EKF (vx, vy, vz, wx, wy, wz). Skid steer slips when turning -> loose yaw.
+    pose_covariance_diagonal: [0.001, 0.001, 1000000.0, 1000000.0, 1000000.0, 0.03]
+    twist_covariance_diagonal: [0.002, 0.001, 1000000.0, 1000000.0, 1000000.0, 0.05]
+
+    # Wheels stall below ~0.25 m/s and top out ~0.57 m/s per side.
+    # In-place turn wheel speed = wz * 0.15 m, so wz < ~1.7 rad/s won't turn on the spot:
+    # set the Mac's Nav2 min rotation speed to ~1.7 rad/s.
+    linear.x.max_velocity: 0.5
+    linear.x.min_velocity: -0.5
+    linear.x.max_acceleration: 1.0
+    angular.z.max_velocity: 3.0  # wheel 0.45 m/s
+    angular.z.min_velocity: -3.0
+    angular.z.max_acceleration: 6.0
