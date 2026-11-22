@@ -30,7 +30,7 @@ def imu():
         now = time.time(); yaw += gz * (now - t); t = now
         time.sleep(0.004)
 
-s = serial.Serial("/dev/ttyUSB0", 57600, timeout=1)
+s = serial.Serial("/dev/serial/by-id/usb-1a86_USB_Serial-if00-port0", 57600, timeout=1)
 time.sleep(2.5); s.reset_input_buffer()
 def cmd(c): s.write((c + "\r").encode()); return s.readline().decode().strip()
 cmd("r")

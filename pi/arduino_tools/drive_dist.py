@@ -9,7 +9,7 @@ cm, pwm = float(sys.argv[1]), int(sys.argv[2]) if len(sys.argv) > 2 else 155
 RAMP_S = 0.8   # soft start: motor inrush browned out the Pi (2026-11-20); drop when the 5V/5A supply is in
 target = abs(cm) * 10 / MM_PER_COUNT
 sgn = 1 if cm > 0 else -1
-s = serial.Serial("/dev/ttyUSB0", 57600, timeout=1)
+s = serial.Serial("/dev/serial/by-id/usb-1a86_USB_Serial-if00-port0", 57600, timeout=1)
 time.sleep(2.5); s.reset_input_buffer()
 def cmd(c): s.write((c + "\r").encode()); return s.readline().decode().strip()
 cmd("r"); t0 = time.time()

@@ -6,7 +6,7 @@ cmds: b=baud  e=left/right enc  E=FL FR RL RR enc  r=reset enc  o L R=raw PWM (-
       m L R=target speed (encoder ticks per 1/10 s frame)  u Kp:Kd:Ki:Ko=PID gains
 Motors auto-stop 2 s after the last o/m command."""
 import sys, time, serial
-s = serial.Serial("/dev/ttyUSB0", 57600, timeout=1)
+s = serial.Serial("/dev/serial/by-id/usb-1a86_USB_Serial-if00-port0", 57600, timeout=1)
 time.sleep(2.5)                        # opening the port resets the Nano; wait for bootloader
 s.reset_input_buffer()
 t0 = time.time()

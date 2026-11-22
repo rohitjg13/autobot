@@ -5,7 +5,7 @@ Sends 'm' every 0.1 s like ROS would, samples encoders every 0.5 s, prints edges
 Target T ticks/frame at the firmware's 10 Hz loop = T*10 edges/s."""
 import sys, time, statistics, serial
 
-s = serial.Serial("/dev/ttyUSB0", 57600, timeout=1)
+s = serial.Serial("/dev/serial/by-id/usb-1a86_USB_Serial-if00-port0", 57600, timeout=1)
 time.sleep(2.5)                      # port open resets the Nano; gains reset to defaults too
 s.reset_input_buffer()
 

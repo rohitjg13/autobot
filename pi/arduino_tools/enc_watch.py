@@ -4,7 +4,7 @@ session (re-opening the port resets the Nano and zeroes the counts).
 Use for ticks-per-revolution: run it, turn each wheel exactly N turns by hand, read the counts.
 Hand-turned wheels count up whatever the direction (firmware takes direction from the last motor command)."""
 import time, serial
-s = serial.Serial("/dev/ttyUSB0", 57600, timeout=1)
+s = serial.Serial("/dev/serial/by-id/usb-1a86_USB_Serial-if00-port0", 57600, timeout=1)
 time.sleep(2.5); s.reset_input_buffer()
 s.write(b"r\r"); s.readline()
 while True:
