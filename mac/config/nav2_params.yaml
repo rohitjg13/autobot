@@ -321,7 +321,7 @@ velocity_smoother:
     max_velocity: [0.5, 0.0, 2.6]     # MOTOR: top ~0.58 m/s; 2.6 rad/s = 0.33 m/s per wheel
     min_velocity: [-0.5, 0.0, -2.0]   # MOTOR
     max_accel: [0.8, 0.0, 4.0]        # MOTOR: gentle; motor inrush browns out the Pi
-    max_decel: [-1.0, 0.0, -4.0]      # MOTOR
+    max_decel: [-10.0, 0.0, -30.0]    # MOTOR: stop at once; a ramped stop crosses the stall band and hooks right
     odom_topic: "/odometry/filtered"
     odom_duration: 0.1
     # Commands below this are sent as 0 instead of buzzing a stalled motor. Kept low so
