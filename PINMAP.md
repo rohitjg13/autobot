@@ -54,10 +54,10 @@ Serial 57600, commands end with CR:
 - Motors don't turn below ~PWM 120–140, so the PID output is mapped to start at `minPwm` (default 140).
 - Usable speed: ~40–90 encoder edges/s per side; slower is stop-start.
 - Gains 100:0:0:50, minPwm 140 (tuned 2026-11-21, wheels lifted, all 4 encoders; `RR_ENCODER_FITTED 1`).
-- Re-checked 2026-11-22 after the new FL motor: L/R means 38/38, 59/63, 80/90 at targets 40/60/90 edges/s. Left tops out ~85 edges/s (~0.53 m/s); Ki=10 closes that gap but makes slow speeds noisier, so gains unchanged. 0.5 m/s cap in controllers.yaml stays.
-- Tools open the Nano via `/dev/serial/by-id/usb-1a86_USB_Serial-if00-port0`: ttyUSB0/1 swap with the LiDAR between boots.
   Open loop at PWM 160, lifted (after re-tightening left motor + FL encoder wires): FL ~75, FR ~93, RL ~79, RR ~100 edges/s.
   If a wheel reads 0 or swings a lot, check its encoder jumper wires first (FL was intermittent).
+- Re-checked 2026-11-22 after the new FL motor: L/R means 38/38, 59/63, 80/90 at targets 40/60/90 edges/s. Left tops out ~85 edges/s (~0.53 m/s); Ki=10 closes that gap but makes slow speeds noisier, so gains unchanged. 0.5 m/s cap in controllers.yaml stays.
+- Tools open the Nano via `/dev/serial/by-id/usb-1a86_USB_Serial-if00-port0`: ttyUSB0/1 swap with the LiDAR between boots.
 - Uploads from the Pi sometimes need several tries (flaky auto-reset); pressing reset as the upload starts helps.
 
 ## Test tools (on the Pi, `~/arduino/`)
