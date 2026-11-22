@@ -1,26 +1,73 @@
 #!/usr/bin/env python3
 """/cmd_vel (Twist, from teleop / Nav2) -> /diff_drive_controller/cmd_vel (TwistStamped).
-Jazzy's diff_drive_controller only accepts TwistStamped."""
+Jazzy's diff_drive_controller only accepts TwistStamped.
+
+Heading hold: skid steer drifts (wheels slip unevenly), so while a command is "straight"
+(angular.z == 0, linear.x != 0) the relay steers to keep the gyro heading it had when the
+straight command began. Any turn command or a stop releases it. Param heading_hold:=false disables."""
+import sys
 import rclpy
 from rclpy.node import Node
 from geometry_msgs.msg import Twist, TwistStamped
+from sensor_msgs.msg import Imu
+
+K = 2.0          # rad/s of correction per rad of heading error
+MAX_WZ = 0.6     # cap; at 0.4 m/s this is ~±0.08 m/s per side, well clear of stalling a side
+
+
+class Hold:
+    def __init__(self):
+        self.yaw, self.target = 0.0, None
+
+    def correct(self, vx, wz):
+        """Angular command to send for (vx, wz)."""
+        if wz != 0.0 or vx == 0.0:
+            self.target = None
+            return wz
+        if self.target is None:
+            self.target = self.yaw
+        return max(-MAX_WZ, min(MAX_WZ, K * (self.target - self.yaw)))
 
 
 def main():
     rclpy.init()
     node = Node('cmd_vel_relay')
+    enabled = node.declare_parameter('heading_hold', True).value
     pub = node.create_publisher(TwistStamped, '/diff_drive_controller/cmd_vel', 10)
+    hold, last = Hold(), [None]
+
+    def imu(m):                               # integrate gyro z (bias already removed by the IMU node)
+        t = m.header.stamp.sec + m.header.stamp.nanosec * 1e-9
+        if last[0] is not None and 0 < t - last[0] < 0.1:
+            hold.yaw += m.angular_velocity.z * (t - last[0])
+        last[0] = t
 
     def relay(msg):
         out = TwistStamped()
         out.header.stamp = node.get_clock().now().to_msg()
         out.header.frame_id = 'base_link'
         out.twist = msg
+        if enabled:
+            out.twist.angular.z = hold.correct(msg.linear.x, msg.angular.z)
         pub.publish(out)
 
+    node.create_subscription(Imu, '/imu/data_raw', imu, 50)
     node.create_subscription(Twist, '/cmd_vel', relay, 10)
     rclpy.spin(node)
 
 
 if __name__ == '__main__':
-    main()
+    if '--test' in sys.argv:
+        h = Hold()
+        assert h.correct(0.4, 0.0) == 0.0          # starts holding the current heading
+        h.yaw = -0.1                               # drifted right 0.1 rad
+        assert abs(h.correct(0.4, 0.0) - 0.2) < 1e-9   # steer left
+        h.yaw = -1.0
+        assert h.correct(0.4, 0.0) == MAX_WZ       # capped
+        assert h.correct(0.4, 2.3) == 2.3 and h.target is None   # turning releases
+        h.yaw = 5.0
+        assert h.correct(-0.4, 0.0) == 0.0         # new hold at the new heading (reverse too)
+        assert h.correct(0.0, 0.0) == 0.0 and h.target is None   # stop releases
+        print('ok')
+    else:
+        main()
