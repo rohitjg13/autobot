@@ -30,5 +30,5 @@ Topics: `/scan`, `/imu/data_raw`, `/odometry/filtered` (+ TF odom -> base_link f
 
 Calibration knobs: wheel radius and separation in `autobot_bringup/config/controllers.yaml`;
 encoder counts/rev and firmware loop rate in `autobot_description/urdf/autobot.urdf.xacro` (also the `MEASURE:` sensor mounts).
-Wheel speeds below ~0.25 m/s stall the motors. Teleop's default turn (1.0 rad/s = 0.15 m/s per wheel)
-won't spin in place: press `e` until turn is ~2 rad/s.
+Wheel speeds below ~0.25 m/s stall the motors. Teleop's default turn (1.0 rad/s = 0.12 m/s per wheel)
+won't spin in place: press `e` until turn is ~2.3 rad/s.

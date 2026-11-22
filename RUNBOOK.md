@@ -81,8 +81,8 @@ ros2 run teleop_twist_keyboard teleop_twist_keyboard
 
 Keys: `i` forward, `,` back, `j`/`l` turn on the spot, `u`/`o` curve, `k` stop.
 It starts at speed 0.5 m/s (fine) and turn 1.0 rad/s, which is too slow for our motors
-(they stall below ~0.25 m/s per side, i.e. ~1.7 rad/s on the spot): press `e` about six times
-until it shows turn ≈ 1.8. (`w`/`x` change only the speed; don't go below 0.3.)
+(they stall below ~0.25 m/s per side, i.e. ~2.1 rad/s on the spot): press `e` about nine times
+until it shows turn ≈ 2.3. (`w`/`x` change only the speed; don't go below 0.3.)
 The robot stops by itself 2 seconds after the last key, so hold the key down.
 
 **Straight-line check:** in a second Mac terminal run
@@ -160,7 +160,7 @@ these motors), and stops within ~25 cm of the goal.
 - Motor-driver power switch is ON? (Encoders also need it: without it odometry won't change.)
 - Is anything being sent? `ros2 topic echo /cmd_vel`.
 - The motors stop 2 s after the last command. That's on purpose: if the Mac or Wi-Fi drops, the robot stops.
-- Commands slower than ~0.25 m/s (or turns slower than ~1.7 rad/s) just make the motors hum.
+- Commands slower than ~0.25 m/s (or turns slower than ~2.1 rad/s) just make the motors hum.
 - During navigation, the "collision monitor" stops it if the lidar sees something too close in front,
   or if lidar data is late (bad Wi-Fi).
 
