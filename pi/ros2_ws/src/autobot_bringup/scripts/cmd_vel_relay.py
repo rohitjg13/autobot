@@ -13,6 +13,7 @@ from geometry_msgs.msg import Twist, TwistStamped
 from sensor_msgs.msg import Imu
 
 K = 4.0          # rad/s of correction per rad of heading error (2.0 let forward drift 9 deg in 1.5 s)
+CMD_TIMEOUT = 0.8  # s without /cmd_vel -> stop. > macOS key-repeat delay, so holding a key is smooth
 MAX_WZ = 0.8     # cap; at 0.4 m/s this is ±0.10 m/s per side, slow side stays above the ~0.27 m/s stall
 
 
@@ -45,17 +46,31 @@ def main():
             hold.yaw += m.angular_velocity.z * (t - last[0])
         last[0] = t
 
-    def relay(msg):
+    # Republish the latest command at 30 Hz so the hold keeps steering between messages
+    # (keyboard teleop sends one per key repeat, with gaps up to ~0.5 s). No command for
+    # CMD_TIMEOUT s -> one explicit stop, then silence (diff_drive's own timeout as backup).
+    cmd, stamp, stopped = [Twist()], [0.0], [True]
+    now = lambda: node.get_clock().now().nanoseconds * 1e-9
+
+    def receive(msg):
+        cmd[0], stamp[0], stopped[0] = msg, now(), False
+
+    def tick():
+        if stopped[0]:
+            return
+        m = cmd[0]
+        if now() - stamp[0] > CMD_TIMEOUT:
+            m, stopped[0] = Twist(), True
         out = TwistStamped()
         out.header.stamp = node.get_clock().now().to_msg()
         out.header.frame_id = 'base_link'
-        out.twist = msg
-        if enabled:
-            out.twist.angular.z = hold.correct(msg.linear.x, msg.angular.z)
+        out.twist.linear.x = m.linear.x
+        out.twist.angular.z = hold.correct(m.linear.x, m.angular.z) if enabled else m.angular.z
         pub.publish(out)
 
     node.create_subscription(Imu, '/imu/data_raw', imu, 50)
-    node.create_subscription(Twist, '/cmd_vel', relay, 10)
+    node.create_subscription(Twist, '/cmd_vel', receive, 10)
+    node.create_timer(1 / 30, tick)
     rclpy.spin(node)
 
 
