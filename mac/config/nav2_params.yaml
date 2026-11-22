@@ -117,7 +117,10 @@ controller_server:
       min_approach_linear_velocity: 0.28        # MOTOR: never slow below stall (near goal)
       approach_velocity_scaling_dist: 0.5
       rotate_to_heading_angular_vel: 2.4        # MOTOR: >= 2.2 rad/s or the wheels stall
-      max_angular_accel: 4.0                    # MOTOR
+      # RPP clamps the turn rate to (measured rate ± this × 0.1 s). A stalled robot measures 0, so 4.0
+      # allowed only 0.4 rad/s per step (deadbanded to 0): it never started turning. The velocity
+      # smoother (open loop) does the gentle ramp instead.
+      max_angular_accel: 30.0                   # MOTOR
       use_rotate_to_heading: true
       rotate_to_heading_min_angle: 0.785        # turn in place only if > 45 deg off; arcs otherwise
       allow_reversing: false
@@ -271,7 +274,7 @@ behavior_server:
     transform_tolerance: 0.5
     enable_stamped_cmd_vel: false
     simulate_ahead_time: 2.0
-    max_rotational_vel: 2.0    # MOTOR
+    max_rotational_vel: 2.6    # MOTOR: spin recovery; must be > min (2.0 stalled)
     min_rotational_vel: 2.2    # MOTOR: slower spins stall
     rotational_acc_lim: 4.0    # MOTOR
 
@@ -319,7 +322,7 @@ velocity_smoother:
     # [x, y, theta]. min_velocity must be negative here (it's the reverse limit), so the
     # stall floor lives in the controller (RPP min speeds) and deadband_velocity below.
     max_velocity: [0.5, 0.0, 2.6]     # MOTOR: top ~0.58 m/s; 2.6 rad/s = 0.33 m/s per wheel
-    min_velocity: [-0.5, 0.0, -2.0]   # MOTOR
+    min_velocity: [-0.5, 0.0, -2.6]   # MOTOR: mirror max (right turns were capped at 2.0 = stall)
     max_accel: [0.8, 0.0, 4.0]        # MOTOR: gentle; motor inrush browns out the Pi
     max_decel: [-10.0, 0.0, -30.0]    # MOTOR: stop at once; a ramped stop crosses the stall band and hooks right
     odom_topic: "/odometry/filtered"
