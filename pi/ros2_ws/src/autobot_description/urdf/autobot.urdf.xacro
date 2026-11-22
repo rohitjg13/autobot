@@ -22,7 +22,7 @@
   <!-- MEASURE: sensor mounts relative to base_link (floor, chassis centre), metres / radians. Placeholders! -->
   <xacro:property name="lidar_x" value="0.05"/>      <!-- measured 2026-11-23: spin centre ~5 cm ahead of axle midpoint -->
   <xacro:property name="lidar_z" value="0.15"/>
-  <xacro:property name="lidar_yaw" value="0.0"/>       <!-- X2 cable side faces back when yaw = 0 -->
+  <xacro:property name="lidar_yaw" value="${pi}"/>     <!-- X2 mounted turned 180 deg: front objects showed behind (2026-11-23) -->
   <xacro:property name="imu_x" value="0.0"/>
   <xacro:property name="imu_z" value="0.08"/>
   <xacro:property name="camera_x" value="0.12"/>
