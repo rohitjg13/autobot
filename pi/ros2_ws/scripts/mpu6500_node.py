@@ -50,7 +50,16 @@ def main():
     frame = node.declare_parameter('frame_id', 'imu_link').value
 
     def tick():
-        acc, gyr = convert(bus.read_i2c_block_data(ADDR, 0x3B, 14))
+        nonlocal bus, ADDR
+        try:
+            acc, gyr = convert(bus.read_i2c_block_data(ADDR, 0x3B, 14))
+        except OSError:                       # motor noise / loose wire glitches the bus: skip, re-wake
+            node.get_logger().warn('IMU read failed, re-opening', throttle_duration_sec=2.0)
+            try:
+                bus.close(); bus, ADDR = open_imu()
+            except OSError:
+                pass
+            return
         m = Imu()
         m.header.stamp = node.get_clock().now().to_msg()
         m.header.frame_id = frame
