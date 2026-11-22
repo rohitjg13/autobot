@@ -115,7 +115,7 @@ When the map looks complete, save it (another Mac terminal, while mapping is sti
 
 ```bash
 mkdir -p ~/maps
-ros2 run nav2_map_server map_saver_cli -f ~/maps/room
+python mac/scripts/save_map.py ~/maps/room   # map_saver_cli times out over the hotspot
 ```
 
 That writes `~/maps/room.pgm` (the picture) and `~/maps/room.yaml`. Then stop mapping with Ctrl-C.
