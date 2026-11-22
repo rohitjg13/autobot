@@ -25,3 +25,4 @@
 void initMotorController();
 void setMotorSpeed(int i, int spd);
 void setMotorSpeeds(int leftSpeed, int rightSpeed);
+void brakeMotors();   // full stop: short the motors instead of coasting

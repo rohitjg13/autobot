@@ -223,7 +223,7 @@ int runCommand() {
     /* Reset the auto stop timer */
     lastMotorCommand = millis();
     if (arg1 == 0 && arg2 == 0) {
-      setMotorSpeeds(0, 0);
+      brakeMotors();
       resetPID();
       moving = 0;
     }
@@ -359,7 +359,7 @@ void loop() {
   
   // Check to see if we have exceeded the auto-stop interval
   if ((millis() - lastMotorCommand) > AUTO_STOP_INTERVAL) {;
-    setMotorSpeeds(0, 0);
+    brakeMotors();
     moving = 0;
   }
 #endif

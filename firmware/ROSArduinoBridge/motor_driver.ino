@@ -110,6 +110,16 @@
     setMotorSpeed(LEFT, leftSpeed);
     setMotorSpeed(RIGHT, rightSpeed);
   }
+
+  /* Autobot: coasting stops were uneven (one side rolled on and swung the robot ~10 deg).
+     L298 brake = enable on, IN1 = IN2 = LOW: each motor is shorted and stops in a few cm.
+     Draws nothing from the battery. Next setMotorSpeed() sets the direction pins again. */
+  void brakeMotors() {
+    const uint8_t ins[] = {LEFT_MOTOR_IN1, LEFT_MOTOR_IN2, RIGHT_MOTOR_IN1, RIGHT_MOTOR_IN2};
+    for (uint8_t p : ins) digitalWrite(p, LOW);
+    analogWrite(LEFT_MOTOR_ENABLE, MAX_PWM);
+    analogWrite(RIGHT_MOTOR_ENABLE, MAX_PWM);
+  }
 #else
   #error A motor driver must be selected!
 #endif
