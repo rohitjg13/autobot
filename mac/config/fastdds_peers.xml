@@ -10,12 +10,21 @@
       <transport_id>udp_wide</transport_id>
       <type>UDPv4</type>
       <maxInitialPeersRange>32</maxInitialPeersRange>
+      <!-- macOS caps UDP datagrams at ~9 KB: let DDS fragment instead -->
+      <maxMessageSize>8192</maxMessageSize>
+    </transport_descriptor>
+    <!-- Shared memory between processes on the Mac. Dropping the builtin transports dropped this,
+         and big local messages (map, costmaps) then stalled: map missing, Nav2 bringup hung. -->
+    <transport_descriptor>
+      <transport_id>shm</transport_id>
+      <type>SHM</type>
     </transport_descriptor>
   </transport_descriptors>
   <participant profile_name="autobot_unicast" is_default_profile="true">
     <rtps>
       <userTransports>
         <transport_id>udp_wide</transport_id>
+        <transport_id>shm</transport_id>
       </userTransports>
       <useBuiltinTransports>false</useBuiltinTransports>
       <builtin>
