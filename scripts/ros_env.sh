@@ -5,7 +5,9 @@
 # but stays in the current directory and sets the DDS settings below.
 export ROS_DOMAIN_ID=0                       # must match the Pi
 export RMW_IMPLEMENTATION=rmw_fastrtps_cpp   # Jazzy's default, which the Pi uses too
-# Also send discovery straight to the Pi (unicast), in case the phone hotspot
-# drops multicast between clients. Harmless if multicast works.
-export ROS_STATIC_PEERS=172.20.10.4
+# Discovery is unicast (the phone hotspot / macOS drop multicast): to the Pi and to every
+# local ROS process. See mac/config/fastdds_peers.xml. (ROS_STATIC_PEERS alone only reached
+# the first ~4 processes per host, so Nav2 goals from rviz failed.)
+export FASTDDS_DEFAULT_PROFILES_FILE="$(cd "$(dirname "$0")/.." && pwd)/mac/config/fastdds_peers.xml"
+unset ROS_STATIC_PEERS
 exec pixi shell --manifest-path /Users/rohitjg/Desktop/projects/ros2/pixi.toml
