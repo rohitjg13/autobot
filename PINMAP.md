@@ -54,7 +54,7 @@ Serial 57600, commands end with CR:
 - Motors auto-stop 2 s after the last `o`/`m` command.
 - Motors don't turn below ~PWM 120–140, so the PID output is mapped to start at `minPwm` (default 140).
 - Usable speed: ~40–90 encoder edges/s per side; slower is stop-start.
-- Gains 100:0:0:50, minPwm 140 (tuned 2026-11-21, wheels lifted, all 4 encoders; `RR_ENCODER_FITTED 1`).
+- Gains 100:0:0:50, minPwm 140 (tuned 2026-11-21, wheels lifted, all 4 encoders; `RR_ENCODER_FITTED 1`). Since 2026-11-22 `RR_ENCODER_FITTED 0`: RR slips on the floor and over-counted, so the right side uses FR only (robot curved right).
   Open loop at PWM 160, lifted (after re-tightening left motor + FL encoder wires): FL ~75, FR ~93, RL ~79, RR ~100 edges/s.
   If a wheel reads 0 or swings a lot, check its encoder jumper wires first (FL was intermittent).
 - Re-checked 2026-11-22 after the new FL motor: L/R means 38/38, 59/63, 80/90 at targets 40/60/90 edges/s. Left tops out ~85 edges/s (~0.58 m/s); Ki=10 closes that gap but makes slow speeds noisier, so gains unchanged. 0.5 m/s cap in controllers.yaml stays.

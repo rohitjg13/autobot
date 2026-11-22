@@ -22,7 +22,7 @@
   #define ENC_RL_BIT  PD4   // D4  rear-left
   #define ENC_FL_BIT  PB5   // D13 front-left
   /* Set to 1 once the rear-right disc is fitted: right side then averages FR + RR. */
-  #define RR_ENCODER_FITTED 1
+  #define RR_ENCODER_FITTED 0   // 2026-11-22: RR over-counts on the floor (slips), robot curved right; right side = FR only. E still reports RR.
   void initEncoders();
   void setEncoderDirection(int i, int8_t dir);
   long readWheelEncoder(uint8_t w);   // 0=FL 1=FR 2=RL 3=RR, raw signed edge counts
