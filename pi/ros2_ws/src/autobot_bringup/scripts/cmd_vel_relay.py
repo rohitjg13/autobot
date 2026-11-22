@@ -4,7 +4,8 @@ Jazzy's diff_drive_controller only accepts TwistStamped.
 
 Heading hold: skid steer drifts (wheels slip unevenly), so while a command is "straight"
 (angular.z == 0, linear.x != 0) the relay steers to keep the gyro heading it had when the
-straight command began. Any turn command or a stop releases it. Param heading_hold:=false disables."""
+straight command began. The heading is kept through stops (so the hook a stop leaves is
+corrected on the next straight drive); only a turn command releases it. Param heading_hold:=false disables."""
 import sys
 import rclpy
 from rclpy.node import Node
@@ -21,9 +22,11 @@ class Hold:
 
     def correct(self, vx, wz):
         """Angular command to send for (vx, wz)."""
-        if wz != 0.0 or vx == 0.0:
+        if wz != 0.0:
             self.target = None
             return wz
+        if vx == 0.0:                         # stopped: can't fix small errors on the spot (stall), keep target
+            return 0.0
         if self.target is None:
             self.target = self.yaw
         return max(-MAX_WZ, min(MAX_WZ, K * (self.target - self.yaw)))
@@ -67,7 +70,9 @@ if __name__ == '__main__':
         assert h.correct(0.4, 2.3) == 2.3 and h.target is None   # turning releases
         h.yaw = 5.0
         assert h.correct(-0.4, 0.0) == 0.0         # new hold at the new heading (reverse too)
-        assert h.correct(0.0, 0.0) == 0.0 and h.target is None   # stop releases
+        h.yaw = 4.9
+        assert h.correct(0.0, 0.0) == 0.0 and h.target == 5.0    # stop keeps the target
+        assert abs(h.correct(0.4, 0.0) - 0.2) < 1e-9            # and corrects on the next drive
         print('ok')
     else:
         main()
