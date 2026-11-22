@@ -41,7 +41,9 @@ def generate_launch_description():
         Node(package='ydlidar_ros2_driver', executable='ydlidar_ros2_driver_node',
              name='ydlidar_ros2_driver_node',
              parameters=[os.path.join(cfg, 'ydlidar_x2.yaml')]),
-        ExecuteProcess(cmd=['python3', LaunchConfiguration('imu_script')], output='screen'),
+        # respawn: the IMU wiring drops out under motor vibration; retry until it's back
+        ExecuteProcess(cmd=['python3', LaunchConfiguration('imu_script')], output='screen',
+                       respawn=True, respawn_delay=2.0),
         Node(package='camera_ros', executable='camera_node', condition=IfCondition(camera),
              parameters=[{'width': 640, 'height': 480, 'frame_id': 'camera_link'}],
              # Raspberry Pi libcamera fork, see pi/camera/start_camera.sh
