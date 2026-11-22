@@ -26,10 +26,4 @@
       </builtin>
     </rtps>
   </participant>
-  <!-- Reliable writers re-send lost packets on heartbeat, default every 3 s: too slow over the hotspot. -->
-  <data_writer profile_name="fast_heartbeat" is_default_profile="true">
-    <times>
-      <heartbeatPeriod><sec>0</sec><nanosec>100000000</nanosec></heartbeatPeriod>
-    </times>
-  </data_writer>
 </profiles>
