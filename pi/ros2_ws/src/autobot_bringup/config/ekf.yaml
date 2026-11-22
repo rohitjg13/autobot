@@ -11,10 +11,12 @@ ekf_filter_node:
     world_frame: odom
 
     odom0: /diff_drive_controller/odom
+    # ponytail: wheel vx only. Wheel yaw rate is wrong on this robot (2026-11-22: drive turned 25 deg right
+    # by gyro, wheels said 11 deg left; right side over-counts/slips), so heading comes from the gyro alone.
     odom0_config: [false, false, false,
                    false, false, false,
                    true,  false, false,
-                   false, false, true,
+                   false, false, false,
                    false, false, false]
 
     # ponytail: gyro z only; accel is noisy and the MPU node publishes no orientation
