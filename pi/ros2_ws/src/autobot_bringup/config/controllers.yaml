@@ -24,7 +24,7 @@ diff_drive_controller:
     publish_rate: 30.0
     # 40 counts/rev is coarse: one count per 33 ms cycle ~ 0.19 m/s, so average wheel speed over ~0.33 s
     velocity_rolling_window_size: 10
-    cmd_vel_timeout: 0.5  # s; firmware also stops the motors 2 s after the last `m`
+    cmd_vel_timeout: 1.0  # s; > keyboard auto-repeat delay, or holding a teleop key stutters; firmware also stops the motors 2 s after the last `m`
     # Twist covariance read by the EKF (vx, vy, vz, wx, wy, wz). Skid steer slips when turning -> loose yaw.
     pose_covariance_diagonal: [0.001, 0.001, 1000000.0, 1000000.0, 1000000.0, 0.03]
     twist_covariance_diagonal: [0.002, 0.001, 1000000.0, 1000000.0, 1000000.0, 0.05]
@@ -35,6 +35,10 @@ diff_drive_controller:
     linear.x.max_velocity: 0.5
     linear.x.min_velocity: -0.5
     linear.x.max_acceleration: 1.0
+    # Stop at once: a ramped stop crosses the stall band (< ~0.27 m/s) and one side stalls first, so the
+    # robot hooks right as it stops. Braking needs no soft start (inrush is only a problem when starting).
+    linear.x.max_deceleration: -10.0  # Jazzy: <= 0
     angular.z.max_velocity: 3.0  # wheel 0.38 m/s
     angular.z.min_velocity: -3.0
     angular.z.max_acceleration: 6.0
+    angular.z.max_deceleration: -30.0
