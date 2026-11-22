@@ -79,8 +79,11 @@ Turn the **motor-driver power switch ON**. Put the robot on the floor with space
 ros2 run teleop_twist_keyboard teleop_twist_keyboard
 ```
 
-Keys: `i` forward, `,` back, `j`/`l` turn on the spot, `u`/`o` curve, `k` stop.
-It starts at speed 0.5 m/s (fine) and turn 1.0 rad/s, which is too slow for our motors
+Keys: `i` forward, `,` (comma) back, `j`/`l` turn on the spot, `u`/`o` curve, `k` stop.
+`.` is back *and turn*, not straight back. Holding `i` or `,` with no turn key, the robot holds its
+gyro heading (cmd_vel_relay); any turn key releases that.
+Press `x` twice first (speed ~0.4): at 0.5 the weak left side has no headroom to steer straight.
+It starts at speed 0.5 m/s and turn 1.0 rad/s, which is too slow for our motors
 (they stall below ~0.27 m/s per side, i.e. ~2.1 rad/s on the spot): press `e` about nine times
 until it shows turn ≈ 2.3. (`w`/`x` change only the speed; don't go below 0.3.)
 The robot stops by itself 2 seconds after the last key, so hold the key down.
