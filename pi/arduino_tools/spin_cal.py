@@ -10,7 +10,7 @@ from mpu6500_node import convert, open_imu
 turns = float(sys.argv[1]) if len(sys.argv) > 1 else 1
 tpf = int(sys.argv[2]) if len(sys.argv) > 2 else 6
 track = float(sys.argv[3]) if len(sys.argv) > 3 else 0.22
-M_PER_COUNT = math.pi * 0.080 / 40
+M_PER_COUNT = math.pi * 0.0865 / 40
 target = turns * math.pi * track / M_PER_COUNT          # counts per side for `turns` at the measured track
 
 yaw, stop = 0.0, False

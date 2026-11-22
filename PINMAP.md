@@ -26,15 +26,15 @@ Measured 2026-11-17 with the `pinprobe` sketch (wheels lifted, motor driver powe
 - Encoders are powered from the motor driver: with the driver off, they read as floating (50 Hz hum).
 - Direction must come from the commanded motor direction, since the encoders can't tell.
 - 20-slot discs, both edges counted: **40 counts per wheel turn** (hand check 2026-11-20: 42-44/turn, i.e. a slight over-turn).
-  Wheels 80 mm diameter: **6.283 mm per count** (pi*80/40). diffdrive_arduino: `enc_counts_per_rev: 40`, wheel radius 0.040.
+  Wheels 86.5 mm diameter (since 2026-11-22; was 80): **6.794 mm per count** (pi*86.5/40). diffdrive_arduino: `enc_counts_per_rev: 40`, wheel radius 0.04325.
 - RR disc printed in white filament didn't count (white PLA lets the IR through); blackened 2026-11-21, now 208/5 turns like the others.
 
 ## Track width (skid steer)
 
-- Measured wheel spacing 0.22 m; **effective track 0.235 m** (spin_cal.py with gyro, 2026-11-22, after the new FL motor).
-  4 spins, alternating CCW/CW: 0.236 0.232 0.238 0.224 (median 0.234). CW spins: RR counts ~2x FR (RR slips in reverse).
+- Measured wheel spacing 0.22 m; **effective track 0.253 m** (spin_cal.py with gyro, 2026-11-22, after the new FL motor).
+  4 spins, alternating CCW/CW: 0.255 0.251 0.257 0.242 (median 0.253; computed with 86.5 mm wheels). CW spins: RR counts ~2x FR (RR slips in reverse).
   Old 0.30 (2026-11-21) was inflated by the weak FL motor scrubbing.
-  For diffdrive_controller: `wheel_separation: 0.235`. Re-run if the floor or the tyres change (carpet ≠ tile).
+  For diffdrive_controller: `wheel_separation: 0.253`. Re-run if the floor or the tyres change (carpet ≠ tile).
 - Front-left motor replaced 2026-11-22 (same model).
 
 ## Firmware (`firmware/ROSArduinoBridge`, on the Nano)
@@ -57,7 +57,7 @@ Serial 57600, commands end with CR:
 - Gains 100:0:0:50, minPwm 140 (tuned 2026-11-21, wheels lifted, all 4 encoders; `RR_ENCODER_FITTED 1`).
   Open loop at PWM 160, lifted (after re-tightening left motor + FL encoder wires): FL ~75, FR ~93, RL ~79, RR ~100 edges/s.
   If a wheel reads 0 or swings a lot, check its encoder jumper wires first (FL was intermittent).
-- Re-checked 2026-11-22 after the new FL motor: L/R means 38/38, 59/63, 80/90 at targets 40/60/90 edges/s. Left tops out ~85 edges/s (~0.53 m/s); Ki=10 closes that gap but makes slow speeds noisier, so gains unchanged. 0.5 m/s cap in controllers.yaml stays.
+- Re-checked 2026-11-22 after the new FL motor: L/R means 38/38, 59/63, 80/90 at targets 40/60/90 edges/s. Left tops out ~85 edges/s (~0.58 m/s); Ki=10 closes that gap but makes slow speeds noisier, so gains unchanged. 0.5 m/s cap in controllers.yaml stays.
 - Tools open the Nano via `/dev/serial/by-id/usb-1a86_USB_Serial-if00-port0`: ttyUSB0/1 swap with the LiDAR between boots.
 - Uploads from the Pi sometimes need several tries (flaky auto-reset); pressing reset as the upload starts helps.
 

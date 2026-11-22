@@ -2,9 +2,9 @@
 # and edited; see `git log -p` on this file for the exact changes.
 #
 # Motor-dependent numbers are tagged `MOTOR:` (grep for it when the new motors arrive).
-# Current motors stall below ~0.25 m/s wheel speed and top out ~0.55 m/s, so:
-#   linear  0.25..0.5 m/s
-#   spin in place needs each side >= 0.25 m/s -> >= 0.25/0.1175 = ~2.1 rad/s (track 0.235 m)
+# Current motors stall below ~0.27 m/s wheel speed and top out ~0.58 m/s, so:
+#   linear  0.28..0.5 m/s
+#   spin in place needs each side >= 0.27 m/s -> >= 0.27/0.1265 = ~2.1 rad/s (track 0.253 m)
 # Footprint is defined once (YAML anchor &footprint in local_costmap). MEASURE: it.
 # Wi-Fi + an undervolting Pi: transform tolerances / timeouts are deliberately generous.
 # Robot takes unstamped geometry_msgs/Twist on /cmd_vel: enable_stamped_cmd_vel: false
@@ -105,7 +105,7 @@ controller_server:
       xy_goal_tolerance: 0.25
       yaw_goal_tolerance: 0.4    # MOTOR: in-place turns are >= 2.2 rad/s and overshoot
     # Regulated Pure Pursuit, not MPPI/DWB: those sample velocities all the way down to 0,
-    # and most of those samples are speeds these motors can't do (stall < 0.25 m/s).
+    # and most of those samples are speeds these motors can't do (stall < 0.27 m/s).
     # RPP drives one chosen speed along the path, has explicit floors
     # (regulated_linear_scaling_min_speed, min_approach_linear_velocity) and turns in place
     # at one fixed rate (rotate_to_heading_angular_vel), which maps directly onto the
@@ -113,8 +113,8 @@ controller_server:
     FollowPath:
       plugin: "nav2_regulated_pure_pursuit_controller::RegulatedPurePursuitController"
       desired_linear_vel: 0.35                  # MOTOR: cruise speed
-      regulated_linear_scaling_min_speed: 0.25  # MOTOR: never slow below stall (curves)
-      min_approach_linear_velocity: 0.25        # MOTOR: never slow below stall (near goal)
+      regulated_linear_scaling_min_speed: 0.28  # MOTOR: never slow below stall (curves)
+      min_approach_linear_velocity: 0.28        # MOTOR: never slow below stall (near goal)
       approach_velocity_scaling_dist: 0.5
       rotate_to_heading_angular_vel: 2.4        # MOTOR: >= 2.2 rad/s or the wheels stall
       max_angular_accel: 4.0                    # MOTOR
@@ -318,7 +318,7 @@ velocity_smoother:
     enable_stamped_cmd_vel: false
     # [x, y, theta]. min_velocity must be negative here (it's the reverse limit), so the
     # stall floor lives in the controller (RPP min speeds) and deadband_velocity below.
-    max_velocity: [0.5, 0.0, 2.6]     # MOTOR: top ~0.55 m/s; 2.6 rad/s = 0.31 m/s per wheel
+    max_velocity: [0.5, 0.0, 2.6]     # MOTOR: top ~0.58 m/s; 2.6 rad/s = 0.33 m/s per wheel
     min_velocity: [-0.5, 0.0, -2.0]   # MOTOR
     max_accel: [0.8, 0.0, 4.0]        # MOTOR: gentle; motor inrush browns out the Pi
     max_decel: [-1.0, 0.0, -4.0]      # MOTOR

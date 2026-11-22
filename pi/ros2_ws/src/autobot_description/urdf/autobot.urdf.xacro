@@ -12,7 +12,7 @@
   <xacro:property name="loop_rate" value="10"/>
 
   <!-- Geometry for visuals/TF only. Odometry uses wheel_radius/wheel_separation in autobot_bringup/config/controllers.yaml. -->
-  <xacro:property name="wheel_r" value="0.040"/>
+  <xacro:property name="wheel_r" value="0.04325"/>
   <xacro:property name="wheel_w" value="0.025"/>
   <xacro:property name="track" value="0.22"/>          <!-- physical spacing, wheel centre to centre -->
   <xacro:property name="chassis_l" value="0.25"/>      <!-- MEASURE -->

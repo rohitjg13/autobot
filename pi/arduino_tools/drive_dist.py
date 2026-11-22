@@ -2,9 +2,9 @@
 """Drive straight a set distance open-loop (raw PWM), stopping on encoder distance.
 usage: drive_dist.py <cm> [pwm]   (negative cm = backward)
 Distance = mean of the wheels that count (a dead encoder reading 0 is ignored).
-6.283 mm per count (80 mm wheel, 40 counts/turn). Safety stop after 6 s."""
+6.794 mm per count (86.5 mm wheel, 40 counts/turn). Safety stop after 6 s."""
 import sys, time, serial
-MM_PER_COUNT = 3.14159 * 80 / 40
+MM_PER_COUNT = 3.14159 * 86.5 / 40
 cm, pwm = float(sys.argv[1]), int(sys.argv[2]) if len(sys.argv) > 2 else 155
 RAMP_S = 0.8   # soft start: motor inrush browned out the Pi (2026-11-20); drop when the 5V/5A supply is in
 target = abs(cm) * 10 / MM_PER_COUNT
