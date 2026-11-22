@@ -38,11 +38,35 @@ def convert(raw14):
     gyr = tuple(math.radians(v / GYR_LSB) - b for v, b in zip((gx, gy, gz), GYRO_BIAS))
     return acc, gyr
 
+def startup_gyro_bias(bus, addr, n=200):
+    """Average 2 s of gyro at start (robot must be still). The bias shifts after a re-wire / power
+    cycle (0.13 deg/s residual skewed maps 2026-11-23). Moving (peak-to-peak > 0.1 rad/s) -> keep the constants."""
+    import time
+    s = []
+    for _ in range(n):
+        try:
+            s.append(convert(bus.read_i2c_block_data(addr, 0x3B, 14))[1])
+        except OSError:
+            pass
+        time.sleep(0.01)
+    if len(s) < n // 2:
+        return GYRO_BIAS
+    mean = [sum(v[i] for v in s) / len(s) for i in range(3)]
+    spread = max(max(v[i] for v in s) - min(v[i] for v in s) for i in range(3))
+    if spread > 0.1:                          # peak-to-peak; still sensor is ~0.04
+        print(f'gyro bias: robot moving at start (spread {spread:.3f}), using stored bias', flush=True)
+        return GYRO_BIAS
+    bias = tuple(b + m for b, m in zip(GYRO_BIAS, mean))
+    print(f'gyro bias measured: {bias}', flush=True)
+    return bias
+
 def main():
     import rclpy
     from rclpy.node import Node
     from sensor_msgs.msg import Imu
+    global GYRO_BIAS
     bus, ADDR = open_imu()
+    GYRO_BIAS = startup_gyro_bias(bus, ADDR)
 
     rclpy.init()
     node = Node('mpu6500')
