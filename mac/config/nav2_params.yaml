@@ -350,7 +350,18 @@ collision_monitor:
     stop_pub_timeout: 2.0
     # Polygons represent zone around the robot for "stop", "slowdown" and "limit" action types,
     # and robot footprint for "approach" action type.
-    polygons: ["FootprintApproach"]
+    polygons: ["FrontStop", "FootprintApproach"]
+    # Hard stop: any scan point in this box ahead of base_link stops the robot, whatever the map says.
+    # Slowing down doesn't work on this robot (it stalls), so stop instead. MEASURE: front edge;
+    # box = front edge + ~15 cm, width = robot width + margin.
+    FrontStop:
+      type: "polygon"
+      action_type: "stop"
+      points: "[[0.30, 0.16], [0.30, -0.16], [0.0, -0.16], [0.0, 0.16]]"
+      min_points: 3
+      visualize: True
+      polygon_pub_topic: "front_stop"
+      enabled: True
     FootprintApproach:
       type: "polygon"
       action_type: "approach"
@@ -364,7 +375,7 @@ collision_monitor:
     scan:
       type: "scan"
       topic: "scan"
-      min_height: 0.15
+      min_height: 0.05             # scan points sit at the LiDAR height (0.15): 0.15 dropped them
       max_height: 2.0
       enabled: True
 
