@@ -149,8 +149,9 @@ these motors), and stops within ~25 cm of the goal.
 - macOS firewall: System Settings → Network → Firewall. Turn it off for the test, or allow
   incoming connections for `python3`, `rviz2` and the ROS programs.
 - Phone hotspots sometimes block the "multicast" messages ROS uses to find each other.
-  `scripts/ros_env.sh` already sends them directly to the Pi too (`ROS_STATIC_PEERS`). If it still fails,
-  also run `export ROS_STATIC_PEERS=172.20.10.3` on the Pi before launching.
+  `scripts/ros_env.sh` makes discovery unicast instead (`mac/config/fastdds_peers.xml`: the Pi + every
+  ROS process on the Mac). Start *every* Mac ROS terminal through it, or rviz/Nav2/teleop miss each
+  other (symptom: rviz "Send goal call failed"). If the Pi's IP changes, edit that XML.
 - Check the IPs haven't changed: `ipconfig getifaddr en0` on the Mac, `hostname -I` on the Pi.
 - After any change: `ros2 daemon stop` on both, then try again.
 - Topics listed but no data arriving (`ros2 topic hz` silent): usually firewall, or Wi-Fi too weak.
