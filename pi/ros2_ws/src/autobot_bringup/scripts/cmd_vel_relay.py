@@ -12,8 +12,8 @@ from rclpy.node import Node
 from geometry_msgs.msg import Twist, TwistStamped
 from sensor_msgs.msg import Imu
 
-K = 2.0          # rad/s of correction per rad of heading error
-MAX_WZ = 0.6     # cap; at 0.4 m/s this is ~±0.08 m/s per side, well clear of stalling a side
+K = 4.0          # rad/s of correction per rad of heading error (2.0 let forward drift 9 deg in 1.5 s)
+MAX_WZ = 0.8     # cap; at 0.4 m/s this is ±0.10 m/s per side, slow side stays above the ~0.27 m/s stall
 
 
 class Hold:
@@ -64,7 +64,7 @@ if __name__ == '__main__':
         h = Hold()
         assert h.correct(0.4, 0.0) == 0.0          # starts holding the current heading
         h.yaw = -0.1                               # drifted right 0.1 rad
-        assert abs(h.correct(0.4, 0.0) - 0.2) < 1e-9   # steer left
+        assert abs(h.correct(0.4, 0.0) - 0.4) < 1e-9   # steer left
         h.yaw = -1.0
         assert h.correct(0.4, 0.0) == MAX_WZ       # capped
         assert h.correct(0.4, 2.3) == 2.3 and h.target is None   # turning releases
@@ -72,7 +72,7 @@ if __name__ == '__main__':
         assert h.correct(-0.4, 0.0) == 0.0         # new hold at the new heading (reverse too)
         h.yaw = 4.9
         assert h.correct(0.0, 0.0) == 0.0 and h.target == 5.0    # stop keeps the target
-        assert abs(h.correct(0.4, 0.0) - 0.2) < 1e-9            # and corrects on the next drive
+        assert abs(h.correct(0.4, 0.0) - 0.4) < 1e-9            # and corrects on the next drive
         print('ok')
     else:
         main()
