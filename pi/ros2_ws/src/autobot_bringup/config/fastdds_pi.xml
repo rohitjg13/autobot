@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Pi-side Fast DDS, set by robot.launch.py. Reliable writers (/tf, /odometry/filtered, ...) only
+     re-send lost packets after a heartbeat, default every 3 s: over the phone hotspot one lost /tf
+     packet stalled transforms on the Mac by ~3 s and Nav2 refused to drive ("Transform data too old").
+     0.1 s heartbeat = recovery in ~0.1 s. -->
+<profiles xmlns="http://www.eprosima.com">
+  <data_writer profile_name="fast_heartbeat" is_default_profile="true">
+    <times>
+      <heartbeatPeriod><sec>0</sec><nanosec>100000000</nanosec></heartbeatPeriod>
+    </times>
+  </data_writer>
+</profiles>

@@ -4,7 +4,7 @@ import os
 
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
-from launch.actions import DeclareLaunchArgument, ExecuteProcess
+from launch.actions import DeclareLaunchArgument, ExecuteProcess, SetEnvironmentVariable
 from launch.conditions import IfCondition
 from launch.substitutions import Command, LaunchConfiguration
 from launch_ros.actions import Node
@@ -20,6 +20,8 @@ def generate_launch_description():
     camera = LaunchConfiguration('camera')
 
     return LaunchDescription([
+        # before any node starts: fast re-send of lost reliable packets (/tf) over the hotspot
+        SetEnvironmentVariable('FASTDDS_DEFAULT_PROFILES_FILE', os.path.join(cfg, 'fastdds_pi.xml')),
         DeclareLaunchArgument('camera', default_value='false',
                               description='start the Pi camera (costs CPU/power)'),
         # ponytail: the IMU script stays in ~/ros2_ws/scripts (spin_cal.py imports it from there)
