@@ -10,7 +10,7 @@ ydlidar_ros2_driver_node:
     abnormal_check_count: 4
     fixed_resolution: true
     reversion: false
-    inverted: false
+    inverted: true      # X2 scans clockwise: false mirrored left/right (2026-11-23)
     auto_reconnect: true
     isSingleChannel: true
     intensity_bit: 0
