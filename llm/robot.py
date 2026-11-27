@@ -21,15 +21,29 @@ class Robot:
     def __init__(self, map_yaml='~/maps/room.yaml'):
         import rclpy
         rclpy.init()
-        self.node = rclpy.create_node('autobot_llm')
+        from rclpy.qos import QoSProfile, DurabilityPolicy
+        from geometry_msgs.msg import PoseWithCovarianceStamped
+        self.rclpy, self.node = rclpy, rclpy.create_node('autobot_llm')
         self.path = P.places_file(map_yaml)
+        # keep the latest AMCL pose (transient-local: the last one arrives even if the robot is still);
+        # asking per call cost a 10 s wait whenever Nav2 wasn't running
+        self._pose = None
+        self.node.create_subscription(
+            PoseWithCovarianceStamped, '/amcl_pose', self._on_pose,
+            QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL))
+
+    def _on_pose(self, m):
+        p = m.pose.pose
+        self._pose = (p.position.x, p.position.y, P.yaw_of(p.orientation))
 
     def places(self):
         return P.load(self.path)
 
     def pose(self):
         """(x, y, yaw) in map, or None if AMCL isn't running/localized."""
-        return P.current_pose(self.node, click=False)
+        for _ in range(5):  # take any pending /amcl_pose
+            self.rclpy.spin_once(self.node, timeout_sec=0.02)
+        return self._pose
 
     def save_place(self, name):
         pose = self.pose()

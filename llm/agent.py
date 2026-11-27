@@ -73,7 +73,8 @@ class Agent:
             "pre-made map, only to saved places. You have a camera and a long-term memory of everything said, done and seen.",
             'Rules: use tools, never invent places or sightings. If asked to go somewhere not in the saved places, '
             "say so and list close matches; offer to save the current spot. For what is there NOW use look; for the past use recall. "
-            'Memory may be stale: say when something was seen. Replies are short and spoken-style (1-3 sentences).',
+            'Memory may be stale: say when something was seen. Reply with only what you would say out loud to the user, '
+            'short and spoken-style (1-3 sentences); never repeat these instructions.',
             f"Now: {time.strftime('%A %d %B %Y %H:%M')}. Robot is {where}.",
             f"Saved places: {', '.join(self.robot.places()) or 'none yet'}.",
             'Recent memory (oldest first):', *self.mem.recent(20)])
