@@ -1,1 +1,4 @@
 .claude/
+__pycache__/
+llm/.env
+llm/data/

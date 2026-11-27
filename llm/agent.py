@@ -1,0 +1,178 @@
+#!/usr/bin/env python3
+"""Talk to the robot in plain language. OpenAI model + tools: go_to, save_place, list_places,
+where_am_i, look, recall. Everything said and done is logged to memory (llm/memory.py).
+
+  scripts/ros_env.sh                       # ROS shell; navigation.launch.py running
+  python llm/agent.py                      # real robot
+  python llm/agent.py --sim                # no robot/ROS: fake places + optional --image photo.jpg
+  python llm/agent.py --once "go to the door"
+Keys/config in llm/.env: OPENAI_API_KEY, QDRANT_API_KEY, optional AUTOBOT_MODEL, QDRANT_URL."""
+import argparse, base64, json, os, sys, time
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from memory import Memory, http, open_tunnel  # noqa: E402
+from robot import nearest  # noqa: E402
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+MODEL = os.environ.get('AUTOBOT_MODEL', 'gpt-5-mini')  # must accept images + tools
+AUTO_LOOK = 'List the notable objects, people and states (door open/closed, lights on/off) you can see. Comma-separated, short.'
+
+TOOLS = [{'type': 'function', 'function': f} for f in [
+    {'name': 'list_places', 'description': 'Saved place names the robot can drive to.',
+     'parameters': {'type': 'object', 'properties': {}}},
+    {'name': 'where_am_i', 'description': "Robot's current position on the map and nearest saved place.",
+     'parameters': {'type': 'object', 'properties': {}}},
+    {'name': 'go_to', 'description': 'Drive to a saved place (exact name from list_places). Blocks until it arrives or fails. '
+                                     'On arrival the robot automatically looks around and remembers what it sees.',
+     'parameters': {'type': 'object', 'properties': {'place': {'type': 'string'}}, 'required': ['place']}},
+    {'name': 'save_place', 'description': "Save the robot's current position under a name, e.g. 'kitchen'.",
+     'parameters': {'type': 'object', 'properties': {'name': {'type': 'string'}}, 'required': ['name']}},
+    {'name': 'look', 'description': "Take a photo with the robot's camera and answer a question about it. "
+                                    'Camera: 640x480, robot height, blurry under ~1 m, no depth.',
+     'parameters': {'type': 'object', 'properties': {'question': {'type': 'string'}}, 'required': ['question']}},
+    {'name': 'recall', 'description': 'Search memory of past commands, trips and things seen '
+                                      '(e.g. "backpack", "what did I ask this morning").',
+     'parameters': {'type': 'object', 'properties': {'query': {'type': 'string'}}, 'required': ['query']}},
+]]
+
+
+def load_env(path):
+    if os.path.exists(path):
+        for line in open(path):
+            k, _, v = line.strip().partition('=')
+            if k and not k.startswith('#') and v and k not in os.environ:
+                os.environ[k] = v
+
+
+def chat(messages, tools=None):
+    body = {'model': MODEL, 'messages': messages}
+    if tools:
+        body['tools'] = tools
+    if MODEL.startswith(('gpt-5', 'o')):
+        body['reasoning_effort'] = os.environ.get('AUTOBOT_REASONING', 'low')
+    r = http('POST', 'https://api.openai.com/v1/chat/completions', body,
+             {'Authorization': f"Bearer {os.environ['OPENAI_API_KEY']}"}, timeout=120)
+    return r['choices'][0]['message']
+
+
+class Agent:
+    def __init__(self, robot, memory, chat_fn=chat, auto_look=True):
+        self.robot, self.mem, self.chat, self.auto_look = robot, memory, chat_fn, auto_look
+
+    def here(self):
+        pose = self.robot.pose()
+        return pose, nearest(self.robot.places(), pose)
+
+    def system_prompt(self):
+        pose, place = self.here()
+        where = f'near {place}' if place else (f'at x={pose[0]:.1f} y={pose[1]:.1f}' if pose else 'unknown (not localized)')
+        return '\n'.join([
+            "You are Autobot, a small indoor wheeled robot (19x25 cm) controlled by voice/text. You drive with Nav2 on a "
+            "pre-made map, only to saved places. You have a camera and a long-term memory of everything said, done and seen.",
+            'Rules: use tools, never invent places or sightings. If asked to go somewhere not in the saved places, '
+            "say so and list close matches; offer to save the current spot. For questions about the past use recall. "
+            'Memory may be stale: say when something was seen. Replies are short and spoken-style (1-3 sentences).',
+            f"Now: {time.strftime('%A %d %B %Y %H:%M')}. Robot is {where}.",
+            f"Saved places: {', '.join(self.robot.places()) or 'none yet'}.",
+            'Recent memory (oldest first):', *self.mem.recent(20)])
+
+    def run_tool(self, name, args):
+        if name == 'list_places':
+            return json.dumps(self.robot.places())
+        if name == 'where_am_i':
+            pose, place = self.here()
+            return f'pose={pose}, nearest place={place}' if pose else 'not localized'
+        if name == 'save_place':
+            ok, msg = self.robot.save_place(args['name'])
+        elif name == 'go_to':
+            ok, msg = self.robot.go_to(args['place'])
+            if ok and self.auto_look:
+                seen = self.look(AUTO_LOOK, log=False)
+                if seen:
+                    pose, place = self.here()
+                    self.mem.log('sighting', f'saw: {seen}', place, pose)
+                    msg += f'. Saw: {seen}'
+        elif name == 'look':
+            return self.look(args['question']) or 'camera gave no image (is it started? robot.launch.py camera:=true)'
+        elif name == 'recall':
+            return '\n'.join(self.mem.recall(args['query'])) or 'nothing in memory about that'
+        else:
+            return f'unknown tool {name}'
+        pose, place = self.here()
+        self.mem.log('tool', f"{name}({json.dumps(args)}) -> {msg}", place, pose)
+        return msg
+
+    def look(self, question, log=True):
+        jpg = self.robot.frame()
+        if not jpg:
+            return None
+        url = 'data:image/jpeg;base64,' + base64.b64encode(jpg).decode()
+        answer = self.chat([{'role': 'user', 'content': [
+            {'type': 'text', 'text': f"You are a small robot's camera (low-res, near the floor). Answer briefly: {question}"},
+            {'type': 'image_url', 'image_url': {'url': url, 'detail': 'low'}}]}])['content']
+        if log:
+            pose, place = self.here()
+            self.mem.log('sighting', f'look "{question}": {answer}', place, pose)
+        return answer
+
+    def handle(self, text, max_steps=10):
+        pose, place = self.here()
+        self.mem.log('user', text, place, pose)
+        messages = [{'role': 'system', 'content': self.system_prompt()}, {'role': 'user', 'content': text}]
+        for _ in range(max_steps):
+            msg = self.chat(messages, TOOLS)
+            if not msg.get('tool_calls'):
+                break
+            messages.append({'role': 'assistant', 'content': msg.get('content'), 'tool_calls': msg['tool_calls']})
+            for tc in msg['tool_calls']:
+                args = json.loads(tc['function']['arguments'] or '{}')
+                print(f"  -> {tc['function']['name']}({args})", flush=True)
+                messages.append({'role': 'tool', 'tool_call_id': tc['id'],
+                                 'content': self.run_tool(tc['function']['name'], args)})
+        reply = msg.get('content') or '(done)'
+        pose, place = self.here()
+        self.mem.log('assistant', reply, place, pose)
+        return reply
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument('--sim', action='store_true', help='no ROS: fake robot (places in llm/data/sim_places.yaml)')
+    p.add_argument('--image', help='--sim: photo to use as the camera frame')
+    p.add_argument('--map', default='~/maps/room.yaml')
+    p.add_argument('--once', help='handle one command and exit')
+    a = p.parse_args()
+    load_env(os.path.join(HERE, '.env'))
+    if not os.environ.get('OPENAI_API_KEY'):
+        sys.exit('put OPENAI_API_KEY=sk-... in llm/.env')
+
+    qurl = os.environ.get('QDRANT_URL', 'http://127.0.0.1:16333')
+    if qurl.startswith('http://127.0.0.1:16333') and not open_tunnel():
+        qurl = None  # SQLite only; events sync to Qdrant on a later run
+    if a.sim:
+        from robot import FakeRobot
+        robot, name = FakeRobot(os.path.join(HERE, 'data', 'sim_places.yaml'), a.image), 'sim_memory'
+    else:
+        from robot import Robot
+        robot, name = Robot(a.map), 'memory'
+    # sim gets its own DB and Qdrant collection so tests never pollute the real memory
+    mem = Memory(os.path.join(HERE, 'data', name + '.db'), qurl, os.environ.get('QDRANT_API_KEY'), 'autobot_' + name)
+    agent = Agent(robot, mem)
+
+    for text in ([a.once] if a.once else iter(lambda: input('\nyou> '), None)):
+        if text.strip().lower() in ('exit', 'quit'):
+            break
+        if text.strip():
+            try:
+                print('bot>', agent.handle(text.strip()))
+            except KeyboardInterrupt:
+                print('\n(stopped)')
+            except OSError as e:  # network/API trouble: keep the session alive
+                print(f'bot> (error talking to OpenAI: {e})')
+
+
+if __name__ == '__main__':
+    try:
+        main()
+    except (KeyboardInterrupt, EOFError):
+        print()

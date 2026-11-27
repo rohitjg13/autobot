@@ -154,6 +154,28 @@ Places are saved in `~/maps/room_places.yaml` (next to the map; a new map needs 
 `--map ~/maps/other.yaml` picks another map). `--click` places face along +x of the map. Keep places
 ~0.4 m or more from walls, or Nav2 may refuse them.
 
+## 9. Talk to the robot (LLM)
+
+Needs: step 8 running (robot localized), Mac on the hotspot with internet.
+One-time: put your OpenAI key in `llm/.env` (`OPENAI_API_KEY=sk-...`; the file is gitignored and already has the Qdrant key).
+
+```bash
+python llm/agent.py            # in a scripts/ros_env.sh terminal
+```
+
+Type in plain English: "save this spot as kitchen", "go to the kitchen", "is the door open?",
+"where did you last see my bag?", "what did I ask you this morning?". `exit` quits; Ctrl-C during a
+drive cancels the Nav2 goal.
+
+- On every arrival it takes a photo and remembers what it saw. For the camera, start the Pi with
+  `robot.launch.py camera:=true`; without it everything works except looking.
+- Memory: `llm/data/memory.db` on the Mac (SQLite, the real copy) + search vectors in Qdrant on the VPS
+  (collection `autobot_memory`, reached by an SSH tunnel to `vps` that the agent opens itself).
+  If the VPS is unreachable it still works and catches up next run.
+- No robot? `python llm/agent.py --sim --image some_photo.jpg` uses fake places and that photo.
+- Check without network: `python llm/test_llm.py` prints `ok`.
+- Model: `AUTOBOT_MODEL` in `llm/.env` (default `gpt-5-mini`; must take images and tools).
+
 ---
 
 ## Troubleshooting
