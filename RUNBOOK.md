@@ -3,9 +3,9 @@
 The plan for the first full test: map a room, then let the robot drive itself.
 
 **Who does what:**
-- **Pi** (`rohitjg@172.20.10.4`): runs only the drivers: lidar, camera, IMU, Arduino
+- **Pi** (`rohitjg@autobot.local`): runs only the drivers: lidar, camera, IMU, Arduino
   (motors and encoders), and the EKF that turns wheels and IMU into odometry.
-- **Mac** (`172.20.10.3`): runs everything heavy: mapping (slam_toolbox), self-driving
+- **Mac** (hotspot IP varies): runs everything heavy: mapping (slam_toolbox), self-driving
   (Nav2) and the 3D view (rviz).
 - They talk over the phone hotspot with ROS 2 (DDS, domain 0). No cables between them.
 
@@ -16,15 +16,15 @@ cd ~/Desktop/projects/autobot
 scripts/ros_env.sh        # opens a ROS shell (pixi) with the right network settings
 ```
 
-Every "Pi terminal" is `ssh rohitjg@172.20.10.4`.
+Every "Pi terminal" is `ssh rohitjg@autobot.local`.
 
 ---
 
 ## 1. Power on
 
 1. Turn on the phone hotspot. Connect the Mac to it.
-2. Power the Pi. Wait about a minute, then check from a Mac terminal: `ping 172.20.10.4`.
-3. **Check the clocks match.** Run `date` on the Mac and on the Pi (`ssh rohitjg@172.20.10.4 date`).
+2. Power the Pi. Wait about a minute, then check from a Mac terminal: `ping autobot.local`.
+3. **Check the clocks match.** Run `date` on the Mac and on the Pi (`ssh rohitjg@autobot.local date`).
    They must agree to within about a second. The Pi sets its clock from the internet
    (systemd-timesyncd) through the hotspot, so it needs the hotspot to have mobile data.
    If it's wrong: on the Pi, `timedatectl` (look for "System clock synchronized: yes");
@@ -46,14 +46,14 @@ so the 4 GB Pi doesn't run out of memory). Without `--build` it only copies.
 ## 3. First time only: install the Pi's extra packages
 
 ```bash
-ssh -t rohitjg@172.20.10.4 'sudo apt install -y ros-jazzy-ros2-control ros-jazzy-ros2-controllers ros-jazzy-xacro ros-jazzy-robot-state-publisher ros-jazzy-robot-localization libserial-dev ros-jazzy-teleop-twist-keyboard'
+ssh -t rohitjg@autobot.local 'sudo apt install -y ros-jazzy-ros2-control ros-jazzy-ros2-controllers ros-jazzy-xacro ros-jazzy-robot-state-publisher ros-jazzy-robot-localization libserial-dev ros-jazzy-teleop-twist-keyboard'
 ```
 Then run step 2 again. (Same list as `pi/README.md`.)
 
 ## 4. Start the robot (Pi)
 
 ```bash
-ssh rohitjg@172.20.10.4
+ssh rohitjg@autobot.local
 ros2 launch autobot_bringup robot.launch.py      # add camera:=true for the camera
 ```
 Leave that Pi terminal open. Ctrl-C stops everything.

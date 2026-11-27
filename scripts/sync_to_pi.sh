@@ -3,7 +3,7 @@
 #   scripts/sync_to_pi.sh            copy only
 #   scripts/sync_to_pi.sh --build    copy, then colcon build on the Pi
 set -euo pipefail
-PI=rohitjg@172.20.10.4
+PI=${PI:-rohitjg@autobot.local}   # mDNS name: the hotspot hands the Pi a different IP at times
 cd "$(dirname "$0")/.."   # repo root
 
 run() { echo "+ $*"; "$@"; }
