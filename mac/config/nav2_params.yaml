@@ -107,7 +107,7 @@ controller_server:
       stateful: True
       plugin: "nav2_controller::SimpleGoalChecker"
       xy_goal_tolerance: 0.25
-      yaw_goal_tolerance: 0.4    # MOTOR: in-place turns are >= 2.2 rad/s and overshoot
+      yaw_goal_tolerance: 0.2    # ~11 deg; was 0.4. MOTOR: in-place turns are >= 2.2 rad/s and overshoot, back to 0.4 if it rocks
     # Regulated Pure Pursuit, not MPPI/DWB: those sample velocities all the way down to 0,
     # and most of those samples are speeds these motors can't do (stall < 0.27 m/s).
     # RPP drives one chosen speed along the path, has explicit floors
