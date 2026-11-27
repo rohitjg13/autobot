@@ -175,7 +175,7 @@ drive cancels the Nav2 goal.
   If the VPS is unreachable it still works and catches up next run.
 - No robot? `python llm/agent.py --sim --image some_photo.jpg` uses fake places and that photo.
 - Check without network: `python llm/test_llm.py` prints `ok`.
-- Model: `AUTOBOT_MODEL` in `llm/.env` (default `gemini-flash-latest`, or `gpt-5-mini` with OpenAI; must take
+- Model: `AUTOBOT_MODEL` in `llm/.env` (default `gemini-flash-lite-latest`: the bigger Flash models timed out on the free tier; or `gpt-5-mini` with OpenAI; must take
   images and tools). Each provider has its own Qdrant collection (`autobot_memory_gemini`, ...); switching
   re-indexes the SQLite memory automatically.
 

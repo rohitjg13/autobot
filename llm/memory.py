@@ -7,7 +7,7 @@ import json, os, socket, sqlite3, subprocess, sys, time, urllib.error, urllib.re
 
 # Both speak OpenAI's HTTP format (Gemini via its OpenAI-compatible endpoint).
 #           base URL                                                   key env var       chat model            embedding model
-PROVIDERS = {'gemini': ('https://generativelanguage.googleapis.com/v1beta/openai', 'GEMINI_API_KEY', 'gemini-flash-latest', 'gemini-embedding-001'),
+PROVIDERS = {'gemini': ('https://generativelanguage.googleapis.com/v1beta/openai', 'GEMINI_API_KEY', 'gemini-flash-lite-latest', 'gemini-embedding-001'),
              'openai': ('https://api.openai.com/v1', 'OPENAI_API_KEY', 'gpt-5-mini', 'text-embedding-3-small')}
 
 
