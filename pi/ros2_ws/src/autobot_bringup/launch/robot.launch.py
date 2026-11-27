@@ -49,7 +49,8 @@ def generate_launch_description():
         Node(package='camera_ros', executable='camera_node', condition=IfCondition(camera),
              # orientation 180: the camera is mounted upside down (libcamera rotates it, no CPU cost).
              # AfMode 2: continuous autofocus (Camera Module 3 / imx708; ignored by fixed-focus sensors)
-             parameters=[{'width': 640, 'height': 480, 'frame_id': 'camera_link',
+             # 640x360: the imx708 sensor is 16:9, a 4:3 size crops the sides (looks zoomed in)
+             parameters=[{'width': 640, 'height': 360, 'frame_id': 'camera_link',
                           'orientation': 180, 'AfMode': 2}],
              # Raspberry Pi libcamera fork, see pi/camera/start_camera.sh
              additional_env={'LD_LIBRARY_PATH': os.path.expanduser(
