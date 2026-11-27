@@ -14,9 +14,9 @@
   <!-- Geometry for visuals/TF only. Odometry uses wheel_radius/wheel_separation in autobot_bringup/config/controllers.yaml. -->
   <xacro:property name="wheel_r" value="0.04325"/>
   <xacro:property name="wheel_w" value="0.025"/>
-  <xacro:property name="track" value="0.22"/>          <!-- physical spacing, wheel centre to centre -->
-  <xacro:property name="chassis_l" value="0.25"/>      <!-- MEASURE -->
-  <xacro:property name="chassis_w" value="0.17"/>      <!-- MEASURE -->
+  <xacro:property name="track" value="0.225"/>         <!-- physical spacing, wheel centre to centre -->
+  <xacro:property name="chassis_l" value="0.19"/>      <!-- measured 2026-11-27 -->
+  <xacro:property name="chassis_w" value="0.20"/>      <!-- 0.25 over the wheels minus 2 wheel widths -->
   <xacro:property name="chassis_h" value="0.06"/>      <!-- MEASURE -->
 
   <!-- MEASURE: sensor mounts relative to base_link (floor, chassis centre), metres / radians. Placeholders! -->
