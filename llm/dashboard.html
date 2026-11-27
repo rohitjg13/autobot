@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Autobot</title>
+<style>
+  :root { --bg:#f4f3ef; --card:#fff; --ink:#1d1d1b; --mute:#65635d; --line:#e4e2db; --accent:#2f6f5e; --stop:#c8372d; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.45 -apple-system, system-ui, sans-serif; background:var(--bg); color:var(--ink); }
+  header { display:flex; align-items:center; gap:12px; padding:14px 20px; border-bottom:1px solid var(--line); background:var(--card); }
+  header h1 { font-size:17px; margin:0; letter-spacing:.2px; }
+  .pill { font-size:12px; padding:3px 10px; border-radius:99px; background:#ecebe5; color:var(--mute); }
+  .pill.ok { background:#e1efe9; color:var(--accent); } .pill.busy { background:#fbecd3; color:#8a5a10; }
+  header .model { margin-left:auto; font-size:12px; color:var(--mute); }
+  main { display:grid; grid-template-columns: minmax(320px, 1.1fr) 1fr; gap:16px; padding:16px 20px; max-width:1400px; margin:0 auto; }
+  @media (max-width: 860px) { main { grid-template-columns: 1fr; } }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px; }
+  .card h2 { font-size:12px; text-transform:uppercase; letter-spacing:.8px; color:var(--mute); margin:0 0 10px; font-weight:600; }
+  .col { display:flex; flex-direction:column; gap:16px; min-width:0; }
+  #cam { width:100%; aspect-ratio:16/9; object-fit:cover; border-radius:8px; background:#222; display:block; }
+  #camnote { color:var(--mute); font-size:13px; margin-top:6px; }
+  #stop { width:100%; padding:14px; font-size:17px; font-weight:700; color:#fff; background:var(--stop); border:0; border-radius:10px; cursor:pointer; }
+  #stop:active { transform:scale(.99); }
+  .where { font-size:14px; } .where b { font-weight:600; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+  .chip { border:1px solid var(--line); background:#faf9f6; padding:6px 12px; border-radius:99px; cursor:pointer; font-size:14px; }
+  .chip:hover { border-color:var(--accent); color:var(--accent); }
+  .row { display:flex; gap:8px; margin-top:10px; }
+  input { flex:1; padding:10px 12px; border:1px solid var(--line); border-radius:8px; font:inherit; background:#fff; }
+  button.go { padding:10px 16px; border:0; border-radius:8px; background:var(--accent); color:#fff; font:inherit; font-weight:600; cursor:pointer; }
+  button:disabled { opacity:.5; cursor:default; }
+  #chat { height:340px; overflow-y:auto; display:flex; flex-direction:column; gap:8px; padding-right:4px; }
+  .msg { max-width:85%; padding:8px 12px; border-radius:12px; white-space:pre-wrap; }
+  .you { align-self:flex-end; background:var(--accent); color:#fff; border-bottom-right-radius:4px; }
+  .bot { align-self:flex-start; background:#efeee9; border-bottom-left-radius:4px; }
+  .steps { align-self:flex-start; font:12px/1.4 ui-monospace, Menlo, monospace; color:var(--mute); white-space:pre-wrap; }
+  #mem { height:300px; overflow-y:auto; font:12.5px/1.5 ui-monospace, Menlo, monospace; }
+  #mem div { padding:3px 0; border-bottom:1px dashed var(--line); }
+  .k-sighting { color:#2f5f8a; } .k-tool { color:#6b5a2a; } .k-user { color:var(--ink); } .k-assistant { color:var(--mute); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Autobot</h1>
+  <span id="status" class="pill">connecting…</span>
+  <span class="model" id="model"></span>
+</header>
+<main>
+  <div class="col">
+    <div class="card">
+      <h2>Camera</h2>
+      <img id="cam" alt="robot camera" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
+      <div id="camnote"></div>
+    </div>
+    <button id="stop" title="Cancel any Nav2 goal now">STOP</button>
+    <div class="card">
+      <h2>Position &amp; places</h2>
+      <div class="where" id="where">—</div>
+      <div class="chips" id="places"></div>
+      <div class="row">
+        <input id="newplace" placeholder="Name this spot (e.g. kitchen)" maxlength="40">
+        <button class="go" id="save">Save</button>
+      </div>
+    </div>
+  </div>
+  <div class="col">
+    <div class="card">
+      <h2>Talk to the robot</h2>
+      <div id="chat"></div>
+      <form class="row" id="form">
+        <input id="text" placeholder="e.g. go to the desk and tell me if the laptop is open" autocomplete="off" maxlength="500">
+        <button class="go" id="send">Send</button>
+      </form>
+    </div>
+    <div class="card">
+      <h2>Memory (newest last)</h2>
+      <div id="mem"></div>
+    </div>
+  </div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+let busy = false, stepsEl = null;
+
+function add(cls, text) {
+  const d = document.createElement('div');
+  d.className = cls; d.textContent = text;
+  $('chat').appendChild(d); $('chat').scrollTop = 1e9;
+  return d;
+}
+
+async function send(text) {
+  if (!text || busy) return;
+  add('msg you', text);
+  stepsEl = add('steps', 'thinking…');
+  busy = true; $('send').disabled = true;
+  try {
+    const r = await fetch('/api/chat', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({text})});
+    const j = await r.json();
+    add('msg bot', j.reply || j.error || '(no reply)');
+  } catch (e) { add('msg bot', '(dashboard lost connection: ' + e + ')'); }
+  busy = false; $('send').disabled = false; stepsEl = null; refresh();
+}
+
+$('form').onsubmit = e => { e.preventDefault(); const t = $('text').value.trim(); $('text').value = ''; send(t); };
+$('save').onclick = () => { const n = $('newplace').value.trim(); if (n) { $('newplace').value = ''; send('save this spot as ' + n); } };
+$('stop').onclick = async () => { await fetch('/api/stop', {method: 'POST'}); add('steps', '■ stop sent: Nav2 goal cancelled'); };
+
+async function refresh() {
+  try {
+    const s = await (await fetch('/api/state')).json();
+    $('model').textContent = s.model + (s.sim ? ' · SIM' : '');
+    const st = $('status');
+    if (s.busy) { st.className = 'pill busy'; st.textContent = 'working…'; }
+    else if (s.pose) { st.className = 'pill ok'; st.textContent = 'localized'; }
+    else { st.className = 'pill'; st.textContent = 'not localized'; }
+    $('where').innerHTML = '';
+    const w = $('where');
+    if (s.pose) { w.append('At '); const b = document.createElement('b'); b.textContent = s.place || `x ${s.pose[0]}, y ${s.pose[1]}`; w.append(b);
+      if (s.place) w.append(` (x ${s.pose[0]}, y ${s.pose[1]})`); }
+    else w.textContent = 'Not localized: start navigation and set 2D Pose Estimate in rviz.';
+    const pl = $('places'); pl.innerHTML = '';
+    const names = Object.keys(s.places || {});
+    if (!names.length) pl.textContent = 'No saved places yet.';
+    names.forEach(n => { const c = document.createElement('span'); c.className = 'chip'; c.textContent = '→ ' + n;
+      c.title = 'go to ' + n; c.onclick = () => send('go to ' + n); pl.appendChild(c); });
+    if (stepsEl && s.trace.length) { stepsEl.textContent = s.trace.join('\n'); $('chat').scrollTop = 1e9; }
+    const m = $('mem'), atBottom = m.scrollTop + m.clientHeight >= m.scrollHeight - 20;
+    m.innerHTML = '';
+    s.memory.forEach(line => { const d = document.createElement('div');
+      const k = (line.match(/\] (\w+):/) || [])[1]; d.className = 'k-' + k; d.textContent = line; m.appendChild(d); });
+    if (atBottom) m.scrollTop = 1e9;
+  } catch (e) { $('status').className = 'pill'; $('status').textContent = 'dashboard offline'; }
+}
+
+let camFails = 0;
+function camLoop() {
+  const img = new Image();
+  img.onload = () => { $('cam').src = img.src; $('camnote').textContent = ''; camFails = 0; setTimeout(camLoop, 400); };
+  img.onerror = () => { if (++camFails > 2) $('camnote').textContent = 'No camera image (start the Pi with camera:=true).'; setTimeout(camLoop, 1500); };
+  img.src = '/frame.jpg?' + Date.now();
+}
+
+refresh(); setInterval(refresh, 1000); camLoop();
+</script>
+</body>
+</html>

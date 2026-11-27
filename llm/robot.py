@@ -1,10 +1,10 @@
 """The robot as the LLM sees it: named places, go_to, current pose, one camera frame.
 Real robot = ROS 2 (Nav2 + AMCL + camera_ros), reusing mac/scripts/places.py.
 FakeRobot = same interface with no ROS, for testing the agent with the robot off."""
-import math, os, sys
+import math, os, sys, time
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'mac', 'scripts'))
-import places as P  # noqa: E402  (load/store/places_file/go_to/current_pose/wait_for)
+import places as P  # noqa: E402  (load/store/places_file/yaw_of)
 
 CAMERA_TOPIC = os.environ.get('AUTOBOT_CAMERA_TOPIC', '/camera/image_raw/compressed')
 
@@ -18,32 +18,57 @@ def nearest(places, pose, max_dist=1.5):
 
 
 class Robot:
+    """ROS runs in a background thread (executor), so the camera and pose stay live while a
+    goal is driving and the web dashboard can read them from other threads."""
+
     def __init__(self, map_yaml='~/maps/room.yaml'):
-        import rclpy
-        rclpy.init()
-        from rclpy.qos import QoSProfile, DurabilityPolicy
+        import threading, rclpy
+        from rclpy.action import ActionClient
+        from rclpy.executors import SingleThreadedExecutor
+        from rclpy.qos import QoSProfile, DurabilityPolicy, qos_profile_sensor_data
         from geometry_msgs.msg import PoseWithCovarianceStamped
-        self.rclpy, self.node = rclpy, rclpy.create_node('autobot_llm')
+        from sensor_msgs.msg import CompressedImage
+        from nav2_msgs.action import NavigateToPose
+        from action_msgs.srv import CancelGoal
+        rclpy.init()
+        self.node = rclpy.create_node('autobot_llm')
         self.path = P.places_file(map_yaml)
-        # keep the latest AMCL pose (transient-local: the last one arrives even if the robot is still);
-        # asking per call cost a 10 s wait whenever Nav2 wasn't running
-        self._pose = None
-        self.node.create_subscription(
-            PoseWithCovarianceStamped, '/amcl_pose', self._on_pose,
-            QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL))
+        self._pose, self._frame, self._frame_t = None, None, 0.0
+        # AMCL publishes transient-local: the last pose arrives even if the robot is standing still
+        self.node.create_subscription(PoseWithCovarianceStamped, '/amcl_pose', self._on_pose,
+                                      QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL))
+        self.node.create_subscription(CompressedImage, CAMERA_TOPIC, self._on_frame, qos_profile_sensor_data)
+        self.nav = ActionClient(self.node, NavigateToPose, '/navigate_to_pose')
+        self.cancel_cli = self.node.create_client(CancelGoal, '/navigate_to_pose/_action/cancel_goal')
+        self.Goal = NavigateToPose.Goal
+        ex = SingleThreadedExecutor()
+        ex.add_node(self.node)
+        threading.Thread(target=ex.spin, daemon=True).start()
 
     def _on_pose(self, m):
         p = m.pose.pose
         self._pose = (p.position.x, p.position.y, P.yaw_of(p.orientation))
+
+    def _on_frame(self, m):
+        self._frame, self._frame_t = bytes(m.data), time.time()
+
+    @staticmethod
+    def _wait(future, timeout):
+        end = time.time() + timeout
+        while not future.done() and time.time() < end:
+            time.sleep(0.05)
+        return future.result() if future.done() else None
 
     def places(self):
         return P.load(self.path)
 
     def pose(self):
         """(x, y, yaw) in map, or None if AMCL isn't running/localized."""
-        for _ in range(5):  # take any pending /amcl_pose
-            self.rclpy.spin_once(self.node, timeout_sec=0.02)
         return self._pose
+
+    def frame(self):
+        """Latest camera JPEG (< 2 s old), or None (camera off: robot.launch.py camera:=true)."""
+        return self._frame if time.time() - self._frame_t < 2 else None
 
     def save_place(self, name):
         pose = self.pose()
@@ -54,30 +79,42 @@ class Robot:
         P.store(self.path, places)
         return True, f'saved {name} at x={pose[0]:.2f} y={pose[1]:.2f}'
 
-    def go_to(self, name):
-        places = self.places()
-        if name not in places:
+    def go_to(self, name, timeout=180.0):
+        # ponytail: same steps as places.go_to, but waits on futures instead of spinning (the
+        # executor thread spins); keep the two in step if Nav2 handling changes
+        from action_msgs.msg import GoalStatus
+        place = self.places().get(name)
+        if not place:
             return False, f"unknown place '{name}'"
+        if not self.nav.wait_for_server(timeout_sec=10):
+            return False, 'Nav2 not running (/navigate_to_pose has no server)'
+        goal = self.Goal()
+        goal.pose.header.frame_id = 'map'
+        goal.pose.header.stamp = self.node.get_clock().now().to_msg()
+        goal.pose.pose.position.x, goal.pose.pose.position.y = float(place['x']), float(place['y'])
+        goal.pose.pose.orientation.z = math.sin(place['yaw'] / 2)
+        goal.pose.pose.orientation.w = math.cos(place['yaw'] / 2)
         try:
-            return P.go_to(self.node, places[name])
+            handle = self._wait(self.nav.send_goal_async(goal), 10)
+            if not handle or not handle.accepted:
+                return False, 'Nav2 rejected the goal'
+            result = self._wait(handle.get_result_async(), timeout)
         except KeyboardInterrupt:
             self.cancel_all()
             raise
+        if result is None:
+            self.cancel_all()
+            return False, f'timed out after {timeout:.0f} s, goal cancelled'
+        if result.status == GoalStatus.STATUS_SUCCEEDED:
+            return True, 'arrived'
+        return False, {GoalStatus.STATUS_ABORTED: 'Nav2 aborted (no path, or stuck)',
+                       GoalStatus.STATUS_CANCELED: 'cancelled (stop pressed)'}.get(result.status, f'failed (status {result.status})')
 
     def cancel_all(self):
-        """Cancel every Nav2 goal (Ctrl-C would otherwise leave the robot driving)."""
-        import rclpy
+        """Cancel every Nav2 goal (empty request = all goals)."""
         from action_msgs.srv import CancelGoal
-        cli = self.node.create_client(CancelGoal, '/navigate_to_pose/_action/cancel_goal')
-        if cli.wait_for_service(timeout_sec=2):
-            rclpy.spin_until_future_complete(self.node, cli.call_async(CancelGoal.Request()), timeout_sec=2)
-
-    def frame(self):
-        """Latest camera frame as JPEG bytes, or None (camera off: robot.launch.py camera:=true)."""
-        from rclpy.qos import qos_profile_sensor_data
-        from sensor_msgs.msg import CompressedImage
-        m = P.wait_for(self.node, CompressedImage, CAMERA_TOPIC, qos_profile_sensor_data, 3)
-        return bytes(m.data) if m else None
+        if self.cancel_cli.wait_for_service(timeout_sec=2):
+            self._wait(self.cancel_cli.call_async(CancelGoal.Request()), 2)
 
 
 class FakeRobot:
@@ -105,6 +142,9 @@ class FakeRobot:
             return False, f"unknown place '{name}'"
         self._pose = (pl['x'], pl['y'], pl['yaw'])
         return True, 'arrived'
+
+    def cancel_all(self):
+        pass
 
     def frame(self):
         if self.image and os.path.exists(self.image):

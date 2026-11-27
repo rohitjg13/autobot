@@ -60,6 +60,11 @@ def chat(messages, tools=None):
 class Agent:
     def __init__(self, robot, memory, chat_fn=chat, auto_look=True):
         self.robot, self.mem, self.chat, self.auto_look = robot, memory, chat_fn, auto_look
+        self.trace = []  # steps of the command in progress, for the dashboard
+
+    def step(self, text):
+        print(text, flush=True)
+        self.trace.append(text)
 
     def here(self):
         pose = self.robot.pose()
@@ -119,6 +124,7 @@ class Agent:
         return answer
 
     def handle(self, text, max_steps=10):
+        self.trace = []
         pose, place = self.here()
         self.mem.log('user', text, place, pose)
         messages = [{'role': 'system', 'content': self.system_prompt()}, {'role': 'user', 'content': text}]
@@ -129,27 +135,22 @@ class Agent:
             messages.append({'role': 'assistant', 'content': msg.get('content'), 'tool_calls': msg['tool_calls']})
             for tc in msg['tool_calls']:
                 args = json.loads(tc['function']['arguments'] or '{}')
-                print(f"  -> {tc['function']['name']}({args})", flush=True)
-                messages.append({'role': 'tool', 'tool_call_id': tc['id'],
-                                 'content': self.run_tool(tc['function']['name'], args)})
+                self.step(f"  -> {tc['function']['name']}({args})")
+                out = self.run_tool(tc['function']['name'], args)
+                self.step(f'     {out[:200]}')
+                messages.append({'role': 'tool', 'tool_call_id': tc['id'], 'content': out})
         reply = msg.get('content') or '(done)'
         pose, place = self.here()
         self.mem.log('assistant', reply, place, pose)
         return reply
 
 
-def main():
-    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument('--sim', action='store_true', help='no ROS: fake robot (places in llm/data/sim_places.yaml)')
-    p.add_argument('--image', help='--sim: photo to use as the camera frame')
-    p.add_argument('--map', default='~/maps/room.yaml')
-    p.add_argument('--once', help='handle one command and exit')
-    a = p.parse_args()
+def build(a):
+    """Agent from parsed args (--sim/--image/--map); shared by this CLI and llm/dashboard.py."""
     load_env(os.path.join(HERE, '.env'))
     if not provider()[2]:
         sys.exit(f"no API key for provider '{provider()[0]}': put GEMINI_API_KEY=... (or OPENAI_API_KEY with "
                  'AUTOBOT_PROVIDER=openai) in llm/.env')
-
     qurl = os.environ.get('QDRANT_URL', 'http://127.0.0.1:16333')
     if qurl.startswith('http://127.0.0.1:16333') and not open_tunnel():
         qurl = None  # SQLite only; events sync to Qdrant on a later run
@@ -162,7 +163,21 @@ def main():
     # sim gets its own DB and Qdrant collection so tests never pollute the real memory
     mem = Memory(os.path.join(HERE, 'data', name + '.db'), qurl, os.environ.get('QDRANT_API_KEY'),
                  f'autobot_{name}_{provider()[0]}')  # vectors differ per provider
-    agent = Agent(robot, mem)
+    return Agent(robot, mem)
+
+
+def add_args(p):
+    p.add_argument('--sim', action='store_true', help='no ROS: fake robot (places in llm/data/sim_places.yaml)')
+    p.add_argument('--image', help='--sim: photo to use as the camera frame')
+    p.add_argument('--map', default='~/maps/room.yaml')
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    add_args(p)
+    p.add_argument('--once', help='handle one command and exit')
+    a = p.parse_args()
+    agent = build(a)
 
     for text in ([a.once] if a.once else iter(lambda: input('\nyou> '), None)):
         if text.strip().lower() in ('exit', 'quit'):
@@ -173,7 +188,7 @@ def main():
             except KeyboardInterrupt:
                 print('\n(stopped)')
             except OSError as e:  # network/API trouble: keep the session alive
-                print(f'bot> (error talking to OpenAI: {e})')
+                print(f'bot> (error talking to the AI provider: {e})')
 
 
 if __name__ == '__main__':

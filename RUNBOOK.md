@@ -164,6 +164,11 @@ already has the Qdrant key). For OpenAI instead: `AUTOBOT_PROVIDER=openai` + `OP
 python llm/agent.py            # in a scripts/ros_env.sh terminal
 ```
 
+Or the web dashboard: `python llm/dashboard.py`, then open http://localhost:8080. It has a chat box, the
+live camera, position and saved places (click one to drive there), the memory log and a big **STOP**
+(cancels the Nav2 goal). `--host 0.0.0.0` makes it reachable from your phone on the hotspot (there's no login,
+so only do that on your own network). `--sim --image photo.jpg` works there too.
+
 Type in plain English: "save this spot as kitchen", "go to the kitchen", "is the door open?",
 "where did you last see my bag?", "what did I ask you this morning?". `exit` quits; Ctrl-C during a
 drive cancels the Nav2 goal.

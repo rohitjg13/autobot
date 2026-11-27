@@ -54,7 +54,7 @@ def open_tunnel(local_port=16333, host='vps'):
 class Memory:
     def __init__(self, db_path, qdrant_url=None, qdrant_key=None, collection='autobot_memory'):
         os.makedirs(os.path.dirname(os.path.abspath(db_path)), exist_ok=True)
-        self.db = sqlite3.connect(db_path)
+        self.db = sqlite3.connect(db_path, check_same_thread=False)  # dashboard threads; sqlite is serialized
         self.db.row_factory = sqlite3.Row
         self.db.execute('PRAGMA journal_mode=WAL')
         self.db.execute('''CREATE TABLE IF NOT EXISTS events (
