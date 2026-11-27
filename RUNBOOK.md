@@ -157,7 +157,8 @@ Places are saved in `~/maps/room_places.yaml` (next to the map; a new map needs 
 ## 9. Talk to the robot (LLM)
 
 Needs: step 8 running (robot localized), Mac on the hotspot with internet.
-One-time: put your OpenAI key in `llm/.env` (`OPENAI_API_KEY=sk-...`; the file is gitignored and already has the Qdrant key).
+One-time: put a Gemini key in `llm/.env` (`GEMINI_API_KEY=...`, free at aistudio.google.com; the file is gitignored and
+already has the Qdrant key). For OpenAI instead: `AUTOBOT_PROVIDER=openai` + `OPENAI_API_KEY=sk-...`.
 
 ```bash
 python llm/agent.py            # in a scripts/ros_env.sh terminal
@@ -170,11 +171,13 @@ drive cancels the Nav2 goal.
 - On every arrival it takes a photo and remembers what it saw. For the camera, start the Pi with
   `robot.launch.py camera:=true`; without it everything works except looking.
 - Memory: `llm/data/memory.db` on the Mac (SQLite, the real copy) + search vectors in Qdrant on the VPS
-  (collection `autobot_memory`, reached by an SSH tunnel to `vps` that the agent opens itself).
+  (collection `autobot_memory_<provider>`, reached by an SSH tunnel to `vps` that the agent opens itself).
   If the VPS is unreachable it still works and catches up next run.
 - No robot? `python llm/agent.py --sim --image some_photo.jpg` uses fake places and that photo.
 - Check without network: `python llm/test_llm.py` prints `ok`.
-- Model: `AUTOBOT_MODEL` in `llm/.env` (default `gpt-5-mini`; must take images and tools).
+- Model: `AUTOBOT_MODEL` in `llm/.env` (default `gemini-flash-latest`, or `gpt-5-mini` with OpenAI; must take
+  images and tools). Each provider has its own Qdrant collection (`autobot_memory_gemini`, ...); switching
+  re-indexes the SQLite memory automatically.
 
 ---
 

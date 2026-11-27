@@ -1,20 +1,20 @@
 #!/usr/bin/env python3
-"""Talk to the robot in plain language. OpenAI model + tools: go_to, save_place, list_places,
+"""Talk to the robot in plain language. Gemini (default) or OpenAI model + tools: go_to, save_place, list_places,
 where_am_i, look, recall. Everything said and done is logged to memory (llm/memory.py).
 
   scripts/ros_env.sh                       # ROS shell; navigation.launch.py running
   python llm/agent.py                      # real robot
   python llm/agent.py --sim                # no robot/ROS: fake places + optional --image photo.jpg
   python llm/agent.py --once "go to the door"
-Keys/config in llm/.env: OPENAI_API_KEY, QDRANT_API_KEY, optional AUTOBOT_MODEL, QDRANT_URL."""
+Keys/config in llm/.env: GEMINI_API_KEY, QDRANT_API_KEY; optional AUTOBOT_PROVIDER=openai + OPENAI_API_KEY,
+AUTOBOT_MODEL, AUTOBOT_EMBED_MODEL, QDRANT_URL."""
 import argparse, base64, json, os, sys, time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from memory import Memory, http, open_tunnel  # noqa: E402
+from memory import Memory, api, open_tunnel, provider  # noqa: E402
 from robot import nearest  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-MODEL = os.environ.get('AUTOBOT_MODEL', 'gpt-5-mini')  # must accept images + tools
 AUTO_LOOK = 'List the notable objects, people and states (door open/closed, lights on/off) you can see. Comma-separated, short.'
 
 TOOLS = [{'type': 'function', 'function': f} for f in [
@@ -45,14 +45,16 @@ def load_env(path):
 
 
 def chat(messages, tools=None):
-    body = {'model': MODEL, 'messages': messages}
+    name, _, _, model, _ = provider()
+    body = {'model': model, 'messages': messages}
     if tools:
         body['tools'] = tools
-    if MODEL.startswith(('gpt-5', 'o')):
+    if name == 'openai' and model.startswith(('gpt-5', 'o')):
         body['reasoning_effort'] = os.environ.get('AUTOBOT_REASONING', 'low')
-    r = http('POST', 'https://api.openai.com/v1/chat/completions', body,
-             {'Authorization': f"Bearer {os.environ['OPENAI_API_KEY']}"}, timeout=120)
-    return r['choices'][0]['message']
+    msg = api('/chat/completions', body, timeout=120)['choices'][0]['message']
+    if isinstance(msg.get('content'), list):  # some OpenAI-compatible APIs return text parts
+        msg['content'] = ''.join(p.get('text', '') for p in msg['content'])
+    return msg
 
 
 class Agent:
@@ -109,7 +111,7 @@ class Agent:
         url = 'data:image/jpeg;base64,' + base64.b64encode(jpg).decode()
         answer = self.chat([{'role': 'user', 'content': [
             {'type': 'text', 'text': f"You are a small robot's camera (low-res, near the floor). Answer briefly: {question}"},
-            {'type': 'image_url', 'image_url': {'url': url, 'detail': 'low'}}]}])['content']
+            {'type': 'image_url', 'image_url': {'url': url}}]}])['content']
         if log:
             pose, place = self.here()
             self.mem.log('sighting', f'look "{question}": {answer}', place, pose)
@@ -143,8 +145,9 @@ def main():
     p.add_argument('--once', help='handle one command and exit')
     a = p.parse_args()
     load_env(os.path.join(HERE, '.env'))
-    if not os.environ.get('OPENAI_API_KEY'):
-        sys.exit('put OPENAI_API_KEY=sk-... in llm/.env')
+    if not provider()[2]:
+        sys.exit(f"no API key for provider '{provider()[0]}': put GEMINI_API_KEY=... (or OPENAI_API_KEY with "
+                 'AUTOBOT_PROVIDER=openai) in llm/.env')
 
     qurl = os.environ.get('QDRANT_URL', 'http://127.0.0.1:16333')
     if qurl.startswith('http://127.0.0.1:16333') and not open_tunnel():
@@ -156,7 +159,8 @@ def main():
         from robot import Robot
         robot, name = Robot(a.map), 'memory'
     # sim gets its own DB and Qdrant collection so tests never pollute the real memory
-    mem = Memory(os.path.join(HERE, 'data', name + '.db'), qurl, os.environ.get('QDRANT_API_KEY'), 'autobot_' + name)
+    mem = Memory(os.path.join(HERE, 'data', name + '.db'), qurl, os.environ.get('QDRANT_API_KEY'),
+                 f'autobot_{name}_{provider()[0]}')  # vectors differ per provider
     agent = Agent(robot, mem)
 
     for text in ([a.once] if a.once else iter(lambda: input('\nyou> '), None)):

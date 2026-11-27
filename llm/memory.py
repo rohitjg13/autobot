@@ -1,12 +1,22 @@
 """Robot memory: every command, tool result and sighting, timestamped with pose and place.
 SQLite on the Mac (llm/data/memory.db) is the source of truth. Qdrant (on the VPS, via an SSH
-tunnel) holds OpenAI embeddings of the text for "what/where did you ..." search.
-If Qdrant or OpenAI is unreachable, events still go to SQLite and are pushed on the next sync();
-recall() falls back to SQLite keyword search."""
+tunnel) holds embeddings of the text for "what/where did you ..." search.
+If Qdrant or the AI provider is unreachable, events still go to SQLite and are pushed on the next
+sync(); recall() falls back to SQLite keyword search."""
 import json, os, socket, sqlite3, subprocess, sys, time, urllib.error, urllib.request, uuid
 
-EMBED_MODEL = os.environ.get('AUTOBOT_EMBED_MODEL', 'text-embedding-3-small')  # 1536 dims
-DIMS = 1536
+# Both speak OpenAI's HTTP format (Gemini via its OpenAI-compatible endpoint).
+#           base URL                                                   key env var       chat model            embedding model
+PROVIDERS = {'gemini': ('https://generativelanguage.googleapis.com/v1beta/openai', 'GEMINI_API_KEY', 'gemini-flash-latest', 'gemini-embedding-001'),
+             'openai': ('https://api.openai.com/v1', 'OPENAI_API_KEY', 'gpt-5-mini', 'text-embedding-3-small')}
+
+
+def provider():
+    """(name, base_url, api_key, chat_model, embed_model) from AUTOBOT_PROVIDER (default gemini)."""
+    name = os.environ.get('AUTOBOT_PROVIDER', 'gemini')
+    base, key_env, chat, emb = PROVIDERS[name]
+    return (name, base, os.environ.get(key_env, ''), os.environ.get('AUTOBOT_MODEL', chat),
+            os.environ.get('AUTOBOT_EMBED_MODEL', emb))
 
 
 def http(method, url, body=None, headers=None, timeout=30):
@@ -16,10 +26,15 @@ def http(method, url, body=None, headers=None, timeout=30):
         return json.loads(r.read() or b'null')
 
 
+def api(path, body, timeout=60):
+    _, base, key, _, _ = provider()
+    if not key:
+        raise KeyError('no API key for this provider in llm/.env')
+    return http('POST', base + path, body, {'Authorization': f'Bearer {key}'}, timeout)
+
+
 def embed(texts):
-    r = http('POST', 'https://api.openai.com/v1/embeddings', {'model': EMBED_MODEL, 'input': texts},
-             {'Authorization': f"Bearer {os.environ['OPENAI_API_KEY']}"})
-    return [d['embedding'] for d in r['data']]
+    return [d['embedding'] for d in api('/embeddings', {'model': provider()[4], 'input': texts})['data']]
 
 
 def open_tunnel(local_port=16333, host='vps'):
@@ -53,8 +68,11 @@ class Memory:
             except urllib.error.HTTPError as e:
                 if e.code != 404:
                     raise
-                self._q('PUT', f'/collections/{self.col}', {'vectors': {'size': DIMS, 'distance': 'Cosine'}})
-            except OSError as e:
+                # vector size depends on the embedding model: ask it once
+                self._q('PUT', f'/collections/{self.col}', {'vectors': {'size': len(embed(['probe'])[0]), 'distance': 'Cosine'}})
+                self.db.execute('UPDATE events SET synced=0')  # new collection (e.g. new provider): re-index all
+                self.db.commit()
+            except (OSError, KeyError) as e:
                 print(f'[memory] Qdrant unreachable ({e}); keyword search only this run', file=sys.stderr)
                 self.qdrant = None  # unsynced events are pushed on the next run
 
