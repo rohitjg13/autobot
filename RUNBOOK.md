@@ -138,6 +138,22 @@ ros2 launch mac/launch/navigation.launch.py map:=$HOME/maps/room.yaml
 Expect: it drives at ~0.35 m/s, turns on the spot fast and a little jerky (slower turns stall
 these motors), and stops within ~25 cm of the goal.
 
+### Named places
+
+With step 8 running, in a second Mac terminal:
+
+```bash
+python mac/scripts/places.py save door          # saves where the robot is now (position + heading)
+python mac/scripts/places.py save desk --click  # or: rviz "Publish Point", then click the spot
+python mac/scripts/places.py list
+python mac/scripts/places.py go door            # drives there; prints "arrived" or why it failed
+python mac/scripts/places.py rm desk
+```
+
+Places are saved in `~/maps/room_places.yaml` (next to the map; a new map needs new places;
+`--map ~/maps/other.yaml` picks another map). `--click` places face along +x of the map. Keep places
+~0.4 m or more from walls, or Nav2 may refuse them.
+
 ---
 
 ## Troubleshooting
