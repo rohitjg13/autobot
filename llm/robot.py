@@ -28,7 +28,7 @@ class Robot:
         from rclpy.qos import QoSProfile, DurabilityPolicy, qos_profile_sensor_data
         from geometry_msgs.msg import PoseWithCovarianceStamped
         from sensor_msgs.msg import CompressedImage
-        from nav2_msgs.action import NavigateToPose
+        from nav2_msgs.action import NavigateToPose, Spin, DriveOnHeading, BackUp
         from action_msgs.srv import CancelGoal
         rclpy.init()
         self.node = rclpy.create_node('autobot_llm')
@@ -38,9 +38,12 @@ class Robot:
         self.node.create_subscription(PoseWithCovarianceStamped, '/amcl_pose', self._on_pose,
                                       QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL))
         self.node.create_subscription(CompressedImage, CAMERA_TOPIC, self._on_frame, qos_profile_sensor_data)
-        self.nav = ActionClient(self.node, NavigateToPose, '/navigate_to_pose')
-        self.cancel_cli = self.node.create_client(CancelGoal, '/navigate_to_pose/_action/cancel_goal')
-        self.Goal = NavigateToPose.Goal
+        # Nav2 actions: go to a pose, plus behavior_server's relative moves (odom-based: they work even
+        # when not localized; speeds/limits come from behavior_server in mac/config/nav2_params.yaml)
+        self.acts = {n: ActionClient(self.node, t, '/' + n) for n, t in [
+            ('navigate_to_pose', NavigateToPose), ('spin', Spin), ('drive_on_heading', DriveOnHeading), ('backup', BackUp)]}
+        self.cancel_clis = [self.node.create_client(CancelGoal, f'/{n}/_action/cancel_goal') for n in self.acts]
+        self.types = {'navigate_to_pose': NavigateToPose, 'spin': Spin, 'drive_on_heading': DriveOnHeading, 'backup': BackUp}
         ex = SingleThreadedExecutor()
         ex.add_node(self.node)
         threading.Thread(target=ex.spin, daemon=True).start()
@@ -79,42 +82,67 @@ class Robot:
         P.store(self.path, places)
         return True, f'saved {name} at x={pose[0]:.2f} y={pose[1]:.2f}'
 
-    def go_to(self, name, timeout=180.0):
-        # ponytail: same steps as places.go_to, but waits on futures instead of spinning (the
-        # executor thread spins); keep the two in step if Nav2 handling changes
+    def _run(self, action, goal, timeout):
+        """Send a Nav2 action goal and wait. Returns (ok, message)."""
         from action_msgs.msg import GoalStatus
-        place = self.places().get(name)
-        if not place:
-            return False, f"unknown place '{name}'"
-        if not self.nav.wait_for_server(timeout_sec=10):
-            return False, 'Nav2 not running (/navigate_to_pose has no server)'
-        goal = self.Goal()
-        goal.pose.header.frame_id = 'map'
-        goal.pose.header.stamp = self.node.get_clock().now().to_msg()
-        goal.pose.pose.position.x, goal.pose.pose.position.y = float(place['x']), float(place['y'])
-        goal.pose.pose.orientation.z = math.sin(place['yaw'] / 2)
-        goal.pose.pose.orientation.w = math.cos(place['yaw'] / 2)
+        client = self.acts[action]
+        if not client.wait_for_server(timeout_sec=10):
+            return False, f'Nav2 not running (/{action} has no server)'
         try:
-            handle = self._wait(self.nav.send_goal_async(goal), 10)
+            handle = self._wait(client.send_goal_async(goal), 10)
             if not handle or not handle.accepted:
-                return False, 'Nav2 rejected the goal'
+                return False, f'Nav2 rejected the {action} goal'
             result = self._wait(handle.get_result_async(), timeout)
         except KeyboardInterrupt:
             self.cancel_all()
             raise
         if result is None:
             self.cancel_all()
-            return False, f'timed out after {timeout:.0f} s, goal cancelled'
+            return False, f'timed out after {timeout:.0f} s, cancelled'
         if result.status == GoalStatus.STATUS_SUCCEEDED:
-            return True, 'arrived'
-        return False, {GoalStatus.STATUS_ABORTED: 'Nav2 aborted (no path, or stuck)',
+            return True, 'done'
+        return False, {GoalStatus.STATUS_ABORTED: 'Nav2 aborted (no path, obstacle, or stuck)',
                        GoalStatus.STATUS_CANCELED: 'cancelled (stop pressed)'}.get(result.status, f'failed (status {result.status})')
 
+    @staticmethod
+    def _secs(t):
+        from builtin_interfaces.msg import Duration
+        return Duration(sec=int(t))
+
+    def go_to(self, name, timeout=180.0):
+        place = self.places().get(name)
+        if not place:
+            return False, f"unknown place '{name}'"
+        goal = self.types['navigate_to_pose'].Goal()
+        goal.pose.header.frame_id = 'map'
+        goal.pose.header.stamp = self.node.get_clock().now().to_msg()
+        goal.pose.pose.position.x, goal.pose.pose.position.y = float(place['x']), float(place['y'])
+        goal.pose.pose.orientation.z = math.sin(place['yaw'] / 2)
+        goal.pose.pose.orientation.w = math.cos(place['yaw'] / 2)
+        ok, msg = self._run('navigate_to_pose', goal, timeout)
+        return ok, 'arrived' if ok else msg
+
+    def turn(self, degrees):
+        """Turn in place; positive = left (counter-clockwise)."""
+        goal = self.types['spin'].Goal(target_yaw=math.radians(degrees), time_allowance=self._secs(20))
+        ok, msg = self._run('spin', goal, 30)
+        return ok, f'turned {degrees:+.0f} deg' if ok else msg
+
+    def move(self, meters, speed=0.35):
+        """Drive straight; positive = forward, negative = back. speed >= ~0.28 m/s or the motors stall."""
+        from geometry_msgs.msg import Point
+        kind = 'drive_on_heading' if meters > 0 else 'backup'  # BackUp takes positive distance/speed
+        goal = self.types[kind].Goal(target=Point(x=abs(meters)), speed=speed,
+                                     time_allowance=self._secs(abs(meters) / speed * 3 + 5))
+        ok, msg = self._run(kind, goal, abs(meters) / speed * 3 + 15)
+        return ok, f'moved {meters:+.2f} m' if ok else msg
+
     def cancel_all(self):
-        """Cancel every Nav2 goal (empty request = all goals)."""
+        """Cancel every Nav2 goal: navigation and turn/move (empty request = all goals)."""
         from action_msgs.srv import CancelGoal
-        if self.cancel_cli.wait_for_service(timeout_sec=2):
-            self._wait(self.cancel_cli.call_async(CancelGoal.Request()), 2)
+        for cli in self.cancel_clis:
+            if cli.service_is_ready():
+                self._wait(cli.call_async(CancelGoal.Request()), 2)
 
 
 class FakeRobot:
@@ -142,6 +170,16 @@ class FakeRobot:
             return False, f"unknown place '{name}'"
         self._pose = (pl['x'], pl['y'], pl['yaw'])
         return True, 'arrived'
+
+    def turn(self, degrees):
+        x, y, yaw = self._pose
+        self._pose = (x, y, yaw + math.radians(degrees))
+        return True, f'turned {degrees:+.0f} deg'
+
+    def move(self, meters):
+        x, y, yaw = self._pose
+        self._pose = (x + meters * math.cos(yaw), y + meters * math.sin(yaw), yaw)
+        return True, f'moved {meters:+.2f} m'
 
     def cancel_all(self):
         pass

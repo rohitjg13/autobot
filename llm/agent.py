@@ -25,6 +25,12 @@ TOOLS = [{'type': 'function', 'function': f} for f in [
     {'name': 'go_to', 'description': 'Drive to a saved place (exact name from list_places). Blocks until it arrives or fails. '
                                      'On arrival the robot automatically looks around and remembers what it sees.',
      'parameters': {'type': 'object', 'properties': {'place': {'type': 'string'}}, 'required': ['place']}},
+    {'name': 'turn', 'description': 'Turn in place by an angle in degrees: positive = left, negative = right '
+                                    '(e.g. "turn right 90" -> -90). Works even when not localized.',
+     'parameters': {'type': 'object', 'properties': {'degrees': {'type': 'number'}}, 'required': ['degrees']}},
+    {'name': 'move', 'description': 'Drive straight by a distance in meters: positive = forward, negative = backward. '
+                                    'Max 3 m per call; stops early for obstacles.',
+     'parameters': {'type': 'object', 'properties': {'meters': {'type': 'number'}}, 'required': ['meters']}},
     {'name': 'save_place', 'description': "Save the robot's current position under a name, e.g. 'kitchen'.",
      'parameters': {'type': 'object', 'properties': {'name': {'type': 'string'}}, 'required': ['name']}},
     {'name': 'look', 'description': "Take a photo with the robot's camera and answer a question about it. "
@@ -75,7 +81,7 @@ class Agent:
         where = f'near {place}' if place else (f'at x={pose[0]:.1f} y={pose[1]:.1f}' if pose else 'unknown (not localized)')
         return '\n'.join([
             "You are Autobot, a small indoor wheeled robot (19x25 cm) controlled by voice/text. You drive with Nav2 on a "
-            "pre-made map, only to saved places. You have a camera and a long-term memory of everything said, done and seen.",
+            "pre-made map to saved places, and can also turn by an angle or move straight a distance. You have a camera and a long-term memory of everything said, done and seen.",
             'Rules: use tools, never invent places or sightings. If asked to go somewhere not in the saved places, '
             "say so and list close matches; offer to save the current spot. For what is there NOW use look; for the past use recall. "
             'Memory may be stale: say when something was seen. Reply with only what you would say out loud to the user, '
@@ -100,6 +106,13 @@ class Agent:
                     pose, place = self.here()
                     self.mem.log('sighting', f'saw: {seen}', place, pose)
                     msg += f'. Saw: {seen}'
+        elif name == 'turn':
+            deg = float(args['degrees'])
+            ok, msg = (False, 'refused: max 360 degrees per turn') if abs(deg) > 360 else self.robot.turn(deg)
+        elif name == 'move':
+            m = float(args['meters'])
+            ok, msg = (False, 'refused: max 3 m per move') if abs(m) > 3 else \
+                      (False, 'refused: under 5 cm, too small to drive') if abs(m) < 0.05 else self.robot.move(m)
         elif name == 'look':
             return self.look(args['question']) or 'camera gave no image (is it started? robot.launch.py camera:=true)'
         elif name == 'recall':

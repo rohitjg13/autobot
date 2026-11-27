@@ -41,4 +41,13 @@ assert any("unknown place 'kitchen'" in e for e in mem.recent(5))
 # system prompt carries places + recent memory
 assert 'desk' in a.system_prompt() and 'backpack' in a.system_prompt()
 assert nearest(robot.places(), (2.5, 1.0, 0)) == 'desk' and nearest(robot.places(), (9, 9, 0)) is None
+# relative moves: turn left 90, then 1 m forward ends at (2, 2) from the desk at (2, 1) facing +x
+robot._pose = (2.0, 1.0, 0.0)
+a = Agent(robot, mem, scripted([('turn', {'degrees': 90}), ('move', {'meters': 1}), 'Done.']))
+assert a.handle('turn left 90 and go forward 1 m') == 'Done.'
+x, y, _ = robot.pose()
+assert abs(x - 2.0) < 1e-6 and abs(y - 2.0) < 1e-6, robot.pose()
+a = Agent(robot, mem, scripted([('move', {'meters': 10}), 'Too far.']))
+a.handle('go forward 10 m')
+assert any('refused: max 3 m' in e for e in mem.recent(5))
 print('ok')

@@ -170,6 +170,7 @@ live camera, position and saved places (click one to drive there), the memory lo
 so only do that on your own network). `--sim --image photo.jpg` works there too.
 
 Type in plain English: "save this spot as kitchen", "go to the kitchen", "is the door open?",
+"turn left 45 degrees and see if there is a bottle", "go forward 1 m", "back up half a meter",
 "where did you last see my bag?", "what did I ask you this morning?". `exit` quits; Ctrl-C during a
 drive cancels the Nav2 goal.
 
