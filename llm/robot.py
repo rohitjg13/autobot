@@ -30,7 +30,10 @@ class Robot:
         from sensor_msgs.msg import CompressedImage
         from nav2_msgs.action import NavigateToPose, Spin, DriveOnHeading, BackUp
         from action_msgs.srv import CancelGoal
-        rclpy.init()
+        from rclpy.signals import SignalHandlerOptions
+        # no rclpy signal handlers: they shut ROS down on Ctrl-C/SIGTERM but leave the process running
+        # (a killed dashboard kept serving with dead ROS), and Ctrl-C must still be able to cancel goals
+        rclpy.init(signal_handler_options=SignalHandlerOptions.NO)
         self.node = rclpy.create_node('autobot_llm')
         self.path = P.places_file(map_yaml)
         self._pose, self._frame, self._frame_t = None, None, 0.0
