@@ -7,4 +7,5 @@ source /opt/ros/jazzy/setup.bash
 source ~/ros2_ws/install/setup.bash
 export LD_LIBRARY_PATH=$HOME/.local/libcamera-rpi/lib/aarch64-linux-gnu:$LD_LIBRARY_PATH
 exec ros2 run camera_ros camera_node --ros-args \
-  -p width:=${1:-640} -p height:=${2:-480} -p frame_id:=camera_link
+  -p width:=${1:-640} -p height:=${2:-480} -p frame_id:=camera_link \
+  -p orientation:=180 -p AfMode:=2   # mounted upside down; continuous autofocus
