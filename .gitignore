@@ -2,3 +2,4 @@
 __pycache__/
 llm/.env
 llm/data/
+.DS_Store

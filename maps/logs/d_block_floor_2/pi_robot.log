@@ -1,0 +1,318 @@
+[INFO] [launch]: All log files can be found below /home/rohitjg/.ros/log/2026-11-28-14-01-53-182792-autobot-1700
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [robot_state_publisher-1]: process started with pid [1705]
+[INFO] [ros2_control_node-2]: process started with pid [1706]
+[INFO] [spawner-3]: process started with pid [1707]
+[INFO] [cmd_vel_relay.py-4]: process started with pid [1708]
+[INFO] [ekf_node-5]: process started with pid [1709]
+[INFO] [ydlidar_ros2_driver_node-6]: process started with pid [1710]
+[INFO] [python3-7]: process started with pid [1711]
+[INFO] [camera_node-8]: process started with pid [1712]
+[robot_state_publisher-1] [INFO] [1795854713.659742699] [robot_state_publisher]: Robot initialized
+[ros2_control_node-2] [INFO] [1795854713.710248109] [controller_manager]: Using Steady (Monotonic) clock for triggering controller manager cycles.
+[ydlidar_ros2_driver_node-6] [INFO] [1795854713.711308850] [ydlidar_ros2_driver_node]: [YDLIDAR INFO] Current ROS Driver Version: 1.0.1
+[ydlidar_ros2_driver_node-6] 
+[ros2_control_node-2] [INFO] [1795854713.742914967] [controller_manager]: Subscribing to '/robot_description' topic for robot description.
+[ros2_control_node-2] [INFO] [1795854713.743085968] [controller_manager]: update rate is 30 Hz
+[ros2_control_node-2] [INFO] [1795854713.743113616] [controller_manager]: Overruns handling is : enabled
+[ros2_control_node-2] [INFO] [1795854713.743127042] [controller_manager]: Spawning controller_manager RT thread with scheduler priority: 50
+[ros2_control_node-2] [WARN] [1795854713.743320264] [controller_manager]: Could not enable FIFO RT scheduling policy: with error number <1>(Operation not permitted). See [https://control.ros.org/master/doc/ros2_control/controller_manager/doc/userdoc.html] for details on how to enable realtime scheduling.
+[ros2_control_node-2] [INFO] [1795854713.759371962] [controller_manager]: Received robot description from topic.
+[ros2_control_node-2] [INFO] [1795854713.759524425] [controller_manager]: Enforcing command limits is disabled. Command limits from URDF will be ignored.
+[ros2_control_node-2] [INFO] [1795854713.773533769] [controller_manager]: Loading hardware 'autobot_base' 
+[ros2_control_node-2] [INFO] [1795854713.780537201] [controller_manager]: Loaded hardware 'autobot_base' from plugin 'diffdrive_arduino/DiffDriveArduinoHardware'
+[ros2_control_node-2] [INFO] [1795854713.782026257] [controller_manager]: Initialize hardware 'autobot_base' 
+[ros2_control_node-2] [INFO] [1795854713.885270894] [DiffDriveArduinoHardware]: PID values not supplied, using defaults.
+[ros2_control_node-2] [INFO] [1795854713.885414635] [controller_manager]: Successful initialization of hardware 'autobot_base'
+[ros2_control_node-2] [INFO] [1795854713.888841063] [controller_manager]: Activating component 'autobot_base'.
+[ros2_control_node-2] [INFO] [1795854713.888936267] [resource_manager]: 'configure' hardware 'autobot_base' 
+[ros2_control_node-2] [INFO] [1795854713.888961174] [DiffDriveArduinoHardware]: Configuring ...please wait...
+[camera_node-8] [0:07:22.464067869] [1712]  INFO Camera camera_manager.cpp:340 libcamera v0.7.2+rpt20261009
+[camera_node-8] [0:07:22.518702412] [1790]  INFO RPI pisp.cpp:725 libpisp version v1.5.0 86d71c805c3f 17-11-2026 (21:03:53)
+[camera_node-8] [0:07:22.611432933] [1790]  INFO IPAProxy ipa_proxy.cpp:184 Using tuning file /home/rohitjg/.local/libcamera-rpi/share/libcamera/ipa/rpi/pisp/imx708.json
+[camera_node-8] [0:07:22.628468819] [1790]  INFO Camera camera_manager.cpp:223 Adding camera '/base/axi/pcie@120000/rp1/i2c@88000/imx708@1a' for pipeline handler rpi/pisp
+[camera_node-8] [0:07:22.628579374] [1790]  INFO RPI pisp.cpp:1186 Registered camera /base/axi/pcie@120000/rp1/i2c@88000/imx708@1a to CFE device /dev/media1 and ISP device /dev/media2 using PiSP variant BCM2712_C0
+[camera_node-8] [INFO] [1795854714.060038759] [camera]: 
+[camera_node-8] >> cameras:
+[camera_node-8]    0: imx708 (/base/axi/pcie@120000/rp1/i2c@88000/imx708@1a)
+[camera_node-8] [WARN] [1795854714.060276259] [camera]: no camera selected, using default: "/base/axi/pcie@120000/rp1/i2c@88000/imx708@1a"
+[camera_node-8] [WARN] [1795854714.060304000] [camera]: set parameter 'camera' to silence this warning
+[camera_node-8] [0:07:22.630169635] [1790]  WARN V4L2 v4l2_pixelformat.cpp:346 Unsupported V4L2 pixel format RPBP
+[camera_node-8] [INFO] [1795854714.061814705] [camera]: 
+[camera_node-8] >> stream formats:
+[camera_node-8]    - R8 (32x32 - 4608x2592)
+[camera_node-8]    - R16 (32x32 - 4608x2592)
+[camera_node-8]    - MONO_PISP_COMP1 (32x32 - 4608x2592)
+[camera_node-8]    - NV21 (32x32 - 4608x2592)
+[camera_node-8]    - SBGGR8 (32x32 - 4608x2592)
+[camera_node-8]    - SBGGR16 (32x32 - 4608x2592)
+[camera_node-8]    - BGGR_PISP_COMP1 (32x32 - 4608x2592)
+[camera_node-8]    - XBGR8888 (32x32 - 4608x2592)
+[camera_node-8]    - BGR888 (32x32 - 4608x2592)
+[camera_node-8]    - RGB888 (32x32 - 4608x2592)
+[camera_node-8]    - XRGB8888 (32x32 - 4608x2592)
+[camera_node-8]    - SGBRG16 (32x32 - 4608x2592)
+[camera_node-8]    - GBRG_PISP_COMP1 (32x32 - 4608x2592)
+[camera_node-8]    - SGRBG16 (32x32 - 4608x2592)
+[camera_node-8]    - GRBG_PISP_COMP1 (32x32 - 4608x2592)
+[camera_node-8]    - SRGGB16 (32x32 - 4608x2592)
+[camera_node-8]    - RGGB_PISP_COMP1 (32x32 - 4608x2592)
+[camera_node-8]    - BGR161616 (32x32 - 4608x2592)
+[camera_node-8]    - RGB161616 (32x32 - 4608x2592)
+[camera_node-8]    - SRGGB8 (32x32 - 4608x2592)
+[camera_node-8]    - SGRBG8 (32x32 - 4608x2592)
+[camera_node-8]    - SGBRG8 (32x32 - 4608x2592)
+[camera_node-8]    - YUYV (32x32 - 4608x2592)
+[camera_node-8]    - UYVY (32x32 - 4608x2592)
+[camera_node-8] [WARN] [1795854714.061939816] [camera]: no pixel format selected, auto-selecting: "XRGB8888"
+[camera_node-8] [WARN] [1795854714.061962168] [camera]: set parameter 'format' to silence this warning
+[camera_node-8] [INFO] [1795854714.062018928] [camera]: 
+[camera_node-8] >> XRGB8888 format sizes:
+[camera_node-8]    - 160x120
+[camera_node-8]    - 240x160
+[camera_node-8]    - 320x240
+[camera_node-8]    - 400x240
+[camera_node-8]    - 480x320
+[camera_node-8]    - 640x360
+[camera_node-8]    - 640x480
+[camera_node-8]    - 720x480
+[camera_node-8]    - 768x480
+[camera_node-8]    - 854x480
+[camera_node-8]    - 720x576
+[camera_node-8]    - 800x600
+[camera_node-8]    - 960x540
+[camera_node-8]    - 1024x576
+[camera_node-8]    - 960x640
+[camera_node-8]    - 1024x600
+[camera_node-8]    - 1024x768
+[camera_node-8]    - 1280x720
+[camera_node-8]    - 1152x864
+[camera_node-8]    - 1280x800
+[camera_node-8]    - 1360x768
+[camera_node-8]    - 1366x768
+[camera_node-8]    - 1440x900
+[camera_node-8]    - 1280x1024
+[camera_node-8]    - 1536x864
+[camera_node-8]    - 1280x1080
+[camera_node-8]    - 1600x900
+[camera_node-8]    - 1400x1050
+[camera_node-8]    - 1680x1050
+[camera_node-8]    - 1600x1200
+[camera_node-8]    - 1920x1080
+[camera_node-8]    - 2048x1080
+[camera_node-8]    - 1920x1200
+[camera_node-8]    - 2160x1080
+[camera_node-8]    - 2048x1152
+[camera_node-8]    - 2560x1080
+[camera_node-8]    - 2048x1536
+[camera_node-8]    - 2560x1440
+[camera_node-8]    - 2560x1600
+[camera_node-8]    - 3840x1080
+[camera_node-8]    - 2960x1440
+[camera_node-8]    - 3440x1440
+[camera_node-8]    - 2560x2048
+[camera_node-8]    - 3200x1800
+[camera_node-8]    - 3840x1600
+[camera_node-8]    - 3200x2048
+[camera_node-8]    - 3200x2400
+[camera_node-8]    - 3840x2160
+[camera_node-8]    - 4096x2160
+[camera_node-8]    - 3840x2400
+[camera_node-8] [0:07:22.631697025] [1712]  INFO Camera camera.cpp:1216 configuring streams: (0) 640x360-XRGB8888/sRGB
+[camera_node-8] [0:07:22.632787841] [1790]  INFO RPI pisp.cpp:1502 Sensor: /base/axi/pcie@120000/rp1/i2c@88000/imx708@1a - Selected sensor format: 1536x864-SRGGB10_1X10/RAW - Selected CFE format: 1536x864-PC1R/RAW
+[camera_node-8] [INFO] [1795854714.065450764] [camera]: camera "/base/axi/pcie@120000/rp1/i2c@88000/imx708@1a" configured with 640x360-XRGB8888/sRGB stream
+[camera_node-8] [INFO] [1795854714.068321248] [camera]: using default calibration URL
+[camera_node-8] [INFO] [1795854714.068441656] [camera]: camera calibration URL: file:///home/rohitjg/.ros/camera_info/imx708__base_axi_pcie_120000_rp1_i2c_88000_imx708_1a_640x360.yaml
+[camera_node-8] [ERROR] [1795854714.068580674] [camera_calibration_parsers]: Unable to open camera calibration file [/home/rohitjg/.ros/camera_info/imx708__base_axi_pcie_120000_rp1_i2c_88000_imx708_1a_640x360.yaml]
+[camera_node-8] [WARN] [1795854714.068671304] [camera]: Camera calibration file /home/rohitjg/.ros/camera_info/imx708__base_axi_pcie_120000_rp1_i2c_88000_imx708_1a_640x360.yaml not found
+[camera_node-8] [WARN] [1795854714.071152251] [camera]: unsupported control: AfWindows (37)
+[camera_node-8] [0:07:22.679455994] [1803]  WARN IPARPI ipa_base.cpp:1414 Could not set AF_TRIGGER - no AF algorithm or not Auto
+[camera_node-8] [0:07:23.102889130] [1803]  WARN IPARPI ipa_base.cpp:1414 Could not set AF_TRIGGER - no AF algorithm or not Auto
+[spawner-3] [INFO] [1795854714.648460190] [spawner_joint_state_broadcaster]: waiting for service /controller_manager/list_controllers to become available...
+[ros2_control_node-2] [INFO] [1795854715.914475894] [DiffDriveArduinoHardware]: Successfully configured!
+[ros2_control_node-2] [INFO] [1795854715.914519616] [resource_manager]: Successful 'configure' of hardware 'autobot_base'
+[ros2_control_node-2] [INFO] [1795854715.914559709] [resource_manager]: 'activate' hardware 'autobot_base' 
+[ros2_control_node-2] [INFO] [1795854715.914585820] [DiffDriveArduinoHardware]: Activating ...please wait...
+[ros2_control_node-2] [INFO] [1795854715.914597005] [DiffDriveArduinoHardware]: Successfully activated!
+[ros2_control_node-2] [INFO] [1795854715.914611616] [resource_manager]: Successful 'activate' of hardware 'autobot_base'
+[ros2_control_node-2] [INFO] [1795854715.914769838] [controller_manager]: Registering statistics for : autobot_base
+[ros2_control_node-2] [INFO] [1795854715.915052042] [controller_manager]: Resource Manager has been successfully initialized. Starting Controller Manager services...
+[python3-7] gyro bias measured: (-0.03463279484043252, -0.02708591121606467, 0.011349969387587552)
+[ros2_control_node-2] [INFO] [1795854717.485724140] [controller_manager]: Loading controller : 'joint_state_broadcaster' of type 'joint_state_broadcaster/JointStateBroadcaster'
+[ros2_control_node-2] [INFO] [1795854717.485810344] [controller_manager]: Loading controller 'joint_state_broadcaster'
+[ros2_control_node-2] [INFO] [1795854717.491902407] [controller_manager]: Controller 'joint_state_broadcaster' node arguments: --ros-args --params-file /home/rohitjg/ros2_ws/install/autobot_bringup/share/autobot_bringup/config/controllers.yaml 
+[spawner-3] [INFO] [1795854717.551568552] [spawner_joint_state_broadcaster]: Loaded joint_state_broadcaster
+[ros2_control_node-2] [INFO] [1795854717.554719964] [controller_manager]: Configuring controller: 'joint_state_broadcaster'
+[ros2_control_node-2] [INFO] [1795854717.555020001] [joint_state_broadcaster]: 'joints' or 'interfaces' parameter is empty. All available state interfaces will be published
+[ros2_control_node-2] [INFO] [1795854717.585438241] [controller_manager]: Activating controllers: [ joint_state_broadcaster ]
+[ros2_control_node-2] [INFO] [1795854717.615751518] [controller_manager]: Successfully switched controllers!
+[spawner-3] [INFO] [1795854717.651419061] [spawner_joint_state_broadcaster]: Configured and activated joint_state_broadcaster
+[ros2_control_node-2] [INFO] [1795854717.653209378] [controller_manager]: Loading controller : 'diff_drive_controller' of type 'diff_drive_controller/DiffDriveController'
+[ros2_control_node-2] [INFO] [1795854717.653277767] [controller_manager]: Loading controller 'diff_drive_controller'
+[ros2_control_node-2] [INFO] [1795854717.658059236] [controller_manager]: Controller 'diff_drive_controller' node arguments: --ros-args --params-file /home/rohitjg/ros2_ws/install/autobot_bringup/share/autobot_bringup/config/controllers.yaml 
+[spawner-3] [INFO] [1795854717.718332715] [spawner_joint_state_broadcaster]: Loaded diff_drive_controller
+[ros2_control_node-2] [INFO] [1795854717.719036235] [controller_manager]: Configuring controller: 'diff_drive_controller'
+[ros2_control_node-2] [INFO] [1795854717.749798549] [controller_manager]: Activating controllers: [ diff_drive_controller ]
+[ros2_control_node-2] [INFO] [1795854717.781755754] [controller_manager]: Successfully switched controllers!
+[spawner-3] [INFO] [1795854717.818263057] [spawner_joint_state_broadcaster]: Configured and activated diff_drive_controller
+[INFO] [spawner-3]: process has finished cleanly [pid 1707]
+[ros2_control_node-2] [WARN] [1795854718.748662007] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854719.748769139] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854720.781783362] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854721.781881764] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854722.781961187] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854723.782002850] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854724.814956203] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854725.815155902] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854726.815206356] [diff_drive_controller]: Velocity command timed out. Braking.
+[ydlidar_ros2_driver_node-6] [WARN] [1795854727.317950578] [ydlidar_ros2_driver_node]: New subscription discovered on topic '/scan', requesting incompatible QoS. No messages will be sent to it. Last incompatible policy: RELIABILITY_QOS_POLICY
+[ros2_control_node-2] [WARN] [1795854727.849239081] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854728.849250377] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854729.882277222] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854730.882354596] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854731.882378996] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854732.882461143] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854733.882545887] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854734.915544687] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854735.915577477] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854736.915770639] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854737.915786838] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854738.948862969] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854743.449060908] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854745.349250772] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854747.482432265] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854748.515525061] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854751.015572848] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854758.748930805] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854766.315603301] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854767.348516313] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854768.348707033] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854769.382532370] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854770.415875427] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854771.448890539] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854772.449081610] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854773.482116849] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854774.482285173] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854775.482419310] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854776.482523024] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854777.482703492] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854778.515748537] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854780.949059311] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854784.148453091] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854786.115596752] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854787.115917347] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854788.115994487] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854789.116102510] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854790.149249980] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854791.149435930] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854792.182349768] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854793.182674384] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854794.215764740] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854795.248794855] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854796.248881216] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854797.248990742] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854798.249051431] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854799.249239779] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854800.282358751] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854801.282359386] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854803.948868835] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854806.382181156] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854808.549439255] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854811.283482617] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854813.516911142] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854814.549998789] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854815.582181503] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854816.582378897] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854819.083377250] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854825.083046174] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854826.083202693] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854831.649803183] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854833.950017342] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854836.016171690] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854839.682720373] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854840.716689162] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854842.649889502] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854844.950232424] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854847.683449447] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854848.683574633] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854849.716724210] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854851.782774069] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854854.516066948] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854856.416260098] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854858.450539248] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854862.116934935] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854864.050066340] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854866.050215373] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854871.116785269] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854873.382945160] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854874.382979854] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854879.049579179] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854881.149607510] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854882.149775807] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854887.050179394] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854889.083350195] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854890.949609974] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854891.949744134] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854892.949774835] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854895.415943739] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854900.683406171] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854901.683599951] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854906.682948389] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854909.283185561] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854912.416562240] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854924.116632801] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854926.182813791] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854929.715984147] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854930.716227170] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854931.750292272] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854932.783357852] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854935.016585558] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854937.082626758] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854938.082712119] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854951.516932779] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854958.216523091] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854967.550206714] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854969.683318113] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854974.349820712] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854984.916563403] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854994.016311216] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795854999.016744284] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795855002.582994912] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795855006.649253092] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795855011.916782741] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795855015.083088094] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795855017.250111524] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795855021.949564598] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795855028.383092821] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795855044.316339248] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795855077.249806558] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795855096.850279055] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795855107.649979098] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795855108.649999030] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795855109.650189896] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795855110.650222875] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795855111.683233020] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795855112.683349585] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795855113.716377201] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795855114.716517425] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795855115.716540338] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795855116.716727631] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795855117.749776843] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795855118.782749169] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795855119.782945074] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795855120.815989450] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795855121.850055629] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795855122.850178146] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795855123.850197930] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795855124.883192480] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795855125.883341874] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795855126.883451406] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795855127.883542799] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795855128.883588348] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795855129.916558141] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795855130.916793768] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795855131.949808820] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795855132.949812091] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795855133.949922338] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795855134.949952260] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795855135.949984471] [diff_drive_controller]: Velocity command timed out. Braking.

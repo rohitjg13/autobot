@@ -1,0 +1,120 @@
+[INFO] [launch]: All log files can be found below /Users/rohitjg/.ros/log/2026-11-27-18-03-54-497133-Rohits-MacBook-Air-3.local-16961
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [async_slam_toolbox_node-1]: process started with pid [16964]
+[INFO] [rviz2-2]: process started with pid [16965]
+[async_slam_toolbox_node-1] [INFO] [1795782834.904719000] [slam_toolbox]: Node using stack size 40000000
+[async_slam_toolbox_node-1] [INFO] [1795782834.990056000] [slam_toolbox]: Configuring
+[async_slam_toolbox_node-1] [INFO] [1795782835.025009000] [slam_toolbox]: Using solver plugin solver_plugins::CeresSolver
+[async_slam_toolbox_node-1] [INFO] [1795782835.025134000] [slam_toolbox]: CeresSolver: Using SCHUR_JACOBI preconditioner.
+[INFO] [launch.user]: [LifecycleLaunch] Slamtoolbox node is activating.
+[async_slam_toolbox_node-1] [INFO] [1795782835.098281000] [slam_toolbox]: Activating
+[rviz2-2] [INFO] [1795782835.377586000] [rviz2]: Stereo is NOT SUPPORTED
+[rviz2-2] [INFO] [1795782835.377640000] [rviz2]: OpenGl version: 2.1 (GLSL 1.2)
+[rviz2-2] [INFO] [1795782835.441392000] [rviz2]: Stereo is NOT SUPPORTED
+[rviz2-2] [INFO] [1795782838.783078000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795782838.583 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[async_slam_toolbox_node-1] [INFO] [1795782838.800682000] [slam_toolbox]: Message Filter dropping message: frame 'laser_frame' at time 1795782838.583 for reason 'discarding message because the queue is full'
+[async_slam_toolbox_node-1] Info: clipped range threshold to be within minimum and maximum range!
+[async_slam_toolbox_node-1] Registering sensor: [Custom Described Lidar]
+[rviz2-2] [INFO] [1795782841.341816000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795782841.142 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [ERROR] [1795782841.825074000] [rviz2]: Lookup would require extrapolation into the future.  Requested time 1795782841.784218 but the latest data is at time 1795782841.766713, when looking up transform from frame [laser_frame] to frame [map]
+[rviz2-2] [INFO] [1795782843.169003000] [rviz2]: Trying to create a map of size 224 x 267 using 1 swatches
+[rviz2-2] [ERROR] [1795782843.184242000] [rviz2]: rviz/glsl120/indexed_8bit_image.vert
+[rviz2-2] rviz/glsl120/indexed_8bit_image.frag
+[rviz2-2]  GLSL link result : 
+[rviz2-2] Validation Failed: Sampler error:
+[rviz2-2]   Samplers of different types use the same texture image unit.
+[rviz2-2]    - or -
+[rviz2-2]   A sampler's texture unit is out of range (greater than max allowed or negative).
+[rviz2-2] 
+[async_slam_toolbox_node-1] [INFO] [1795782843.331910000] [slam_toolbox]: Message Filter dropping message: frame 'laser_frame' at time 1795782843.063 for reason 'discarding message because the queue is full'
+[rviz2-2] [INFO] [1795782843.939361000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795782843.702 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795782860.717947000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795782860.527 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795782863.534865000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795782863.363 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795782866.479044000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795782866.291 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795782882.413992000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795782882.239 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[async_slam_toolbox_node-1] [INFO] [1795782882.951887000] [slam_toolbox]: Message Filter dropping message: frame 'laser_frame' at time 1795782882.721 for reason 'discarding message because the queue is full'
+[rviz2-2] [INFO] [1795782901.135635000] [rviz2]: Trying to create a map of size 240 x 284 using 1 swatches
+[rviz2-2] [INFO] [1795782905.136977000] [rviz2]: Trying to create a map of size 288 x 284 using 1 swatches
+[rviz2-2] [INFO] [1795782907.152790000] [rviz2]: Trying to create a map of size 293 x 284 using 1 swatches
+[rviz2-2] [INFO] [1795782911.152430000] [rviz2]: Trying to create a map of size 298 x 284 using 1 swatches
+[rviz2-2] [INFO] [1795782913.136952000] [rviz2]: Trying to create a map of size 298 x 297 using 1 swatches
+[rviz2-2] [INFO] [1795782916.079407000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795782915.859 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795782919.153144000] [rviz2]: Trying to create a map of size 306 x 313 using 1 swatches
+[async_slam_toolbox_node-1] [INFO] [1795782919.818413000] [slam_toolbox]: Message Filter dropping message: frame 'laser_frame' at time 1795782919.645 for reason 'discarding message because the queue is full'
+[rviz2-2] [INFO] [1795782919.822258000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795782919.645 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795782923.121037000] [rviz2]: Trying to create a map of size 318 x 313 using 1 swatches
+[rviz2-2] [INFO] [1795782925.136750000] [rviz2]: Trying to create a map of size 327 x 313 using 1 swatches
+[async_slam_toolbox_node-1] [INFO] [1795782928.983522000] [slam_toolbox]: Message Filter dropping message: frame 'laser_frame' at time 1795782928.475 for reason 'discarding message because the queue is full'
+[rviz2-2] [INFO] [1795782929.071656000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795782928.567 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795782933.135021000] [rviz2]: Trying to create a map of size 342 x 313 using 1 swatches
+[rviz2-2] [INFO] [1795782937.966424000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795782937.800 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[async_slam_toolbox_node-1] [INFO] [1795782950.909232000] [slam_toolbox]: Message Filter dropping message: frame 'laser_frame' at time 1795782950.742 for reason 'discarding message because the queue is full'
+[rviz2-2] [INFO] [1795782951.279041000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795782951.108 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795782955.791263000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795782955.495 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[async_slam_toolbox_node-1] [INFO] [1795782958.676080000] [slam_toolbox]: Message Filter dropping message: frame 'laser_frame' at time 1795782958.415 for reason 'discarding message because the queue is full'
+[rviz2-2] [INFO] [1795782958.894132000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795782958.782 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[async_slam_toolbox_node-1] [INFO] [1795782961.942686000] [slam_toolbox]: Message Filter dropping message: frame 'laser_frame' at time 1795782961.343 for reason 'discarding message because the queue is full'
+[rviz2-2] [INFO] [1795782962.031046000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795782961.251 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795782967.153549000] [rviz2]: Trying to create a map of size 342 x 317 using 1 swatches
+[rviz2-2] [INFO] [1795782969.357363000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795782968.488 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[async_slam_toolbox_node-1] [INFO] [1795782969.662480000] [slam_toolbox]: Message Filter dropping message: frame 'laser_frame' at time 1795782968.580 for reason 'discarding message because the queue is full'
+[rviz2-2] [INFO] [1795782971.918934000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795782969.308 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[async_slam_toolbox_node-1] [INFO] [1795782972.334241000] [slam_toolbox]: Message Filter dropping message: frame 'laser_frame' at time 1795782969.400 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795782974.446702000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795782971.132 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[async_slam_toolbox_node-1] [INFO] [1795782975.072848000] [slam_toolbox]: Message Filter dropping message: frame 'laser_frame' at time 1795782971.954 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [ERROR] [1795782975.282366000] [rviz2]: Lookup would require extrapolation into the future.  Requested time 1795782975.464647 but the latest data is at time 1795782974.060314, when looking up transform from frame [laser_frame] to frame [map]
+[rviz2-2] [INFO] [1795782977.005716000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795782976.819 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795782977.136171000] [rviz2]: Trying to create a map of size 342 x 319 using 1 swatches
+[async_slam_toolbox_node-1] [INFO] [1795782977.637529000] [slam_toolbox]: Message Filter dropping message: frame 'laser_frame' at time 1795782977.460 for reason 'discarding message because the queue is full'
+[rviz2-2] [INFO] [1795782979.535052000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795782979.033 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[async_slam_toolbox_node-1] [INFO] [1795782980.409235000] [slam_toolbox]: Message Filter dropping message: frame 'laser_frame' at time 1795782979.686 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795782982.093918000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795782980.054 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[async_slam_toolbox_node-1] [INFO] [1795782983.542771000] [slam_toolbox]: Message Filter dropping message: frame 'laser_frame' at time 1795782980.606 for reason 'discarding message because the queue is full'
+[rviz2-2] [INFO] [1795782984.686222000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795782981.341 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795782985.137514000] [rviz2]: Trying to create a map of size 342 x 324 using 1 swatches
+[rviz2-2] [INFO] [1795782987.153315000] [rviz2]: Trying to create a map of size 342 x 329 using 1 swatches
+[rviz2-2] [INFO] [1795782987.310584000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795782987.185 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795782989.901792000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795782989.738 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795782992.461941000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795782992.296 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795782995.021313000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795782994.849 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795782997.136286000] [rviz2]: Trying to create a map of size 342 x 330 using 1 swatches
+[rviz2-2] [INFO] [1795782997.582412000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795782997.396 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795783000.109868000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795782999.939 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795783001.136324000] [rviz2]: Trying to create a map of size 342 x 331 using 1 swatches
+[rviz2-2] [INFO] [1795783002.639029000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795783002.485 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795783005.198397000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795783005.031 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795783007.757847000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795783007.576 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795783010.318664000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795783010.129 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795783012.845819000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795783012.679 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795783015.406301000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795783015.229 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795783017.966453000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795783017.781 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795783020.525787000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795783020.339 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795783023.052923000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795783022.896 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795783025.646393000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795783025.456 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795783028.206507000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795783028.020 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795783030.765421000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795783030.585 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795783033.294956000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795783033.131 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795783035.854479000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795783035.674 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795783038.415273000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795783038.225 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795783040.974153000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795783040.787 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795783043.566876000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795783043.368 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795783046.126437000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795783045.941 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795783048.686451000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795783048.499 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795783051.341643000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795783051.074 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795783053.902585000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795783053.724 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795783056.494894000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795783056.307 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795783059.054838000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795783058.874 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795783061.614450000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795783061.446 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795783064.174187000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795783064.002 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795783066.733668000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795783066.554 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795783069.293838000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795783069.106 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795783071.854536000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795783071.659 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795783074.413833000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795783074.227 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795783076.973866000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795783076.793 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795783079.534399000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795783079.364 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795783082.062352000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795783081.843 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795783084.590557000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795783084.402 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[async_slam_toolbox_node-1] [INFO] [1795783084.981325000] [slam_toolbox]: Message Filter dropping message: frame 'laser_frame' at time 1795783084.768 for reason 'discarding message because the queue is full'
+[rviz2-2] [INFO] [1795783087.214130000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795783086.968 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[async_slam_toolbox_node-1] [INFO] [1795783087.523359000] [slam_toolbox]: Message Filter dropping message: frame 'laser_frame' at time 1795783087.333 for reason 'discarding message because the queue is full'
+[rviz2-2] [INFO] [1795783089.838258000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795783089.696 for reason 'the timestamp on the message is earlier than all the data in the transform cache'

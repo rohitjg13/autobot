@@ -1,0 +1,1347 @@
+[INFO] [launch]: All log files can be found below /home/rohitjg/.ros/log/2026-11-27-18-03-41-362577-autobot-1741
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [robot_state_publisher-1]: process started with pid [1747]
+[INFO] [ros2_control_node-2]: process started with pid [1748]
+[INFO] [spawner-3]: process started with pid [1749]
+[INFO] [cmd_vel_relay.py-4]: process started with pid [1750]
+[INFO] [ekf_node-5]: process started with pid [1751]
+[INFO] [ydlidar_ros2_driver_node-6]: process started with pid [1752]
+[INFO] [python3-7]: process started with pid [1753]
+[INFO] [camera_node-8]: process started with pid [1754]
+[ydlidar_ros2_driver_node-6] [INFO] [1795782822.454551959] [ydlidar_ros2_driver_node]: [YDLIDAR INFO] Current ROS Driver Version: 1.0.1
+[ydlidar_ros2_driver_node-6] 
+[robot_state_publisher-1] [INFO] [1795782822.666537723] [robot_state_publisher]: Robot initialized
+[ros2_control_node-2] [INFO] [1795782822.778141543] [controller_manager]: Using Steady (Monotonic) clock for triggering controller manager cycles.
+[ros2_control_node-2] [INFO] [1795782822.877403593] [controller_manager]: Subscribing to '/robot_description' topic for robot description.
+[ros2_control_node-2] [INFO] [1795782822.877621831] [controller_manager]: update rate is 30 Hz
+[ros2_control_node-2] [INFO] [1795782822.877656146] [controller_manager]: Overruns handling is : enabled
+[ros2_control_node-2] [INFO] [1795782822.877689904] [controller_manager]: Spawning controller_manager RT thread with scheduler priority: 50
+[ros2_control_node-2] [WARN] [1795782822.878694060] [controller_manager]: Could not enable FIFO RT scheduling policy: with error number <1>(Operation not permitted). See [https://control.ros.org/master/doc/ros2_control/controller_manager/doc/userdoc.html] for details on how to enable realtime scheduling.
+[ros2_control_node-2] [INFO] [1795782822.891960302] [controller_manager]: Received robot description from topic.
+[ros2_control_node-2] [INFO] [1795782822.892044764] [controller_manager]: Enforcing command limits is disabled. Command limits from URDF will be ignored.
+[ros2_control_node-2] [INFO] [1795782822.895820574] [controller_manager]: Loading hardware 'autobot_base' 
+[ros2_control_node-2] [INFO] [1795782822.926292052] [controller_manager]: Loaded hardware 'autobot_base' from plugin 'diffdrive_arduino/DiffDriveArduinoHardware'
+[ros2_control_node-2] [INFO] [1795782822.926472290] [controller_manager]: Initialize hardware 'autobot_base' 
+[ros2_control_node-2] [INFO] [1795782822.941646789] [DiffDriveArduinoHardware]: PID values not supplied, using defaults.
+[ros2_control_node-2] [INFO] [1795782822.941765880] [controller_manager]: Successful initialization of hardware 'autobot_base'
+[ros2_control_node-2] [INFO] [1795782822.942356763] [controller_manager]: Activating component 'autobot_base'.
+[ros2_control_node-2] [INFO] [1795782822.942499002] [resource_manager]: 'configure' hardware 'autobot_base' 
+[ros2_control_node-2] [INFO] [1795782822.942518150] [DiffDriveArduinoHardware]: Configuring ...please wait...
+[camera_node-8] [0:02:03.611313517] [1754]  INFO Camera camera_manager.cpp:340 libcamera v0.7.2+rpt20261009
+[camera_node-8] [0:02:03.648491687] [1863]  INFO RPI pisp.cpp:725 libpisp version v1.5.0 86d71c805c3f 17-11-2026 (21:03:53)
+[spawner-3] [INFO] [1795782823.654735422] [spawner_joint_state_broadcaster]: waiting for service /controller_manager/list_controllers to become available...
+[camera_node-8] [0:02:03.742762764] [1863]  INFO IPAProxy ipa_proxy.cpp:184 Using tuning file /home/rohitjg/.local/libcamera-rpi/share/libcamera/ipa/rpi/pisp/imx708.json
+[camera_node-8] [0:02:03.755910683] [1863]  INFO Camera camera_manager.cpp:223 Adding camera '/base/axi/pcie@120000/rp1/i2c@88000/imx708@1a' for pipeline handler rpi/pisp
+[camera_node-8] [0:02:03.755946553] [1863]  INFO RPI pisp.cpp:1186 Registered camera /base/axi/pcie@120000/rp1/i2c@88000/imx708@1a to CFE device /dev/media0 and ISP device /dev/media1 using PiSP variant BCM2712_C0
+[camera_node-8] [INFO] [1795782823.744719988] [camera]: 
+[camera_node-8] >> cameras:
+[camera_node-8]    0: imx708 (/base/axi/pcie@120000/rp1/i2c@88000/imx708@1a)
+[camera_node-8] [WARN] [1795782823.744914597] [camera]: no camera selected, using default: "/base/axi/pcie@120000/rp1/i2c@88000/imx708@1a"
+[camera_node-8] [WARN] [1795782823.744943227] [camera]: set parameter 'camera' to silence this warning
+[camera_node-8] [0:02:03.756642287] [1863]  WARN V4L2 v4l2_pixelformat.cpp:346 Unsupported V4L2 pixel format RPBP
+[camera_node-8] [INFO] [1795782823.745554257] [camera]: 
+[camera_node-8] >> stream formats:
+[camera_node-8]    - R8 (32x32 - 4608x2592)
+[camera_node-8]    - R16 (32x32 - 4608x2592)
+[camera_node-8]    - MONO_PISP_COMP1 (32x32 - 4608x2592)
+[camera_node-8]    - NV21 (32x32 - 4608x2592)
+[camera_node-8]    - SBGGR8 (32x32 - 4608x2592)
+[camera_node-8]    - SBGGR16 (32x32 - 4608x2592)
+[camera_node-8]    - BGGR_PISP_COMP1 (32x32 - 4608x2592)
+[camera_node-8]    - XBGR8888 (32x32 - 4608x2592)
+[camera_node-8]    - BGR888 (32x32 - 4608x2592)
+[camera_node-8]    - RGB888 (32x32 - 4608x2592)
+[camera_node-8]    - XRGB8888 (32x32 - 4608x2592)
+[camera_node-8]    - SGBRG16 (32x32 - 4608x2592)
+[camera_node-8]    - GBRG_PISP_COMP1 (32x32 - 4608x2592)
+[camera_node-8]    - SGRBG16 (32x32 - 4608x2592)
+[camera_node-8]    - GRBG_PISP_COMP1 (32x32 - 4608x2592)
+[camera_node-8]    - SRGGB16 (32x32 - 4608x2592)
+[camera_node-8]    - RGGB_PISP_COMP1 (32x32 - 4608x2592)
+[camera_node-8]    - BGR161616 (32x32 - 4608x2592)
+[camera_node-8]    - RGB161616 (32x32 - 4608x2592)
+[camera_node-8]    - SRGGB8 (32x32 - 4608x2592)
+[camera_node-8]    - SGRBG8 (32x32 - 4608x2592)
+[camera_node-8]    - SGBRG8 (32x32 - 4608x2592)
+[camera_node-8]    - YUYV (32x32 - 4608x2592)
+[camera_node-8]    - UYVY (32x32 - 4608x2592)
+[camera_node-8] [WARN] [1795782823.745614405] [camera]: no pixel format selected, auto-selecting: "XRGB8888"
+[camera_node-8] [WARN] [1795782823.745631831] [camera]: set parameter 'format' to silence this warning
+[camera_node-8] [INFO] [1795782823.745690645] [camera]: 
+[camera_node-8] >> XRGB8888 format sizes:
+[camera_node-8]    - 160x120
+[camera_node-8]    - 240x160
+[camera_node-8]    - 320x240
+[camera_node-8]    - 400x240
+[camera_node-8]    - 480x320
+[camera_node-8]    - 640x360
+[camera_node-8]    - 640x480
+[camera_node-8]    - 720x480
+[camera_node-8]    - 768x480
+[camera_node-8]    - 854x480
+[camera_node-8]    - 720x576
+[camera_node-8]    - 800x600
+[camera_node-8]    - 960x540
+[camera_node-8]    - 1024x576
+[camera_node-8]    - 960x640
+[camera_node-8]    - 1024x600
+[camera_node-8]    - 1024x768
+[camera_node-8]    - 1280x720
+[camera_node-8]    - 1152x864
+[camera_node-8]    - 1280x800
+[camera_node-8]    - 1360x768
+[camera_node-8]    - 1366x768
+[camera_node-8]    - 1440x900
+[camera_node-8]    - 1280x1024
+[camera_node-8]    - 1536x864
+[camera_node-8]    - 1280x1080
+[camera_node-8]    - 1600x900
+[camera_node-8]    - 1400x1050
+[camera_node-8]    - 1680x1050
+[camera_node-8]    - 1600x1200
+[camera_node-8]    - 1920x1080
+[camera_node-8]    - 2048x1080
+[camera_node-8]    - 1920x1200
+[camera_node-8]    - 2160x1080
+[camera_node-8]    - 2048x1152
+[camera_node-8]    - 2560x1080
+[camera_node-8]    - 2048x1536
+[camera_node-8]    - 2560x1440
+[camera_node-8]    - 2560x1600
+[camera_node-8]    - 3840x1080
+[camera_node-8]    - 2960x1440
+[camera_node-8]    - 3440x1440
+[camera_node-8]    - 2560x2048
+[camera_node-8]    - 3200x1800
+[camera_node-8]    - 3840x1600
+[camera_node-8]    - 3200x2048
+[camera_node-8]    - 3200x2400
+[camera_node-8]    - 3840x2160
+[camera_node-8]    - 4096x2160
+[camera_node-8]    - 3840x2400
+[camera_node-8] [0:02:03.757238169] [1754]  INFO Camera camera.cpp:1216 configuring streams: (0) 640x360-XRGB8888/sRGB
+[camera_node-8] [0:02:03.757422871] [1863]  INFO RPI pisp.cpp:1502 Sensor: /base/axi/pcie@120000/rp1/i2c@88000/imx708@1a - Selected sensor format: 1536x864-SRGGB10_1X10/RAW - Selected CFE format: 1536x864-PC1R/RAW
+[camera_node-8] [INFO] [1795782823.746498951] [camera]: camera "/base/axi/pcie@120000/rp1/i2c@88000/imx708@1a" configured with 640x360-XRGB8888/sRGB stream
+[camera_node-8] [INFO] [1795782823.746699912] [camera]: using default calibration URL
+[camera_node-8] [INFO] [1795782823.746737282] [camera]: camera calibration URL: file:///home/rohitjg/.ros/camera_info/imx708__base_axi_pcie_120000_rp1_i2c_88000_imx708_1a_640x360.yaml
+[camera_node-8] [ERROR] [1795782823.746830818] [camera_calibration_parsers]: Unable to open camera calibration file [/home/rohitjg/.ros/camera_info/imx708__base_axi_pcie_120000_rp1_i2c_88000_imx708_1a_640x360.yaml]
+[camera_node-8] [WARN] [1795782823.746878577] [camera]: Camera calibration file /home/rohitjg/.ros/camera_info/imx708__base_axi_pcie_120000_rp1_i2c_88000_imx708_1a_640x360.yaml not found
+[camera_node-8] [WARN] [1795782823.747414534] [camera]: unsupported control: AfWindows (37)
+[camera_node-8] [0:02:03.761843029] [1870]  WARN IPARPI ipa_base.cpp:1414 Could not set AF_TRIGGER - no AF algorithm or not Auto
+[camera_node-8] [0:02:04.176027540] [1870]  WARN IPARPI ipa_base.cpp:1414 Could not set AF_TRIGGER - no AF algorithm or not Auto
+[ros2_control_node-2] [INFO] [1795782824.964131568] [DiffDriveArduinoHardware]: Successfully configured!
+[ros2_control_node-2] [INFO] [1795782824.964182271] [resource_manager]: Successful 'configure' of hardware 'autobot_base'
+[ros2_control_node-2] [INFO] [1795782824.964210308] [resource_manager]: 'activate' hardware 'autobot_base' 
+[ros2_control_node-2] [INFO] [1795782824.964233900] [DiffDriveArduinoHardware]: Activating ...please wait...
+[ros2_control_node-2] [INFO] [1795782824.964247011] [DiffDriveArduinoHardware]: Successfully activated!
+[ros2_control_node-2] [INFO] [1795782824.964265956] [resource_manager]: Successful 'activate' of hardware 'autobot_base'
+[ros2_control_node-2] [INFO] [1795782824.964445954] [controller_manager]: Registering statistics for : autobot_base
+[ros2_control_node-2] [INFO] [1795782824.964739488] [controller_manager]: Resource Manager has been successfully initialized. Starting Controller Manager services...
+[python3-7] gyro bias: robot moving at start (spread 1.806), using stored bias
+[ros2_control_node-2] [INFO] [1795782826.160277707] [controller_manager]: Loading controller : 'joint_state_broadcaster' of type 'joint_state_broadcaster/JointStateBroadcaster'
+[ros2_control_node-2] [INFO] [1795782826.160368558] [controller_manager]: Loading controller 'joint_state_broadcaster'
+[ros2_control_node-2] [INFO] [1795782826.187366456] [controller_manager]: Controller 'joint_state_broadcaster' node arguments: --ros-args --params-file /home/rohitjg/ros2_ws/install/autobot_bringup/share/autobot_bringup/config/controllers.yaml 
+[spawner-3] [INFO] [1795782826.252947544] [spawner_joint_state_broadcaster]: Loaded joint_state_broadcaster
+[ros2_control_node-2] [INFO] [1795782826.256106461] [controller_manager]: Configuring controller: 'joint_state_broadcaster'
+[ros2_control_node-2] [INFO] [1795782826.256481162] [joint_state_broadcaster]: 'joints' or 'interfaces' parameter is empty. All available state interfaces will be published
+[ros2_control_node-2] [INFO] [1795782826.321241071] [controller_manager]: Activating controllers: [ joint_state_broadcaster ]
+[ros2_control_node-2] [INFO] [1795782826.350431728] [controller_manager]: Successfully switched controllers!
+[spawner-3] [INFO] [1795782826.386245311] [spawner_joint_state_broadcaster]: Configured and activated joint_state_broadcaster
+[ros2_control_node-2] [INFO] [1795782826.388231776] [controller_manager]: Loading controller : 'diff_drive_controller' of type 'diff_drive_controller/DiffDriveController'
+[ros2_control_node-2] [INFO] [1795782826.388325534] [controller_manager]: Loading controller 'diff_drive_controller'
+[ros2_control_node-2] [INFO] [1795782826.404210398] [controller_manager]: Controller 'diff_drive_controller' node arguments: --ros-args --params-file /home/rohitjg/ros2_ws/install/autobot_bringup/share/autobot_bringup/config/controllers.yaml 
+[spawner-3] [INFO] [1795782826.452326413] [spawner_joint_state_broadcaster]: Loaded diff_drive_controller
+[ros2_control_node-2] [INFO] [1795782826.452820057] [controller_manager]: Configuring controller: 'diff_drive_controller'
+[ros2_control_node-2] [INFO] [1795782826.484455119] [controller_manager]: Activating controllers: [ diff_drive_controller ]
+[ros2_control_node-2] [INFO] [1795782826.517622817] [controller_manager]: Successfully switched controllers!
+[spawner-3] [INFO] [1795782826.552875830] [spawner_joint_state_broadcaster]: Configured and activated diff_drive_controller
+[INFO] [spawner-3]: process has finished cleanly [pid 1749]
+[ros2_control_node-2] [WARN] [1795782827.483461333] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795782828.516400245] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795782829.517018558] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795782830.517044494] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795782831.549995933] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795782832.583872377] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795782833.616919099] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795782834.650801682] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795782835.683626135] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795782836.717487767] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795782837.750294982] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795782838.784111867] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795782839.815993213] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795782840.816623795] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795782841.817373277] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795782842.849991750] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795782843.850716519] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795782844.883475989] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795782845.884061062] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795782846.916652261] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795782847.917388914] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795782848.917643749] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795782849.950504386] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795782850.983058967] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795782851.983647328] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795782853.017251430] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795782854.049864782] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795782855.050306694] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795782856.083852227] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795782857.117425456] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795782858.117713646] [diff_drive_controller]: Velocity command timed out. Braking.
+[python3-7] Traceback (most recent call last):
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 107, in <module>
+[python3-7]     main()
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 97, in main
+[python3-7]     rclpy.spin(node)
+[python3-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/__init__.py", line 247, in spin
+[python3-7]     executor.spin_once()
+[python3-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 926, in spin_once
+[python3-7]     self._spin_once_impl(timeout_sec)
+[python3-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 907, in _spin_once_impl
+[python3-7]     handler, entity, node = self.wait_for_ready_callbacks(
+[python3-7]                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[python3-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 877, in wait_for_ready_callbacks
+[python3-7]     return next(self._cb_iter)
+[python3-7]            ^^^^^^^^^^^^^^^^^^^
+[python3-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 785, in _wait_for_ready_callbacks
+[python3-7]     raise ExternalShutdownException()
+[python3-7] rclpy.executors.ExternalShutdownException
+[ERROR] [python3-7]: process has died [pid 1753, exit code 1, cmd 'python3 /home/rohitjg/ros2_ws/scripts/mpu6500_node.py'].
+[ros2_control_node-2] [WARN] [1795782859.150471900] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795782860.183849018] [diff_drive_controller]: Velocity command timed out. Braking.
+[INFO] [python3-7]: process started with pid [1996]
+[ros2_control_node-2] [WARN] [1795782861.217373382] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795782862.249887668] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795782863.250178544] [diff_drive_controller]: Velocity command timed out. Braking.
+[python3-7] gyro bias measured: (-0.034961209848536796, -0.026442404323917142, 0.010599877502951821)
+[ros2_control_node-2] [WARN] [1795782864.250823857] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795782865.283100841] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795782866.283502754] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795782867.284061140] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795782868.317398927] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795782869.349711718] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795782870.350168343] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795782871.350511338] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795782872.383853460] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795782873.417206362] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795782874.450726603] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795782875.484101520] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795782876.517404026] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795782877.550742327] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795782878.584173201] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795782879.617387653] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795782880.649664109] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795782881.650050973] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795782882.650493074] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795782883.650714672] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795782884.684068534] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795782885.717381130] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795782888.750251172] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795782893.416432894] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795782894.416613876] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795782895.417003008] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795782902.250736626] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795782907.116820952] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795782910.716640801] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795782912.617040674] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795782913.617244557] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795782914.650532947] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795782925.016631383] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795782950.651506032] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795782951.651544448] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795782952.651618682] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795782953.684858361] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795782957.418238326] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795782959.584274854] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795782961.851508208] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795782963.750896406] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795782964.751522783] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795782965.785072562] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795782969.384862408] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795782970.417570754] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795782971.418191519] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795782972.450905637] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795782973.451730466] [diff_drive_controller]: Velocity command timed out. Braking.
+[ekf_node-5] [ERROR] [1795782973.882135868] [ekf_filter_node]: Failed to meet update rate! Took 2.0446802939999999538seconds. Try decreasing the rate, limiting sensor output frequency, or limiting the number of sensors.
+[ros2_control_node-2] [WARN] [1795782978.751252977] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795782980.684709435] [diff_drive_controller]: Velocity command timed out. Braking.
+[ekf_node-5] [ERROR] [1795782984.312353416] [ekf_filter_node]: Failed to meet update rate! Took 1.6415793880000000282seconds. Try decreasing the rate, limiting sensor output frequency, or limiting the number of sensors.
+[ros2_control_node-2] [WARN] [1795782997.684186052] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795782998.685116288] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783002.784452285] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783010.317392853] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783011.318261920] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783012.351137691] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783013.384067904] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783014.385075207] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783015.417811706] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783016.450812361] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783017.451727469] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783018.484662961] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783019.517429961] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783020.518474696] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783021.551305317] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783022.584217434] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783023.618191752] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783024.651025500] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783025.685084543] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783026.717815165] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783027.750895952] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783028.751728382] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783029.751791123] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783030.784686698] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783031.817610455] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783032.851525099] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783033.884563075] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783034.918391551] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783035.951343310] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783036.951346277] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783037.984251169] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783039.018203572] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783040.018222865] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783041.051097779] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783042.051098696] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783043.051145531] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783044.085001065] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783045.085116358] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783046.118013429] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783047.150965507] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783048.184898121] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783049.217842593] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783050.217867428] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783051.250915600] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783052.251111915] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783053.251616014] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783054.284771820] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783055.284865991] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783056.317885739] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783057.350750669] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783058.350753167] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783059.351077586] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783060.384854824] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783061.417801100] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783062.417832381] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783063.451545507] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783064.484798980] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783065.484803126] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783066.484871743] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783067.517808213] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783068.551093948] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783069.584879566] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783070.617798233] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783071.650773442] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783072.650883905] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783073.684880569] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783074.684887685] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783075.717815082] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783076.717991131] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783077.750869193] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783078.750949773] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783079.751082262] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783080.785059897] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783081.785078436] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783082.818023038] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783083.851130507] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783084.851186391] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783085.884047433] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783086.884257518] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783087.884306471] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783088.918196014] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783089.918217311] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783090.918404034] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783091.951308476] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783092.951488191] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783093.984443636] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783094.984447210] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783095.984478434] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783096.984480165] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783097.984539631] [diff_drive_controller]: Velocity command timed out. Braking.
+[ekf_node-5] [ERROR] [1795783098.149938975] [ekf_filter_node]: Failed to meet update rate! Took 0.17918247100000000982seconds. Try decreasing the rate, limiting sensor output frequency, or limiting the number of sensors.
+[ros2_control_node-2] [WARN] [1795783098.984704187] [diff_drive_controller]: Velocity command timed out. Braking.
+[ydlidar_ros2_driver_node-6] [WARN] [1795783099.100009339] [ydlidar_ros2_driver_node]: New subscription discovered on topic '/scan', requesting incompatible QoS. No messages will be sent to it. Last incompatible policy: RELIABILITY_QOS_POLICY
+[ros2_control_node-2] [WARN] [1795783099.984705378] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783101.017621005] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783102.017815375] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783103.050767111] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783104.050898201] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783105.050929954] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783106.051325411] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783107.084914374] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783108.085123010] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783109.118031157] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783110.118036976] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783111.118262943] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783112.151160568] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783113.151357595] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783114.151387794] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783115.152075948] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783116.184533655] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783117.217408099] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783118.217492785] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783119.217651034] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783120.251739361] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783121.284683121] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783122.284835132] [diff_drive_controller]: Velocity command timed out. Braking.
+[ekf_node-5] [ERROR] [1795783122.826765131] [ekf_filter_node]: Failed to meet update rate! Took 0.089348257999999999845seconds. Try decreasing the rate, limiting sensor output frequency, or limiting the number of sensors.
+[ros2_control_node-2] [WARN] [1795783123.284912427] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783124.284918977] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783125.318057744] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783126.318181539] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783127.351448589] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783128.384136335] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783129.384204328] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783130.384292525] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783131.384388919] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783132.384519963] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783133.417471031] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783134.451530870] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783153.950788354] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783166.317836614] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783167.317872517] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783168.317925669] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783169.317997325] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783170.318026125] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783171.318192997] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783172.351242504] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783173.351352564] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783174.384458474] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783175.384520537] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783203.651694008] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783204.651971538] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783205.684958107] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783206.685136897] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783207.718189164] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783208.718208240] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783209.718276875] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783220.818032063] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783221.818176262] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783222.818417326] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783223.851508117] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783224.851731252] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783225.884883320] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783226.885076412] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783227.918195874] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783228.918416484] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783229.951592497] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783230.951684216] [diff_drive_controller]: Velocity command timed out. Braking.
+[python3-7] [WARN] [1795783231.494966221] [mpu6500]: IMU read failed, re-opening
+[python3-7] Traceback (most recent call last):
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 107, in <module>
+[python3-7]     main()
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 97, in main
+[python3-7]     rclpy.spin(node)
+[python3-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/__init__.py", line 247, in spin
+[python3-7]     executor.spin_once()
+[python3-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 926, in spin_once
+[python3-7]     self._spin_once_impl(timeout_sec)
+[python3-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 918, in _spin_once_impl
+[python3-7]     raise handler.exception()
+[python3-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/task.py", line 286, in _execute_coroutine_step
+[python3-7]     result = coro.send(None)
+[python3-7]              ^^^^^^^^^^^^^^^
+[python3-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 592, in handler
+[python3-7]     await call_coroutine()
+[python3-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 454, in _execute
+[python3-7]     await await_or_execute(tmr.callback)
+[python3-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 115, in await_or_execute
+[python3-7]     return callback(*args)
+[python3-7]            ^^^^^^^^^^^^^^^
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 79, in tick
+[python3-7]     acc, gyr = convert(bus.read_i2c_block_data(ADDR, 0x3B, 14))
+[python3-7]                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[python3-7]   File "/usr/lib/python3/dist-packages/smbus2/smbus2.py", line 617, in read_i2c_block_data
+[python3-7]     ioctl(self.fd, I2C_SMBUS, msg)
+[python3-7] TypeError: argument must be an int, or have a fileno() method.
+[ERROR] [python3-7]: process has died [pid 1996, exit code 1, cmd 'python3 /home/rohitjg/ros2_ws/scripts/mpu6500_node.py'].
+[ros2_control_node-2] [WARN] [1795783231.984826676] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783232.985047438] [diff_drive_controller]: Velocity command timed out. Braking.
+[INFO] [python3-7]: process started with pid [2155]
+[ros2_control_node-2] [WARN] [1795783234.018301684] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783235.018321857] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783236.051655051] [diff_drive_controller]: Velocity command timed out. Braking.
+[python3-7] gyro bias: robot moving at start (spread 1.129), using stored bias
+[ros2_control_node-2] [WARN] [1795783237.084807659] [diff_drive_controller]: Velocity command timed out. Braking.
+[python3-7] [WARN] [1795783237.328228935] [mpu6500]: IMU read failed, re-opening
+[python3-7] Traceback (most recent call last):
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 107, in <module>
+[python3-7]     main()
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 97, in main
+[python3-7]     rclpy.spin(node)
+[python3-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/__init__.py", line 247, in spin
+[python3-7]     executor.spin_once()
+[python3-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 926, in spin_once
+[python3-7]     self._spin_once_impl(timeout_sec)
+[python3-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 918, in _spin_once_impl
+[python3-7]     raise handler.exception()
+[python3-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/task.py", line 286, in _execute_coroutine_step
+[python3-7]     result = coro.send(None)
+[python3-7]              ^^^^^^^^^^^^^^^
+[python3-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 592, in handler
+[python3-7]     await call_coroutine()
+[python3-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 454, in _execute
+[python3-7]     await await_or_execute(tmr.callback)
+[python3-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 115, in await_or_execute
+[python3-7]     return callback(*args)
+[python3-7]            ^^^^^^^^^^^^^^^
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 79, in tick
+[python3-7]     acc, gyr = convert(bus.read_i2c_block_data(ADDR, 0x3B, 14))
+[python3-7]                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[python3-7]   File "/usr/lib/python3/dist-packages/smbus2/smbus2.py", line 617, in read_i2c_block_data
+[python3-7]     ioctl(self.fd, I2C_SMBUS, msg)
+[python3-7] TypeError: argument must be an int, or have a fileno() method.
+[ERROR] [python3-7]: process has died [pid 2155, exit code 1, cmd 'python3 /home/rohitjg/ros2_ws/scripts/mpu6500_node.py'].
+[ros2_control_node-2] [WARN] [1795783238.084809845] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783239.085013620] [diff_drive_controller]: Velocity command timed out. Braking.
+[INFO] [python3-7]: process started with pid [2170]
+[ros2_control_node-2] [WARN] [1795783240.118278118] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783241.118430089] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783242.151507153] [diff_drive_controller]: Velocity command timed out. Braking.
+[python3-7] gyro bias: robot moving at start (spread 3.069), using stored bias
+[python3-7] [WARN] [1795783243.036961553] [mpu6500]: IMU read failed, re-opening
+[python3-7] Traceback (most recent call last):
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 107, in <module>
+[python3-7]     main()
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 97, in main
+[python3-7]     rclpy.spin(node)
+[python3-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/__init__.py", line 247, in spin
+[python3-7]     executor.spin_once()
+[python3-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 926, in spin_once
+[python3-7]     self._spin_once_impl(timeout_sec)
+[python3-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 918, in _spin_once_impl
+[python3-7]     raise handler.exception()
+[python3-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/task.py", line 286, in _execute_coroutine_step
+[python3-7]     result = coro.send(None)
+[python3-7]              ^^^^^^^^^^^^^^^
+[python3-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 592, in handler
+[python3-7]     await call_coroutine()
+[python3-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 454, in _execute
+[python3-7]     await await_or_execute(tmr.callback)
+[python3-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 115, in await_or_execute
+[python3-7]     return callback(*args)
+[python3-7]            ^^^^^^^^^^^^^^^
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 79, in tick
+[python3-7]     acc, gyr = convert(bus.read_i2c_block_data(ADDR, 0x3B, 14))
+[python3-7]                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[python3-7]   File "/usr/lib/python3/dist-packages/smbus2/smbus2.py", line 617, in read_i2c_block_data
+[python3-7]     ioctl(self.fd, I2C_SMBUS, msg)
+[python3-7] TypeError: argument must be an int, or have a fileno() method.
+[ros2_control_node-2] [WARN] [1795783243.151800337] [diff_drive_controller]: Velocity command timed out. Braking.
+[ERROR] [python3-7]: process has died [pid 2170, exit code 1, cmd 'python3 /home/rohitjg/ros2_ws/scripts/mpu6500_node.py'].
+[ros2_control_node-2] [WARN] [1795783244.184858298] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783245.185019589] [diff_drive_controller]: Velocity command timed out. Braking.
+[INFO] [python3-7]: process started with pid [2185]
+[python3-7] Traceback (most recent call last):
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 107, in <module>
+[python3-7]     main()
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 68, in main
+[python3-7]     bus, ADDR = open_imu()
+[python3-7]                 ^^^^^^^^^^
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 23, in open_imu
+[python3-7]     raise OSError(f"no MPU at {[hex(a) for a in ADDRS]} on I2C bus {BUS}")
+[python3-7] OSError: no MPU at ['0x68', '0x69'] on I2C bus 1
+[ERROR] [python3-7]: process has died [pid 2185, exit code 1, cmd 'python3 /home/rohitjg/ros2_ws/scripts/mpu6500_node.py'].
+[ros2_control_node-2] [WARN] [1795783246.218182159] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783247.218385109] [diff_drive_controller]: Velocity command timed out. Braking.
+[INFO] [python3-7]: process started with pid [2188]
+[ros2_control_node-2] [WARN] [1795783248.251587334] [diff_drive_controller]: Velocity command timed out. Braking.
+[python3-7] Traceback (most recent call last):
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 107, in <module>
+[python3-7]     main()
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 68, in main
+[python3-7]     bus, ADDR = open_imu()
+[python3-7]                 ^^^^^^^^^^
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 23, in open_imu
+[python3-7]     raise OSError(f"no MPU at {[hex(a) for a in ADDRS]} on I2C bus {BUS}")
+[python3-7] OSError: no MPU at ['0x68', '0x69'] on I2C bus 1
+[ERROR] [python3-7]: process has died [pid 2188, exit code 1, cmd 'python3 /home/rohitjg/ros2_ws/scripts/mpu6500_node.py'].
+[ros2_control_node-2] [WARN] [1795783249.251695942] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783250.284842419] [diff_drive_controller]: Velocity command timed out. Braking.
+[INFO] [python3-7]: process started with pid [2191]
+[python3-7] Traceback (most recent call last):
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 107, in <module>
+[python3-7]     main()
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 68, in main
+[python3-7]     bus, ADDR = open_imu()
+[python3-7]                 ^^^^^^^^^^
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 23, in open_imu
+[python3-7]     raise OSError(f"no MPU at {[hex(a) for a in ADDRS]} on I2C bus {BUS}")
+[python3-7] OSError: no MPU at ['0x68', '0x69'] on I2C bus 1
+[ros2_control_node-2] [WARN] [1795783251.285043552] [diff_drive_controller]: Velocity command timed out. Braking.
+[ERROR] [python3-7]: process has died [pid 2191, exit code 1, cmd 'python3 /home/rohitjg/ros2_ws/scripts/mpu6500_node.py'].
+[ros2_control_node-2] [WARN] [1795783252.318204135] [diff_drive_controller]: Velocity command timed out. Braking.
+[INFO] [python3-7]: process started with pid [2194]
+[ros2_control_node-2] [WARN] [1795783253.318399667] [diff_drive_controller]: Velocity command timed out. Braking.
+[python3-7] Traceback (most recent call last):
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 107, in <module>
+[python3-7]     main()
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 68, in main
+[python3-7]     bus, ADDR = open_imu()
+[python3-7]                 ^^^^^^^^^^
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 23, in open_imu
+[python3-7]     raise OSError(f"no MPU at {[hex(a) for a in ADDRS]} on I2C bus {BUS}")
+[python3-7] OSError: no MPU at ['0x68', '0x69'] on I2C bus 1
+[ERROR] [python3-7]: process has died [pid 2194, exit code 1, cmd 'python3 /home/rohitjg/ros2_ws/scripts/mpu6500_node.py'].
+[ros2_control_node-2] [WARN] [1795783254.351416745] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783255.351687549] [diff_drive_controller]: Velocity command timed out. Braking.
+[INFO] [python3-7]: process started with pid [2197]
+[ros2_control_node-2] [WARN] [1795783256.384776934] [diff_drive_controller]: Velocity command timed out. Braking.
+[python3-7] Traceback (most recent call last):
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 107, in <module>
+[python3-7]     main()
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 68, in main
+[python3-7]     bus, ADDR = open_imu()
+[python3-7]                 ^^^^^^^^^^
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 23, in open_imu
+[python3-7]     raise OSError(f"no MPU at {[hex(a) for a in ADDRS]} on I2C bus {BUS}")
+[python3-7] OSError: no MPU at ['0x68', '0x69'] on I2C bus 1
+[ERROR] [python3-7]: process has died [pid 2197, exit code 1, cmd 'python3 /home/rohitjg/ros2_ws/scripts/mpu6500_node.py'].
+[ros2_control_node-2] [WARN] [1795783257.385041368] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783258.418185499] [diff_drive_controller]: Velocity command timed out. Braking.
+[INFO] [python3-7]: process started with pid [2200]
+[python3-7] Traceback (most recent call last):
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 107, in <module>
+[python3-7]     main()
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 68, in main
+[python3-7]     bus, ADDR = open_imu()
+[python3-7]                 ^^^^^^^^^^
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 23, in open_imu
+[python3-7]     raise OSError(f"no MPU at {[hex(a) for a in ADDRS]} on I2C bus {BUS}")
+[python3-7] OSError: no MPU at ['0x68', '0x69'] on I2C bus 1
+[ERROR] [python3-7]: process has died [pid 2200, exit code 1, cmd 'python3 /home/rohitjg/ros2_ws/scripts/mpu6500_node.py'].
+[ros2_control_node-2] [WARN] [1795783259.418207070] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783260.451467521] [diff_drive_controller]: Velocity command timed out. Braking.
+[INFO] [python3-7]: process started with pid [2203]
+[ros2_control_node-2] [WARN] [1795783261.451598076] [diff_drive_controller]: Velocity command timed out. Braking.
+[python3-7] Traceback (most recent call last):
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 107, in <module>
+[python3-7]     main()
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 68, in main
+[python3-7]     bus, ADDR = open_imu()
+[python3-7]                 ^^^^^^^^^^
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 23, in open_imu
+[python3-7]     raise OSError(f"no MPU at {[hex(a) for a in ADDRS]} on I2C bus {BUS}")
+[python3-7] OSError: no MPU at ['0x68', '0x69'] on I2C bus 1
+[ERROR] [python3-7]: process has died [pid 2203, exit code 1, cmd 'python3 /home/rohitjg/ros2_ws/scripts/mpu6500_node.py'].
+[ros2_control_node-2] [WARN] [1795783262.484689998] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783263.485016907] [diff_drive_controller]: Velocity command timed out. Braking.
+[INFO] [python3-7]: process started with pid [2206]
+[python3-7] Traceback (most recent call last):
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 107, in <module>
+[python3-7]     main()
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 68, in main
+[python3-7]     bus, ADDR = open_imu()
+[python3-7]                 ^^^^^^^^^^
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 23, in open_imu
+[python3-7]     raise OSError(f"no MPU at {[hex(a) for a in ADDRS]} on I2C bus {BUS}")
+[python3-7] OSError: no MPU at ['0x68', '0x69'] on I2C bus 1
+[ros2_control_node-2] [WARN] [1795783264.518124148] [diff_drive_controller]: Velocity command timed out. Braking.
+[ERROR] [python3-7]: process has died [pid 2206, exit code 1, cmd 'python3 /home/rohitjg/ros2_ws/scripts/mpu6500_node.py'].
+[ros2_control_node-2] [WARN] [1795783265.518187305] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783266.518439806] [diff_drive_controller]: Velocity command timed out. Braking.
+[INFO] [python3-7]: process started with pid [2209]
+[python3-7] Traceback (most recent call last):
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 107, in <module>
+[python3-7]     main()
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 68, in main
+[python3-7]     bus, ADDR = open_imu()
+[python3-7]                 ^^^^^^^^^^
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 23, in open_imu
+[python3-7]     raise OSError(f"no MPU at {[hex(a) for a in ADDRS]} on I2C bus {BUS}")
+[python3-7] OSError: no MPU at ['0x68', '0x69'] on I2C bus 1
+[ERROR] [python3-7]: process has died [pid 2209, exit code 1, cmd 'python3 /home/rohitjg/ros2_ws/scripts/mpu6500_node.py'].
+[ros2_control_node-2] [WARN] [1795783267.551454515] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783268.551698455] [diff_drive_controller]: Velocity command timed out. Braking.
+[INFO] [python3-7]: process started with pid [2212]
+[ros2_control_node-2] [WARN] [1795783269.584891456] [diff_drive_controller]: Velocity command timed out. Braking.
+[python3-7] Traceback (most recent call last):
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 107, in <module>
+[python3-7]     main()
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 68, in main
+[python3-7]     bus, ADDR = open_imu()
+[python3-7]                 ^^^^^^^^^^
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 23, in open_imu
+[python3-7]     raise OSError(f"no MPU at {[hex(a) for a in ADDRS]} on I2C bus {BUS}")
+[python3-7] OSError: no MPU at ['0x68', '0x69'] on I2C bus 1
+[ERROR] [python3-7]: process has died [pid 2212, exit code 1, cmd 'python3 /home/rohitjg/ros2_ws/scripts/mpu6500_node.py'].
+[ros2_control_node-2] [WARN] [1795783270.585061360] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783271.618223811] [diff_drive_controller]: Velocity command timed out. Braking.
+[INFO] [python3-7]: process started with pid [2215]
+[python3-7] Traceback (most recent call last):
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 107, in <module>
+[python3-7]     main()
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 68, in main
+[python3-7]     bus, ADDR = open_imu()
+[python3-7]                 ^^^^^^^^^^
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 23, in open_imu
+[python3-7]     raise OSError(f"no MPU at {[hex(a) for a in ADDRS]} on I2C bus {BUS}")
+[python3-7] OSError: no MPU at ['0x68', '0x69'] on I2C bus 1
+[ERROR] [python3-7]: process has died [pid 2215, exit code 1, cmd 'python3 /home/rohitjg/ros2_ws/scripts/mpu6500_node.py'].
+[ros2_control_node-2] [WARN] [1795783272.651250586] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783273.651426232] [diff_drive_controller]: Velocity command timed out. Braking.
+[INFO] [python3-7]: process started with pid [2218]
+[ros2_control_node-2] [WARN] [1795783274.651630785] [diff_drive_controller]: Velocity command timed out. Braking.
+[python3-7] Traceback (most recent call last):
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 107, in <module>
+[python3-7]     main()
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 68, in main
+[python3-7]     bus, ADDR = open_imu()
+[python3-7]                 ^^^^^^^^^^
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 23, in open_imu
+[python3-7]     raise OSError(f"no MPU at {[hex(a) for a in ADDRS]} on I2C bus {BUS}")
+[python3-7] OSError: no MPU at ['0x68', '0x69'] on I2C bus 1
+[ERROR] [python3-7]: process has died [pid 2218, exit code 1, cmd 'python3 /home/rohitjg/ros2_ws/scripts/mpu6500_node.py'].
+[ros2_control_node-2] [WARN] [1795783275.684844146] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783276.684867818] [diff_drive_controller]: Velocity command timed out. Braking.
+[INFO] [python3-7]: process started with pid [2221]
+[ros2_control_node-2] [WARN] [1795783277.685083919] [diff_drive_controller]: Velocity command timed out. Braking.
+[python3-7] Traceback (most recent call last):
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 107, in <module>
+[python3-7]     main()
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 68, in main
+[python3-7]     bus, ADDR = open_imu()
+[python3-7]                 ^^^^^^^^^^
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 23, in open_imu
+[python3-7]     raise OSError(f"no MPU at {[hex(a) for a in ADDRS]} on I2C bus {BUS}")
+[python3-7] OSError: no MPU at ['0x68', '0x69'] on I2C bus 1
+[ERROR] [python3-7]: process has died [pid 2221, exit code 1, cmd 'python3 /home/rohitjg/ros2_ws/scripts/mpu6500_node.py'].
+[ros2_control_node-2] [WARN] [1795783278.718172679] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783279.718392378] [diff_drive_controller]: Velocity command timed out. Braking.
+[INFO] [python3-7]: process started with pid [2224]
+[python3-7] Traceback (most recent call last):
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 107, in <module>
+[python3-7]     main()
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 68, in main
+[python3-7]     bus, ADDR = open_imu()
+[python3-7]                 ^^^^^^^^^^
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 23, in open_imu
+[python3-7]     raise OSError(f"no MPU at {[hex(a) for a in ADDRS]} on I2C bus {BUS}")
+[python3-7] OSError: no MPU at ['0x68', '0x69'] on I2C bus 1
+[ERROR] [python3-7]: process has died [pid 2224, exit code 1, cmd 'python3 /home/rohitjg/ros2_ws/scripts/mpu6500_node.py'].
+[ros2_control_node-2] [WARN] [1795783280.751469143] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783281.751647224] [diff_drive_controller]: Velocity command timed out. Braking.
+[INFO] [python3-7]: process started with pid [2227]
+[ros2_control_node-2] [WARN] [1795783282.784872207] [diff_drive_controller]: Velocity command timed out. Braking.
+[python3-7] Traceback (most recent call last):
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 107, in <module>
+[python3-7]     main()
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 68, in main
+[python3-7]     bus, ADDR = open_imu()
+[python3-7]                 ^^^^^^^^^^
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 23, in open_imu
+[python3-7]     raise OSError(f"no MPU at {[hex(a) for a in ADDRS]} on I2C bus {BUS}")
+[python3-7] OSError: no MPU at ['0x68', '0x69'] on I2C bus 1
+[ERROR] [python3-7]: process has died [pid 2227, exit code 1, cmd 'python3 /home/rohitjg/ros2_ws/scripts/mpu6500_node.py'].
+[ros2_control_node-2] [WARN] [1795783283.784872816] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783284.818015430] [diff_drive_controller]: Velocity command timed out. Braking.
+[INFO] [python3-7]: process started with pid [2230]
+[python3-7] Traceback (most recent call last):
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 107, in <module>
+[python3-7]     main()
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 68, in main
+[python3-7]     bus, ADDR = open_imu()
+[python3-7]                 ^^^^^^^^^^
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 23, in open_imu
+[python3-7]     raise OSError(f"no MPU at {[hex(a) for a in ADDRS]} on I2C bus {BUS}")
+[python3-7] OSError: no MPU at ['0x68', '0x69'] on I2C bus 1
+[ERROR] [python3-7]: process has died [pid 2230, exit code 1, cmd 'python3 /home/rohitjg/ros2_ws/scripts/mpu6500_node.py'].
+[ros2_control_node-2] [WARN] [1795783285.818222171] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783286.818330486] [diff_drive_controller]: Velocity command timed out. Braking.
+[INFO] [python3-7]: process started with pid [2233]
+[ros2_control_node-2] [WARN] [1795783287.851582873] [diff_drive_controller]: Velocity command timed out. Braking.
+[python3-7] Traceback (most recent call last):
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 107, in <module>
+[python3-7]     main()
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 68, in main
+[python3-7]     bus, ADDR = open_imu()
+[python3-7]                 ^^^^^^^^^^
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 23, in open_imu
+[python3-7]     raise OSError(f"no MPU at {[hex(a) for a in ADDRS]} on I2C bus {BUS}")
+[python3-7] OSError: no MPU at ['0x68', '0x69'] on I2C bus 1
+[ERROR] [python3-7]: process has died [pid 2233, exit code 1, cmd 'python3 /home/rohitjg/ros2_ws/scripts/mpu6500_node.py'].
+[ros2_control_node-2] [WARN] [1795783288.851699724] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783289.884855140] [diff_drive_controller]: Velocity command timed out. Braking.
+[INFO] [python3-7]: process started with pid [2236]
+[ros2_control_node-2] [WARN] [1795783290.885058006] [diff_drive_controller]: Velocity command timed out. Braking.
+[python3-7] Traceback (most recent call last):
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 107, in <module>
+[python3-7]     main()
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 68, in main
+[python3-7]     bus, ADDR = open_imu()
+[python3-7]                 ^^^^^^^^^^
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 23, in open_imu
+[python3-7]     raise OSError(f"no MPU at {[hex(a) for a in ADDRS]} on I2C bus {BUS}")
+[python3-7] OSError: no MPU at ['0x68', '0x69'] on I2C bus 1
+[ERROR] [python3-7]: process has died [pid 2236, exit code 1, cmd 'python3 /home/rohitjg/ros2_ws/scripts/mpu6500_node.py'].
+[ros2_control_node-2] [WARN] [1795783291.918239732] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783292.951283560] [diff_drive_controller]: Velocity command timed out. Braking.
+[INFO] [python3-7]: process started with pid [2239]
+[python3-7] Traceback (most recent call last):
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 107, in <module>
+[python3-7]     main()
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 68, in main
+[python3-7]     bus, ADDR = open_imu()
+[python3-7]                 ^^^^^^^^^^
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 23, in open_imu
+[python3-7]     raise OSError(f"no MPU at {[hex(a) for a in ADDRS]} on I2C bus {BUS}")
+[python3-7] OSError: no MPU at ['0x68', '0x69'] on I2C bus 1
+[ERROR] [python3-7]: process has died [pid 2239, exit code 1, cmd 'python3 /home/rohitjg/ros2_ws/scripts/mpu6500_node.py'].
+[ros2_control_node-2] [WARN] [1795783293.951479646] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783294.951660000] [diff_drive_controller]: Velocity command timed out. Braking.
+[INFO] [python3-7]: process started with pid [2242]
+[ros2_control_node-2] [WARN] [1795783295.951724079] [diff_drive_controller]: Velocity command timed out. Braking.
+[python3-7] Traceback (most recent call last):
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 107, in <module>
+[python3-7]     main()
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 68, in main
+[python3-7]     bus, ADDR = open_imu()
+[python3-7]                 ^^^^^^^^^^
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 23, in open_imu
+[python3-7]     raise OSError(f"no MPU at {[hex(a) for a in ADDRS]} on I2C bus {BUS}")
+[python3-7] OSError: no MPU at ['0x68', '0x69'] on I2C bus 1
+[ERROR] [python3-7]: process has died [pid 2242, exit code 1, cmd 'python3 /home/rohitjg/ros2_ws/scripts/mpu6500_node.py'].
+[ros2_control_node-2] [WARN] [1795783296.984907197] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783297.985030194] [diff_drive_controller]: Velocity command timed out. Braking.
+[INFO] [python3-7]: process started with pid [2245]
+[python3-7] Traceback (most recent call last):
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 107, in <module>
+[python3-7]     main()
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 68, in main
+[python3-7]     bus, ADDR = open_imu()
+[python3-7]                 ^^^^^^^^^^
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 23, in open_imu
+[python3-7]     raise OSError(f"no MPU at {[hex(a) for a in ADDRS]} on I2C bus {BUS}")
+[python3-7] OSError: no MPU at ['0x68', '0x69'] on I2C bus 1
+[ERROR] [python3-7]: process has died [pid 2245, exit code 1, cmd 'python3 /home/rohitjg/ros2_ws/scripts/mpu6500_node.py'].
+[ros2_control_node-2] [WARN] [1795783299.018197888] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783300.018220503] [diff_drive_controller]: Velocity command timed out. Braking.
+[INFO] [python3-7]: process started with pid [2248]
+[ros2_control_node-2] [WARN] [1795783301.018501240] [diff_drive_controller]: Velocity command timed out. Braking.
+[python3-7] Traceback (most recent call last):
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 107, in <module>
+[python3-7]     main()
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 68, in main
+[python3-7]     bus, ADDR = open_imu()
+[python3-7]                 ^^^^^^^^^^
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 23, in open_imu
+[python3-7]     raise OSError(f"no MPU at {[hex(a) for a in ADDRS]} on I2C bus {BUS}")
+[python3-7] OSError: no MPU at ['0x68', '0x69'] on I2C bus 1
+[ERROR] [python3-7]: process has died [pid 2248, exit code 1, cmd 'python3 /home/rohitjg/ros2_ws/scripts/mpu6500_node.py'].
+[ros2_control_node-2] [WARN] [1795783302.051587849] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783303.084680117] [diff_drive_controller]: Velocity command timed out. Braking.
+[INFO] [python3-7]: process started with pid [2251]
+[ros2_control_node-2] [WARN] [1795783304.084932737] [diff_drive_controller]: Velocity command timed out. Braking.
+[python3-7] Traceback (most recent call last):
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 107, in <module>
+[python3-7]     main()
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 68, in main
+[python3-7]     bus, ADDR = open_imu()
+[python3-7]                 ^^^^^^^^^^
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 23, in open_imu
+[python3-7]     raise OSError(f"no MPU at {[hex(a) for a in ADDRS]} on I2C bus {BUS}")
+[python3-7] OSError: no MPU at ['0x68', '0x69'] on I2C bus 1
+[ERROR] [python3-7]: process has died [pid 2251, exit code 1, cmd 'python3 /home/rohitjg/ros2_ws/scripts/mpu6500_node.py'].
+[ros2_control_node-2] [WARN] [1795783305.085080159] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783306.118221516] [diff_drive_controller]: Velocity command timed out. Braking.
+[INFO] [python3-7]: process started with pid [2254]
+[ros2_control_node-2] [WARN] [1795783307.118245790] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783308.151497393] [diff_drive_controller]: Velocity command timed out. Braking.
+[python3-7] [WARN] [1795783309.086216983] [mpu6500]: IMU read failed, re-opening
+[ros2_control_node-2] [WARN] [1795783309.151600897] [diff_drive_controller]: Velocity command timed out. Braking.
+[python3-7] Traceback (most recent call last):
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 107, in <module>
+[python3-7]     main()
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 97, in main
+[python3-7]     rclpy.spin(node)
+[python3-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/__init__.py", line 247, in spin
+[python3-7]     executor.spin_once()
+[python3-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 926, in spin_once
+[python3-7]     self._spin_once_impl(timeout_sec)
+[python3-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 918, in _spin_once_impl
+[python3-7]     raise handler.exception()
+[python3-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/task.py", line 286, in _execute_coroutine_step
+[python3-7]     result = coro.send(None)
+[python3-7]              ^^^^^^^^^^^^^^^
+[python3-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 592, in handler
+[python3-7]     await call_coroutine()
+[python3-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 454, in _execute
+[python3-7]     await await_or_execute(tmr.callback)
+[python3-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 115, in await_or_execute
+[python3-7]     return callback(*args)
+[python3-7]            ^^^^^^^^^^^^^^^
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 79, in tick
+[python3-7]     acc, gyr = convert(bus.read_i2c_block_data(ADDR, 0x3B, 14))
+[python3-7]                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[python3-7]   File "/usr/lib/python3/dist-packages/smbus2/smbus2.py", line 617, in read_i2c_block_data
+[python3-7]     ioctl(self.fd, I2C_SMBUS, msg)
+[python3-7] TypeError: argument must be an int, or have a fileno() method.
+[ERROR] [python3-7]: process has died [pid 2254, exit code 1, cmd 'python3 /home/rohitjg/ros2_ws/scripts/mpu6500_node.py'].
+[ros2_control_node-2] [WARN] [1795783310.151703946] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783311.184881328] [diff_drive_controller]: Velocity command timed out. Braking.
+[INFO] [python3-7]: process started with pid [2272]
+[python3-7] Traceback (most recent call last):
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 107, in <module>
+[python3-7]     main()
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 68, in main
+[python3-7]     bus, ADDR = open_imu()
+[python3-7]                 ^^^^^^^^^^
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 23, in open_imu
+[python3-7]     raise OSError(f"no MPU at {[hex(a) for a in ADDRS]} on I2C bus {BUS}")
+[python3-7] OSError: no MPU at ['0x68', '0x69'] on I2C bus 1
+[ERROR] [python3-7]: process has died [pid 2272, exit code 1, cmd 'python3 /home/rohitjg/ros2_ws/scripts/mpu6500_node.py'].
+[ros2_control_node-2] [WARN] [1795783312.185064620] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783313.218097435] [diff_drive_controller]: Velocity command timed out. Braking.
+[INFO] [python3-7]: process started with pid [2275]
+[ros2_control_node-2] [WARN] [1795783314.218309456] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783315.218441562] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783316.251452860] [diff_drive_controller]: Velocity command timed out. Braking.
+[python3-7] gyro bias: robot moving at start (spread 1.640), using stored bias
+[ros2_control_node-2] [WARN] [1795783317.251652136] [diff_drive_controller]: Velocity command timed out. Braking.
+[python3-7] [WARN] [1795783318.029797849] [mpu6500]: IMU read failed, re-opening
+[python3-7] Traceback (most recent call last):
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 107, in <module>
+[python3-7]     main()
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 97, in main
+[python3-7]     rclpy.spin(node)
+[python3-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/__init__.py", line 247, in spin
+[python3-7]     executor.spin_once()
+[python3-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 926, in spin_once
+[python3-7]     self._spin_once_impl(timeout_sec)
+[python3-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 918, in _spin_once_impl
+[python3-7]     raise handler.exception()
+[python3-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/task.py", line 286, in _execute_coroutine_step
+[python3-7]     result = coro.send(None)
+[python3-7]              ^^^^^^^^^^^^^^^
+[python3-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 592, in handler
+[python3-7]     await call_coroutine()
+[python3-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 454, in _execute
+[python3-7]     await await_or_execute(tmr.callback)
+[python3-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 115, in await_or_execute
+[python3-7]     return callback(*args)
+[python3-7]            ^^^^^^^^^^^^^^^
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 79, in tick
+[python3-7]     acc, gyr = convert(bus.read_i2c_block_data(ADDR, 0x3B, 14))
+[python3-7]                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[python3-7]   File "/usr/lib/python3/dist-packages/smbus2/smbus2.py", line 617, in read_i2c_block_data
+[python3-7]     ioctl(self.fd, I2C_SMBUS, msg)
+[python3-7] TypeError: argument must be an int, or have a fileno() method.
+[ros2_control_node-2] [WARN] [1795783318.251799414] [diff_drive_controller]: Velocity command timed out. Braking.
+[ERROR] [python3-7]: process has died [pid 2275, exit code 1, cmd 'python3 /home/rohitjg/ros2_ws/scripts/mpu6500_node.py'].
+[ros2_control_node-2] [WARN] [1795783319.284857887] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783320.285047197] [diff_drive_controller]: Velocity command timed out. Braking.
+[INFO] [python3-7]: process started with pid [2290]
+[ros2_control_node-2] [WARN] [1795783321.318199175] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783322.318405227] [diff_drive_controller]: Velocity command timed out. Braking.
+[python3-7] gyro bias: robot moving at start (spread 1.421), using stored bias
+[ros2_control_node-2] [WARN] [1795783323.318556476] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783324.318705872] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783325.350708268] [diff_drive_controller]: Velocity command timed out. Braking.
+[python3-7] [WARN] [1795783326.329113386] [mpu6500]: IMU read failed, re-opening
+[ros2_control_node-2] [WARN] [1795783326.350988467] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783327.351057396] [diff_drive_controller]: Velocity command timed out. Braking.
+[python3-7] Traceback (most recent call last):
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 107, in <module>
+[python3-7]     main()
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 97, in main
+[python3-7]     rclpy.spin(node)
+[python3-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/__init__.py", line 247, in spin
+[python3-7]     executor.spin_once()
+[python3-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 926, in spin_once
+[python3-7]     self._spin_once_impl(timeout_sec)
+[python3-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 918, in _spin_once_impl
+[python3-7]     raise handler.exception()
+[python3-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/task.py", line 286, in _execute_coroutine_step
+[python3-7]     result = coro.send(None)
+[python3-7]              ^^^^^^^^^^^^^^^
+[python3-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 592, in handler
+[python3-7]     await call_coroutine()
+[python3-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 454, in _execute
+[python3-7]     await await_or_execute(tmr.callback)
+[python3-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 115, in await_or_execute
+[python3-7]     return callback(*args)
+[python3-7]            ^^^^^^^^^^^^^^^
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 79, in tick
+[python3-7]     acc, gyr = convert(bus.read_i2c_block_data(ADDR, 0x3B, 14))
+[python3-7]                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[python3-7]   File "/usr/lib/python3/dist-packages/smbus2/smbus2.py", line 617, in read_i2c_block_data
+[python3-7]     ioctl(self.fd, I2C_SMBUS, msg)
+[python3-7] TypeError: argument must be an int, or have a fileno() method.
+[ros2_control_node-2] [WARN] [1795783328.351097330] [diff_drive_controller]: Velocity command timed out. Braking.
+[ERROR] [python3-7]: process has died [pid 2290, exit code 1, cmd 'python3 /home/rohitjg/ros2_ws/scripts/mpu6500_node.py'].
+[ros2_control_node-2] [WARN] [1795783329.351269468] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783330.351437875] [diff_drive_controller]: Velocity command timed out. Braking.
+[INFO] [python3-7]: process started with pid [2305]
+[ros2_control_node-2] [WARN] [1795783331.351473136] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783332.351700834] [diff_drive_controller]: Velocity command timed out. Braking.
+[python3-7] gyro bias: robot moving at start (spread 2.169), using stored bias
+[ros2_control_node-2] [WARN] [1795783333.384916984] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783334.385031606] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783335.418145856] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783336.418215120] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783337.418418917] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783338.451479888] [diff_drive_controller]: Velocity command timed out. Braking.
+[python3-7] [WARN] [1795783339.096833934] [mpu6500]: IMU read failed, re-opening
+[ros2_control_node-2] [WARN] [1795783339.451707509] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783340.484831055] [diff_drive_controller]: Velocity command timed out. Braking.
+[python3-7] Traceback (most recent call last):
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 107, in <module>
+[python3-7]     main()
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 97, in main
+[python3-7]     rclpy.spin(node)
+[python3-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/__init__.py", line 247, in spin
+[python3-7]     executor.spin_once()
+[python3-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 926, in spin_once
+[python3-7]     self._spin_once_impl(timeout_sec)
+[python3-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 918, in _spin_once_impl
+[python3-7]     raise handler.exception()
+[python3-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/task.py", line 286, in _execute_coroutine_step
+[python3-7]     result = coro.send(None)
+[python3-7]              ^^^^^^^^^^^^^^^
+[python3-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 592, in handler
+[python3-7]     await call_coroutine()
+[python3-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 454, in _execute
+[python3-7]     await await_or_execute(tmr.callback)
+[python3-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 115, in await_or_execute
+[python3-7]     return callback(*args)
+[python3-7]            ^^^^^^^^^^^^^^^
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 79, in tick
+[python3-7]     acc, gyr = convert(bus.read_i2c_block_data(ADDR, 0x3B, 14))
+[python3-7]                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[python3-7]   File "/usr/lib/python3/dist-packages/smbus2/smbus2.py", line 617, in read_i2c_block_data
+[python3-7]     ioctl(self.fd, I2C_SMBUS, msg)
+[python3-7] TypeError: argument must be an int, or have a fileno() method.
+[ERROR] [python3-7]: process has died [pid 2305, exit code 1, cmd 'python3 /home/rohitjg/ros2_ws/scripts/mpu6500_node.py'].
+[ros2_control_node-2] [WARN] [1795783341.484831709] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783342.485016780] [diff_drive_controller]: Velocity command timed out. Braking.
+[INFO] [python3-7]: process started with pid [2321]
+[ros2_control_node-2] [WARN] [1795783343.518090926] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783344.518372749] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783345.551451965] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783346.551506191] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783347.551735322] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783348.584945011] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783349.585119382] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783350.618022004] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783351.618224738] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783352.618374072] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783353.651488697] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783354.651711851] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783355.684701162] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783356.684883265] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783357.685066237] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783358.718231886] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783359.751244885] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783360.751315233] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783361.751455591] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783362.751677296] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783363.784874339] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783364.817825641] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783365.818005174] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783366.818242038] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783367.818244306] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783368.818468328] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783369.851516485] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783370.851642398] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783371.884874273] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783372.884882268] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783373.885136782] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783374.918125665] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783375.918232063] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783376.951450792] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783377.951496177] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783378.951657931] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783379.984896966] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783380.985178635] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783382.018032353] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783383.018123291] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783384.018257488] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783385.018493597] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783386.051482696] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783387.051705800] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783388.085389471] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783389.085738731] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783390.085817569] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783391.118303393] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783392.151282821] [diff_drive_controller]: Velocity command timed out. Braking.
+[python3-7] [WARN] [1795783392.798429666] [mpu6500]: IMU read failed, re-opening
+[python3-7] Traceback (most recent call last):
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 107, in <module>
+[python3-7]     main()
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 97, in main
+[python3-7]     rclpy.spin(node)
+[python3-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/__init__.py", line 247, in spin
+[python3-7]     executor.spin_once()
+[python3-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 926, in spin_once
+[python3-7]     self._spin_once_impl(timeout_sec)
+[python3-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 918, in _spin_once_impl
+[python3-7]     raise handler.exception()
+[python3-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/task.py", line 286, in _execute_coroutine_step
+[python3-7]     result = coro.send(None)
+[python3-7]              ^^^^^^^^^^^^^^^
+[python3-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 592, in handler
+[python3-7]     await call_coroutine()
+[python3-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 454, in _execute
+[python3-7]     await await_or_execute(tmr.callback)
+[python3-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 115, in await_or_execute
+[python3-7]     return callback(*args)
+[python3-7]            ^^^^^^^^^^^^^^^
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 79, in tick
+[python3-7]     acc, gyr = convert(bus.read_i2c_block_data(ADDR, 0x3B, 14))
+[python3-7]                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[python3-7]   File "/usr/lib/python3/dist-packages/smbus2/smbus2.py", line 617, in read_i2c_block_data
+[python3-7]     ioctl(self.fd, I2C_SMBUS, msg)
+[python3-7] TypeError: argument must be an int, or have a fileno() method.
+[ERROR] [python3-7]: process has died [pid 2321, exit code 1, cmd 'python3 /home/rohitjg/ros2_ws/scripts/mpu6500_node.py'].
+[ros2_control_node-2] [WARN] [1795783394.984681721] [diff_drive_controller]: Velocity command timed out. Braking.
+[INFO] [python3-7]: process started with pid [2462]
+[ros2_control_node-2] [WARN] [1795783396.017840275] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783397.017982742] [diff_drive_controller]: Velocity command timed out. Braking.
+[python3-7] gyro bias measured: (-0.034871944917327924, -0.02686008426323029, 0.010665160810850845)
+[ros2_control_node-2] [WARN] [1795783398.018124833] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783399.051062316] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783400.051336718] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783401.051473312] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783402.051518880] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783403.051721643] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783404.084811046] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783405.084909374] [diff_drive_controller]: Velocity command timed out. Braking.
+[python3-7] [WARN] [1795783405.857354562] [mpu6500]: IMU read failed, re-opening
+[python3-7] Traceback (most recent call last):
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 107, in <module>
+[python3-7]     main()
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 97, in main
+[python3-7]     rclpy.spin(node)
+[python3-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/__init__.py", line 247, in spin
+[python3-7]     executor.spin_once()
+[python3-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 926, in spin_once
+[python3-7]     self._spin_once_impl(timeout_sec)
+[python3-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 918, in _spin_once_impl
+[python3-7]     raise handler.exception()
+[python3-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/task.py", line 286, in _execute_coroutine_step
+[python3-7]     result = coro.send(None)
+[python3-7]              ^^^^^^^^^^^^^^^
+[python3-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 592, in handler
+[python3-7]     await call_coroutine()
+[python3-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 454, in _execute
+[python3-7]     await await_or_execute(tmr.callback)
+[python3-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 115, in await_or_execute
+[python3-7]     return callback(*args)
+[python3-7]            ^^^^^^^^^^^^^^^
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 79, in tick
+[python3-7]     acc, gyr = convert(bus.read_i2c_block_data(ADDR, 0x3B, 14))
+[python3-7]                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[python3-7]   File "/usr/lib/python3/dist-packages/smbus2/smbus2.py", line 617, in read_i2c_block_data
+[python3-7]     ioctl(self.fd, I2C_SMBUS, msg)
+[python3-7] TypeError: argument must be an int, or have a fileno() method.
+[ERROR] [python3-7]: process has died [pid 2462, exit code 1, cmd 'python3 /home/rohitjg/ros2_ws/scripts/mpu6500_node.py'].
+[INFO] [python3-7]: process started with pid [2477]
+[ros2_control_node-2] [WARN] [1795783411.984644378] [diff_drive_controller]: Velocity command timed out. Braking.
+[python3-7] gyro bias: robot moving at start (spread 2.472), using stored bias
+[ros2_control_node-2] [WARN] [1795783415.251176491] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783416.284203921] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783417.284298672] [diff_drive_controller]: Velocity command timed out. Braking.
+[python3-7] [WARN] [1795783418.135146642] [mpu6500]: IMU read failed, re-opening
+[python3-7] Traceback (most recent call last):
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 107, in <module>
+[python3-7]     main()
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 97, in main
+[python3-7]     rclpy.spin(node)
+[python3-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/__init__.py", line 247, in spin
+[python3-7]     executor.spin_once()
+[python3-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 926, in spin_once
+[python3-7]     self._spin_once_impl(timeout_sec)
+[python3-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 918, in _spin_once_impl
+[python3-7]     raise handler.exception()
+[python3-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/task.py", line 286, in _execute_coroutine_step
+[python3-7]     result = coro.send(None)
+[python3-7]              ^^^^^^^^^^^^^^^
+[python3-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 592, in handler
+[python3-7]     await call_coroutine()
+[python3-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 454, in _execute
+[python3-7]     await await_or_execute(tmr.callback)
+[python3-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 115, in await_or_execute
+[python3-7]     return callback(*args)
+[python3-7]            ^^^^^^^^^^^^^^^
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 79, in tick
+[python3-7]     acc, gyr = convert(bus.read_i2c_block_data(ADDR, 0x3B, 14))
+[python3-7]                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[python3-7]   File "/usr/lib/python3/dist-packages/smbus2/smbus2.py", line 617, in read_i2c_block_data
+[python3-7]     ioctl(self.fd, I2C_SMBUS, msg)
+[python3-7] TypeError: argument must be an int, or have a fileno() method.
+[ERROR] [python3-7]: process has died [pid 2477, exit code 1, cmd 'python3 /home/rohitjg/ros2_ws/scripts/mpu6500_node.py'].
+[INFO] [python3-7]: process started with pid [2493]
+[python3-7] Traceback (most recent call last):
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 107, in <module>
+[python3-7]     main()
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 68, in main
+[python3-7]     bus, ADDR = open_imu()
+[python3-7]                 ^^^^^^^^^^
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 23, in open_imu
+[python3-7]     raise OSError(f"no MPU at {[hex(a) for a in ADDRS]} on I2C bus {BUS}")
+[python3-7] OSError: no MPU at ['0x68', '0x69'] on I2C bus 1
+[ERROR] [python3-7]: process has died [pid 2493, exit code 1, cmd 'python3 /home/rohitjg/ros2_ws/scripts/mpu6500_node.py'].
+[INFO] [python3-7]: process started with pid [2496]
+[python3-7] gyro bias: robot moving at start (spread 1.195), using stored bias
+[python3-7] [WARN] [1795783427.275690947] [mpu6500]: IMU read failed, re-opening
+[python3-7] Traceback (most recent call last):
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 107, in <module>
+[python3-7]     main()
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 97, in main
+[python3-7]     rclpy.spin(node)
+[python3-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/__init__.py", line 247, in spin
+[python3-7]     executor.spin_once()
+[python3-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 926, in spin_once
+[python3-7]     self._spin_once_impl(timeout_sec)
+[python3-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 918, in _spin_once_impl
+[python3-7]     raise handler.exception()
+[python3-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/task.py", line 286, in _execute_coroutine_step
+[python3-7]     result = coro.send(None)
+[python3-7]              ^^^^^^^^^^^^^^^
+[python3-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 592, in handler
+[python3-7]     await call_coroutine()
+[python3-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 454, in _execute
+[python3-7]     await await_or_execute(tmr.callback)
+[python3-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 115, in await_or_execute
+[python3-7]     return callback(*args)
+[python3-7]            ^^^^^^^^^^^^^^^
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 79, in tick
+[python3-7]     acc, gyr = convert(bus.read_i2c_block_data(ADDR, 0x3B, 14))
+[python3-7]                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[python3-7]   File "/usr/lib/python3/dist-packages/smbus2/smbus2.py", line 617, in read_i2c_block_data
+[python3-7]     ioctl(self.fd, I2C_SMBUS, msg)
+[python3-7] TypeError: argument must be an int, or have a fileno() method.
+[ERROR] [python3-7]: process has died [pid 2496, exit code 1, cmd 'python3 /home/rohitjg/ros2_ws/scripts/mpu6500_node.py'].
+[INFO] [python3-7]: process started with pid [2511]
+[ros2_control_node-2] [WARN] [1795783431.817997890] [diff_drive_controller]: Velocity command timed out. Braking.
+[python3-7] gyro bias: robot moving at start (spread 0.900), using stored bias
+[python3-7] [WARN] [1795783435.264380329] [mpu6500]: IMU read failed, re-opening
+[python3-7] Traceback (most recent call last):
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 107, in <module>
+[python3-7]     main()
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 97, in main
+[python3-7]     rclpy.spin(node)
+[python3-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/__init__.py", line 247, in spin
+[python3-7]     executor.spin_once()
+[python3-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 926, in spin_once
+[python3-7]     self._spin_once_impl(timeout_sec)
+[python3-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 918, in _spin_once_impl
+[python3-7]     raise handler.exception()
+[python3-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/task.py", line 286, in _execute_coroutine_step
+[python3-7]     result = coro.send(None)
+[python3-7]              ^^^^^^^^^^^^^^^
+[python3-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 592, in handler
+[python3-7]     await call_coroutine()
+[python3-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 454, in _execute
+[python3-7]     await await_or_execute(tmr.callback)
+[python3-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 115, in await_or_execute
+[python3-7]     return callback(*args)
+[python3-7]            ^^^^^^^^^^^^^^^
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 79, in tick
+[python3-7]     acc, gyr = convert(bus.read_i2c_block_data(ADDR, 0x3B, 14))
+[python3-7]                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[python3-7]   File "/usr/lib/python3/dist-packages/smbus2/smbus2.py", line 617, in read_i2c_block_data
+[python3-7]     ioctl(self.fd, I2C_SMBUS, msg)
+[python3-7] TypeError: argument must be an int, or have a fileno() method.
+[ERROR] [python3-7]: process has died [pid 2511, exit code 1, cmd 'python3 /home/rohitjg/ros2_ws/scripts/mpu6500_node.py'].
+[INFO] [python3-7]: process started with pid [2526]
+[python3-7] gyro bias: robot moving at start (spread 1.452), using stored bias
+[python3-7] [WARN] [1795783440.756492715] [mpu6500]: IMU read failed, re-opening
+[python3-7] Traceback (most recent call last):
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 107, in <module>
+[python3-7]     main()
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 97, in main
+[python3-7]     rclpy.spin(node)
+[python3-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/__init__.py", line 247, in spin
+[python3-7]     executor.spin_once()
+[python3-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 926, in spin_once
+[python3-7]     self._spin_once_impl(timeout_sec)
+[python3-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 918, in _spin_once_impl
+[python3-7]     raise handler.exception()
+[python3-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/task.py", line 286, in _execute_coroutine_step
+[python3-7]     result = coro.send(None)
+[python3-7]              ^^^^^^^^^^^^^^^
+[python3-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 592, in handler
+[python3-7]     await call_coroutine()
+[python3-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 454, in _execute
+[python3-7]     await await_or_execute(tmr.callback)
+[python3-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 115, in await_or_execute
+[python3-7]     return callback(*args)
+[python3-7]            ^^^^^^^^^^^^^^^
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 79, in tick
+[python3-7]     acc, gyr = convert(bus.read_i2c_block_data(ADDR, 0x3B, 14))
+[python3-7]                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[python3-7]   File "/usr/lib/python3/dist-packages/smbus2/smbus2.py", line 617, in read_i2c_block_data
+[python3-7]     ioctl(self.fd, I2C_SMBUS, msg)
+[python3-7] TypeError: argument must be an int, or have a fileno() method.
+[ERROR] [python3-7]: process has died [pid 2526, exit code 1, cmd 'python3 /home/rohitjg/ros2_ws/scripts/mpu6500_node.py'].
+[INFO] [python3-7]: process started with pid [2542]
+[python3-7] gyro bias: robot moving at start (spread 1.549), using stored bias
+[python3-7] [WARN] [1795783450.062292417] [mpu6500]: IMU read failed, re-opening
+[python3-7] Traceback (most recent call last):
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 107, in <module>
+[python3-7]     main()
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 97, in main
+[python3-7]     rclpy.spin(node)
+[python3-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/__init__.py", line 247, in spin
+[python3-7]     executor.spin_once()
+[python3-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 926, in spin_once
+[python3-7]     self._spin_once_impl(timeout_sec)
+[python3-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 918, in _spin_once_impl
+[python3-7]     raise handler.exception()
+[python3-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/task.py", line 286, in _execute_coroutine_step
+[python3-7]     result = coro.send(None)
+[python3-7]              ^^^^^^^^^^^^^^^
+[python3-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 592, in handler
+[python3-7]     await call_coroutine()
+[python3-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 454, in _execute
+[python3-7]     await await_or_execute(tmr.callback)
+[python3-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 115, in await_or_execute
+[python3-7]     return callback(*args)
+[python3-7]            ^^^^^^^^^^^^^^^
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 79, in tick
+[python3-7]     acc, gyr = convert(bus.read_i2c_block_data(ADDR, 0x3B, 14))
+[python3-7]                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[python3-7]   File "/usr/lib/python3/dist-packages/smbus2/smbus2.py", line 617, in read_i2c_block_data
+[python3-7]     ioctl(self.fd, I2C_SMBUS, msg)
+[python3-7] TypeError: argument must be an int, or have a fileno() method.
+[ERROR] [python3-7]: process has died [pid 2542, exit code 1, cmd 'python3 /home/rohitjg/ros2_ws/scripts/mpu6500_node.py'].
+[INFO] [python3-7]: process started with pid [2557]
+[python3-7] gyro bias: robot moving at start (spread 2.194), using stored bias
+[python3-7] [WARN] [1795783459.620809938] [mpu6500]: IMU read failed, re-opening
+[ros2_control_node-2] [WARN] [1795783461.084534084] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783462.084584398] [diff_drive_controller]: Velocity command timed out. Braking.
+[python3-7] [WARN] [1795783466.157072495] [mpu6500]: IMU read failed, re-opening
+[python3-7] [WARN] [1795783469.726950113] [mpu6500]: IMU read failed, re-opening
+[python3-7] Traceback (most recent call last):
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 107, in <module>
+[python3-7]     main()
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 97, in main
+[python3-7]     rclpy.spin(node)
+[python3-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/__init__.py", line 247, in spin
+[python3-7]     executor.spin_once()
+[python3-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 926, in spin_once
+[python3-7]     self._spin_once_impl(timeout_sec)
+[python3-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 918, in _spin_once_impl
+[python3-7]     raise handler.exception()
+[python3-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/task.py", line 286, in _execute_coroutine_step
+[python3-7]     result = coro.send(None)
+[python3-7]              ^^^^^^^^^^^^^^^
+[python3-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 592, in handler
+[python3-7]     await call_coroutine()
+[python3-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 454, in _execute
+[python3-7]     await await_or_execute(tmr.callback)
+[python3-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 115, in await_or_execute
+[python3-7]     return callback(*args)
+[python3-7]            ^^^^^^^^^^^^^^^
+[python3-7]   File "/home/rohitjg/ros2_ws/scripts/mpu6500_node.py", line 79, in tick
+[python3-7]     acc, gyr = convert(bus.read_i2c_block_data(ADDR, 0x3B, 14))
+[python3-7]                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[python3-7]   File "/usr/lib/python3/dist-packages/smbus2/smbus2.py", line 617, in read_i2c_block_data
+[python3-7]     ioctl(self.fd, I2C_SMBUS, msg)
+[python3-7] TypeError: argument must be an int, or have a fileno() method.
+[ERROR] [python3-7]: process has died [pid 2557, exit code 1, cmd 'python3 /home/rohitjg/ros2_ws/scripts/mpu6500_node.py'].
+[INFO] [python3-7]: process started with pid [2572]
+[python3-7] gyro bias: robot moving at start (spread 1.193), using stored bias
+[python3-7] [WARN] [1795783487.470157796] [mpu6500]: IMU read failed, re-opening
+[ros2_control_node-2] [WARN] [1795783488.351475757] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783489.351645131] [diff_drive_controller]: Velocity command timed out. Braking.
+[ros2_control_node-2] [WARN] [1795783490.351841182] [diff_drive_controller]: Velocity command timed out. Braking.
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  

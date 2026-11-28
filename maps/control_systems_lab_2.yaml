@@ -1,0 +1,7 @@
+image: control_systems_lab_2.pgm
+mode: trinary
+resolution: 0.05000000074505806
+origin: [-6.881051543796086, -8.753660544155919, 0.0]
+negate: 0
+occupied_thresh: 0.65
+free_thresh: 0.25

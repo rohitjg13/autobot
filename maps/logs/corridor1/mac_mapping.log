@@ -1,0 +1,65 @@
+[INFO] [launch]: All log files can be found below /Users/rohitjg/.ros/log/2026-11-28-11-57-55-652118-Rohits-MacBook-Air-3.local-77052
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [async_slam_toolbox_node-1]: process started with pid [77053]
+[INFO] [rviz2-2]: process started with pid [77054]
+[async_slam_toolbox_node-1] [INFO] [1795847276.057792000] [slam_toolbox]: Node using stack size 40000000
+[async_slam_toolbox_node-1] [INFO] [1795847276.141344000] [slam_toolbox]: Configuring
+[async_slam_toolbox_node-1] [INFO] [1795847276.177632000] [slam_toolbox]: Using solver plugin solver_plugins::CeresSolver
+[async_slam_toolbox_node-1] [INFO] [1795847276.177755000] [slam_toolbox]: CeresSolver: Using SCHUR_JACOBI preconditioner.
+[INFO] [launch.user]: [LifecycleLaunch] Slamtoolbox node is activating.
+[async_slam_toolbox_node-1] [INFO] [1795847276.276200000] [slam_toolbox]: Activating
+[async_slam_toolbox_node-1] [INFO] [1795847276.549692000] [slam_toolbox]: Message Filter dropping message: frame 'laser_frame' at time 1795847276.326 for reason 'discarding message because the queue is full'
+[async_slam_toolbox_node-1] Info: clipped range threshold to be within minimum and maximum range!
+[async_slam_toolbox_node-1] Registering sensor: [Custom Described Lidar]
+[rviz2-2] [INFO] [1795847276.625946000] [rviz2]: Stereo is NOT SUPPORTED
+[rviz2-2] [INFO] [1795847276.626027000] [rviz2]: OpenGl version: 2.1 (GLSL 1.2)
+[rviz2-2] [INFO] [1795847276.707123000] [rviz2]: Stereo is NOT SUPPORTED
+[rviz2-2] [INFO] [1795847278.318076000] [rviz2]: Trying to create a map of size 282 x 170 using 1 swatches
+[rviz2-2] [ERROR] [1795847278.350382000] [rviz2]: rviz/glsl120/indexed_8bit_image.vert
+[rviz2-2] rviz/glsl120/indexed_8bit_image.frag
+[rviz2-2]  GLSL link result : 
+[rviz2-2] Validation Failed: Sampler error:
+[rviz2-2]   Samplers of different types use the same texture image unit.
+[rviz2-2]    - or -
+[rviz2-2]   A sampler's texture unit is out of range (greater than max allowed or negative).
+[rviz2-2] 
+[rviz2-2] [INFO] [1795847279.623181000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795847279.372 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795847348.403099000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795847348.185 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795847360.436656000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795847360.165 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795847374.420037000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795847374.195 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[async_slam_toolbox_node-1] [INFO] [1795847376.175048000] [slam_toolbox]: Message Filter dropping message: frame 'laser_frame' at time 1795847375.893 for reason 'discarding message because the queue is full'
+[rviz2-2] [INFO] [1795847376.979453000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795847376.697 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[async_slam_toolbox_node-1] [INFO] [1795847381.931823000] [slam_toolbox]: Message Filter dropping message: frame 'laser_frame' at time 1795847381.614 for reason 'discarding message because the queue is full'
+[rviz2-2] [INFO] [1795847382.227709000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795847381.972 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[async_slam_toolbox_node-1] [INFO] [1795847384.474076000] [slam_toolbox]: Message Filter dropping message: frame 'laser_frame' at time 1795847384.209 for reason 'discarding message because the queue is full'
+[rviz2-2] [INFO] [1795847384.979902000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795847384.745 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[async_slam_toolbox_node-1] [INFO] [1795847387.033831000] [slam_toolbox]: Message Filter dropping message: frame 'laser_frame' at time 1795847386.800 for reason 'discarding message because the queue is full'
+[rviz2-2] [INFO] [1795847389.171750000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795847388.944 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[async_slam_toolbox_node-1] [INFO] [1795847393.733921000] [slam_toolbox]: Message Filter dropping message: frame 'laser_frame' at time 1795847393.500 for reason 'discarding message because the queue is full'
+[rviz2-2] [INFO] [1795847394.099023000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795847393.858 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[async_slam_toolbox_node-1] [INFO] [1795847396.234013000] [slam_toolbox]: Message Filter dropping message: frame 'laser_frame' at time 1795847396.003 for reason 'discarding message because the queue is full'
+[rviz2-2] [INFO] [1795847410.163882000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795847409.944 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795847450.325638000] [rviz2]: Trying to create a map of size 283 x 170 using 1 swatches
+[rviz2-2] [INFO] [1795847452.310466000] [rviz2]: Trying to create a map of size 290 x 170 using 1 swatches
+[rviz2-2] [INFO] [1795847456.309821000] [rviz2]: Trying to create a map of size 298 x 170 using 1 swatches
+[rviz2-2] [INFO] [1795847462.326939000] [rviz2]: Trying to create a map of size 306 x 170 using 1 swatches
+[rviz2-2] [INFO] [1795847464.309671000] [rviz2]: Trying to create a map of size 306 x 171 using 1 swatches
+[rviz2-2] [INFO] [1795847470.325712000] [rviz2]: Trying to create a map of size 308 x 171 using 1 swatches
+[rviz2-2] [INFO] [1795847472.310624000] [rviz2]: Trying to create a map of size 317 x 171 using 1 swatches
+[rviz2-2] [INFO] [1795847478.325419000] [rviz2]: Trying to create a map of size 317 x 173 using 1 swatches
+[rviz2-2] [INFO] [1795847482.325054000] [rviz2]: Trying to create a map of size 326 x 173 using 1 swatches
+[rviz2-2] [INFO] [1795847484.309648000] [rviz2]: Trying to create a map of size 327 x 173 using 1 swatches
+[rviz2-2] [INFO] [1795847486.325503000] [rviz2]: Trying to create a map of size 327 x 178 using 1 swatches
+[rviz2-2] [INFO] [1795847496.309178000] [rviz2]: Trying to create a map of size 357 x 178 using 1 swatches
+[rviz2-2] [INFO] [1795847506.325620000] [rviz2]: Trying to create a map of size 358 x 178 using 1 swatches
+[rviz2-2] [INFO] [1795847510.326700000] [rviz2]: Trying to create a map of size 378 x 178 using 1 swatches
+[rviz2-2] [INFO] [1795847518.325635000] [rviz2]: Trying to create a map of size 392 x 178 using 1 swatches
+[rviz2-2] [INFO] [1795847524.310238000] [rviz2]: Trying to create a map of size 396 x 178 using 1 swatches
+[rviz2-2] [INFO] [1795847528.309786000] [rviz2]: Trying to create a map of size 397 x 178 using 1 swatches
+[rviz2-2] [INFO] [1795847531.859839000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795847531.638 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795847538.325709000] [rviz2]: Trying to create a map of size 408 x 178 using 1 swatches
+[rviz2-2] [INFO] [1795847546.325225000] [rviz2]: Trying to create a map of size 428 x 178 using 1 swatches
+[rviz2-2] [INFO] [1795847560.309318000] [rviz2]: Trying to create a map of size 440 x 178 using 1 swatches
+[rviz2-2] [INFO] [1795847570.325112000] [rviz2]: Trying to create a map of size 442 x 178 using 1 swatches
+[rviz2-2] [INFO] [1795847575.282256000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795847575.008 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[async_slam_toolbox_node-1] [INFO] [1795847575.329025000] [slam_toolbox]: Message Filter dropping message: frame 'laser_frame' at time 1795847575.008 for reason 'discarding message because the queue is full'

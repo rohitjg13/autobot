@@ -1,0 +1,886 @@
+[INFO] [launch]: All log files can be found below /Users/rohitjg/.ros/log/2026-11-27-18-08-15-688423-Rohits-MacBook-Air-3.local-17766
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [component_container_isolated-1]: process started with pid [17767]
+[INFO] [rviz2-2]: process started with pid [17768]
+[component_container_isolated-1] [INFO] [1795783096.917671000] [nav2_container]: Load Library: /Users/rohitjg/Desktop/projects/ros2/.pixi/envs/default/lib/libcontroller_server_core.dylib
+[component_container_isolated-1] [INFO] [1795783096.947734000] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_controller::ControllerServer>
+[component_container_isolated-1] [INFO] [1795783096.947775000] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_controller::ControllerServer>
+[component_container_isolated-1] [INFO] [1795783097.016460000] [controller_server]: 
+[component_container_isolated-1] 	controller_server lifecycle node launched. 
+[component_container_isolated-1] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container_isolated-1] [INFO] [1795783097.031180000] [controller_server]: Creating controller server
+[component_container_isolated-1] [INFO] [1795783097.044984000] [local_costmap.local_costmap]: 
+[component_container_isolated-1] 	local_costmap lifecycle node launched. 
+[component_container_isolated-1] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container_isolated-1] [INFO] [1795783097.046540000] [local_costmap.local_costmap]: Creating Costmap
+[component_container_isolated-1] [INFO] [1795783097.048541000] [nav2_container]: Load Library: /Users/rohitjg/Desktop/projects/ros2/.pixi/envs/default/lib/libmap_server_core.dylib
+[component_container_isolated-1] [INFO] [1795783097.085762000] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_map_server::CostmapFilterInfoServer>
+[component_container_isolated-1] [INFO] [1795783097.085805000] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_map_server::MapSaver>
+[component_container_isolated-1] [INFO] [1795783097.085810000] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_map_server::MapServer>
+[component_container_isolated-1] [INFO] [1795783097.085844000] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_map_server::MapServer>
+[component_container_isolated-1] [INFO] [1795783097.101402000] [map_server]: 
+[component_container_isolated-1] 	map_server lifecycle node launched. 
+[component_container_isolated-1] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container_isolated-1] [INFO] [1795783097.101439000] [map_server]: Creating
+[component_container_isolated-1] [INFO] [1795783097.102477000] [nav2_container]: Load Library: /Users/rohitjg/Desktop/projects/ros2/.pixi/envs/default/lib/libamcl_core.dylib
+[component_container_isolated-1] [INFO] [1795783097.114427000] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_amcl::AmclNode>
+[component_container_isolated-1] [INFO] [1795783097.114470000] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_amcl::AmclNode>
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/controller_server' in container '/nav2_container'
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/map_server' in container '/nav2_container'
+[component_container_isolated-1] [INFO] [1795783097.150412000] [amcl]: 
+[component_container_isolated-1] 	amcl lifecycle node launched. 
+[component_container_isolated-1] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container_isolated-1] [INFO] [1795783097.152155000] [amcl]: Creating
+[component_container_isolated-1] [INFO] [1795783097.158503000] [nav2_container]: Load Library: /Users/rohitjg/Desktop/projects/ros2/.pixi/envs/default/lib/libsmoother_server_core.dylib
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/amcl' in container '/nav2_container'
+[component_container_isolated-1] [INFO] [1795783097.171434000] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_smoother::SmootherServer>
+[component_container_isolated-1] [INFO] [1795783097.171498000] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_smoother::SmootherServer>
+[component_container_isolated-1] [INFO] [1795783097.213680000] [smoother_server]: 
+[component_container_isolated-1] 	smoother_server lifecycle node launched. 
+[component_container_isolated-1] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container_isolated-1] [INFO] [1795783097.219285000] [smoother_server]: Creating smoother server
+[component_container_isolated-1] [INFO] [1795783097.221540000] [nav2_container]: Load Library: /Users/rohitjg/Desktop/projects/ros2/.pixi/envs/default/lib/libnav2_lifecycle_manager_core.dylib
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/smoother_server' in container '/nav2_container'
+[component_container_isolated-1] [INFO] [1795783097.231379000] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_lifecycle_manager::LifecycleManager>
+[component_container_isolated-1] [INFO] [1795783097.231407000] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_lifecycle_manager::LifecycleManager>
+[rviz2-2] [INFO] [1795783097.237376000] [rviz2]: Stereo is NOT SUPPORTED
+[rviz2-2] [INFO] [1795783097.237439000] [rviz2]: OpenGl version: 2.1 (GLSL 1.2)
+[component_container_isolated-1] [INFO] [1795783097.325892000] [lifecycle_manager_localization]: Creating
+[rviz2-2] [INFO] [1795783097.326558000] [rviz2]: Stereo is NOT SUPPORTED
+[component_container_isolated-1] [INFO] [1795783097.363752000] [lifecycle_manager_localization]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[component_container_isolated-1] [INFO] [1795783097.364196000] [nav2_container]: Load Library: /Users/rohitjg/Desktop/projects/ros2/.pixi/envs/default/lib/libplanner_server_core.dylib
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/lifecycle_manager_localization' in container '/nav2_container'
+[component_container_isolated-1] [INFO] [1795783097.376843000] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_planner::PlannerServer>
+[component_container_isolated-1] [INFO] [1795783097.376885000] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_planner::PlannerServer>
+[component_container_isolated-1] [INFO] [1795783097.383227000] [lifecycle_manager_localization]: [34m[1mStarting managed nodes bringup...[0m[0m
+[component_container_isolated-1] [INFO] [1795783097.384068000] [lifecycle_manager_localization]: [34m[1mConfiguring map_server[0m[0m
+[component_container_isolated-1] [INFO] [1795783097.384351000] [map_server]: Configuring
+[component_container_isolated-1] [INFO] [1795783097.385670000] [map_io]: Loading yaml file: /Users/rohitjg/maps/control_systems_lab_2.yaml
+[component_container_isolated-1] [INFO] [1795783097.386178000] [map_io]: resolution: 0.05
+[component_container_isolated-1] [INFO] [1795783097.386190000] [map_io]: origin[0]: -6.88105
+[component_container_isolated-1] [INFO] [1795783097.386196000] [map_io]: origin[1]: -8.75366
+[component_container_isolated-1] [INFO] [1795783097.386203000] [map_io]: origin[2]: 0
+[component_container_isolated-1] [INFO] [1795783097.386208000] [map_io]: free_thresh: 0.25
+[component_container_isolated-1] [INFO] [1795783097.386213000] [map_io]: occupied_thresh: 0.65
+[component_container_isolated-1] [INFO] [1795783097.386217000] [map_io]: mode: trinary
+[component_container_isolated-1] [INFO] [1795783097.386223000] [map_io]: negate: 0
+[component_container_isolated-1] [INFO] [1795783097.389017000] [map_io]: Loading image_file: /Users/rohitjg/maps/control_systems_lab_2.pgm
+[component_container_isolated-1] [INFO] [1795783097.391619000] [map_io]: Read map /Users/rohitjg/maps/control_systems_lab_2.pgm: 342 X 331 map @ 0.05 m/cell
+[component_container_isolated-1] [INFO] [1795783097.416600000] [lifecycle_manager_localization]: [34m[1mConfiguring amcl[0m[0m
+[component_container_isolated-1] [INFO] [1795783097.416736000] [amcl]: Configuring
+[component_container_isolated-1] [INFO] [1795783097.417099000] [amcl]: initTransforms
+[component_container_isolated-1] [INFO] [1795783097.422401000] [planner_server]: 
+[component_container_isolated-1] 	planner_server lifecycle node launched. 
+[component_container_isolated-1] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container_isolated-1] [INFO] [1795783097.425535000] [planner_server]: Creating
+[component_container_isolated-1] [INFO] [1795783097.459675000] [amcl]: initPubSub
+[component_container_isolated-1] [INFO] [1795783097.481741000] [global_costmap.global_costmap]: 
+[component_container_isolated-1] 	global_costmap lifecycle node launched. 
+[component_container_isolated-1] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container_isolated-1] [INFO] [1795783097.482357000] [global_costmap.global_costmap]: Creating Costmap
+[component_container_isolated-1] [INFO] [1795783097.487658000] [amcl]: Subscribed to map topic.
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/planner_server' in container '/nav2_container'
+[component_container_isolated-1] [INFO] [1795783097.496858000] [nav2_container]: Load Library: /Users/rohitjg/Desktop/projects/ros2/.pixi/envs/default/lib/libroute_server_core.dylib
+[component_container_isolated-1] [INFO] [1795783097.502065000] [lifecycle_manager_localization]: [34m[1mActivating map_server[0m[0m
+[component_container_isolated-1] [INFO] [1795783097.502157000] [map_server]: Activating
+[component_container_isolated-1] [INFO] [1795783097.502229000] [map_server]: Creating bond (map_server) to lifecycle manager.
+[component_container_isolated-1] [INFO] [1795783097.502312000] [amcl]: Received a 342 X 331 map @ 0.050 m/pix
+[component_container_isolated-1] [INFO] [1795783097.519859000] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_route::RouteServer>
+[component_container_isolated-1] [INFO] [1795783097.519891000] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_route::RouteServer>
+[component_container_isolated-1] [INFO] [1795783097.541641000] [route_server]: 
+[component_container_isolated-1] 	route_server lifecycle node launched. 
+[component_container_isolated-1] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/route_server' in container '/nav2_container'
+[component_container_isolated-1] [INFO] [1795783097.546402000] [nav2_container]: Load Library: /Users/rohitjg/Desktop/projects/ros2/.pixi/envs/default/lib/libbehavior_server_core.dylib
+[component_container_isolated-1] [WARN] [1795783097.548134000] [amcl]: New subscription discovered on topic '/particle_cloud', requesting incompatible QoS. No messages will be sent to it. Last incompatible policy: RELIABILITY_QOS_POLICY
+[component_container_isolated-1] [INFO] [1795783097.552408000] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<behavior_server::BehaviorServer>
+[component_container_isolated-1] [INFO] [1795783097.552424000] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<behavior_server::BehaviorServer>
+[component_container_isolated-1] [INFO] [1795783097.570165000] [behavior_server]: 
+[component_container_isolated-1] 	behavior_server lifecycle node launched. 
+[component_container_isolated-1] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/behavior_server' in container '/nav2_container'
+[component_container_isolated-1] [INFO] [1795783097.584751000] [nav2_container]: Load Library: /Users/rohitjg/Desktop/projects/ros2/.pixi/envs/default/lib/libbt_navigator_core.dylib
+[component_container_isolated-1] [INFO] [1795783097.590803000] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_bt_navigator::BtNavigator>
+[component_container_isolated-1] [INFO] [1795783097.590817000] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_bt_navigator::BtNavigator>
+[component_container_isolated-1] [INFO] [1795783097.613571000] [bt_navigator]: 
+[component_container_isolated-1] 	bt_navigator lifecycle node launched. 
+[component_container_isolated-1] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container_isolated-1] [INFO] [1795783097.615702000] [bt_navigator]: Creating
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/bt_navigator' in container '/nav2_container'
+[component_container_isolated-1] [INFO] [1795783097.618110000] [nav2_container]: Load Library: /Users/rohitjg/Desktop/projects/ros2/.pixi/envs/default/lib/libwaypoint_follower_core.dylib
+[component_container_isolated-1] [INFO] [1795783097.628432000] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_waypoint_follower::WaypointFollower>
+[component_container_isolated-1] [INFO] [1795783097.628447000] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_waypoint_follower::WaypointFollower>
+[component_container_isolated-1] [INFO] [1795783097.628556000] [lifecycle_manager_localization]: Server map_server connected with bond.
+[component_container_isolated-1] [INFO] [1795783097.628584000] [lifecycle_manager_localization]: [34m[1mActivating amcl[0m[0m
+[component_container_isolated-1] [INFO] [1795783097.628819000] [amcl]: Activating
+[component_container_isolated-1] [INFO] [1795783097.628843000] [amcl]: initialPoseReceived
+[component_container_isolated-1] [INFO] [1795783097.629223000] [amcl]: Setting pose (1795783097.629222): 0.000 0.000 0.000
+[component_container_isolated-1] [INFO] [1795783097.629527000] [amcl]: Creating bond (amcl) to lifecycle manager.
+[component_container_isolated-1] [INFO] [1795783097.653794000] [waypoint_follower]: 
+[component_container_isolated-1] 	waypoint_follower lifecycle node launched. 
+[component_container_isolated-1] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container_isolated-1] [INFO] [1795783097.655474000] [waypoint_follower]: Creating
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/waypoint_follower' in container '/nav2_container'
+[component_container_isolated-1] [INFO] [1795783097.663092000] [nav2_container]: Load Library: /Users/rohitjg/Desktop/projects/ros2/.pixi/envs/default/lib/libvelocity_smoother_core.dylib
+[component_container_isolated-1] [INFO] [1795783097.668795000] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_velocity_smoother::VelocitySmoother>
+[component_container_isolated-1] [INFO] [1795783097.668826000] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_velocity_smoother::VelocitySmoother>
+[component_container_isolated-1] [INFO] [1795783097.692746000] [velocity_smoother]: 
+[component_container_isolated-1] 	velocity_smoother lifecycle node launched. 
+[component_container_isolated-1] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/velocity_smoother' in container '/nav2_container'
+[component_container_isolated-1] [INFO] [1795783097.696215000] [nav2_container]: Load Library: /Users/rohitjg/Desktop/projects/ros2/.pixi/envs/default/lib/libcollision_monitor_core.dylib
+[component_container_isolated-1] [INFO] [1795783097.704098000] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_collision_monitor::CollisionMonitor>
+[component_container_isolated-1] [INFO] [1795783097.704115000] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_collision_monitor::CollisionMonitor>
+[component_container_isolated-1] [INFO] [1795783097.728058000] [collision_monitor]: 
+[component_container_isolated-1] 	collision_monitor lifecycle node launched. 
+[component_container_isolated-1] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/collision_monitor' in container '/nav2_container'
+[component_container_isolated-1] [INFO] [1795783097.735793000] [nav2_container]: Load Library: /Users/rohitjg/Desktop/projects/ros2/.pixi/envs/default/lib/libopennav_docking_core.dylib
+[component_container_isolated-1] [INFO] [1795783097.740191000] [lifecycle_manager_localization]: Server amcl connected with bond.
+[component_container_isolated-1] [INFO] [1795783097.740208000] [lifecycle_manager_localization]: [34m[1mManaged nodes are active[0m[0m
+[component_container_isolated-1] [INFO] [1795783097.740214000] [lifecycle_manager_localization]: [34m[1mCreating bond timer...[0m[0m
+[component_container_isolated-1] [INFO] [1795783097.745969000] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<opennav_docking::DockingServer>
+[component_container_isolated-1] [INFO] [1795783097.745982000] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<opennav_docking::DockingServer>
+[component_container_isolated-1] [INFO] [1795783097.774827000] [docking_server]: 
+[component_container_isolated-1] 	docking_server lifecycle node launched. 
+[component_container_isolated-1] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container_isolated-1] [INFO] [1795783097.774901000] [docking_server]: Creating docking_server
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/docking_server' in container '/nav2_container'
+[component_container_isolated-1] [INFO] [1795783097.780467000] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_lifecycle_manager::LifecycleManager>
+[component_container_isolated-1] [INFO] [1795783097.780483000] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_lifecycle_manager::LifecycleManager>
+[component_container_isolated-1] [INFO] [1795783097.797202000] [lifecycle_manager_navigation]: Creating
+[component_container_isolated-1] [INFO] [1795783097.801150000] [lifecycle_manager_navigation]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/lifecycle_manager_navigation' in container '/nav2_container'
+[component_container_isolated-1] [INFO] [1795783097.827611000] [lifecycle_manager_navigation]: [34m[1mStarting managed nodes bringup...[0m[0m
+[component_container_isolated-1] [INFO] [1795783097.827643000] [lifecycle_manager_navigation]: [34m[1mConfiguring controller_server[0m[0m
+[component_container_isolated-1] [INFO] [1795783097.827750000] [controller_server]: Configuring controller interface
+[component_container_isolated-1] [INFO] [1795783097.827765000] [controller_server]: getting progress checker plugins..
+[component_container_isolated-1] [INFO] [1795783097.828218000] [controller_server]: getting goal checker plugins..
+[component_container_isolated-1] [INFO] [1795783097.828442000] [controller_server]: Controller frequency set to 10.0000Hz
+[component_container_isolated-1] [INFO] [1795783097.828462000] [local_costmap.local_costmap]: Configuring
+[component_container_isolated-1] [INFO] [1795783097.837483000] [local_costmap.local_costmap]: Using plugin "obstacle_layer"
+[component_container_isolated-1] [INFO] [1795783097.849676000] [local_costmap.local_costmap]: Subscribed to Topics: scan
+[component_container_isolated-1] [INFO] [1795783097.857420000] [local_costmap.local_costmap]: Initialized plugin "obstacle_layer"
+[component_container_isolated-1] [INFO] [1795783097.857437000] [local_costmap.local_costmap]: Using plugin "inflation_layer"
+[component_container_isolated-1] [INFO] [1795783097.858464000] [local_costmap.local_costmap]: Initialized plugin "inflation_layer"
+[rviz2-2] [INFO] [1795783098.012277000] [rviz2]: Trying to create a map of size 342 x 331 using 1 swatches
+[rviz2-2] [ERROR] [1795783098.022351000] [rviz2]: rviz/glsl120/indexed_8bit_image.vert
+[rviz2-2] rviz/glsl120/indexed_8bit_image.frag
+[rviz2-2]  GLSL link result : 
+[rviz2-2] Validation Failed: Sampler error:
+[rviz2-2]   Samplers of different types use the same texture image unit.
+[rviz2-2]    - or -
+[rviz2-2]   A sampler's texture unit is out of range (greater than max allowed or negative).
+[rviz2-2] 
+[component_container_isolated-1] [INFO] [1795783098.031327000] [controller_server]: Created progress_checker : progress_checker of type nav2_controller::SimpleProgressChecker
+[component_container_isolated-1] [INFO] [1795783098.032176000] [controller_server]: Controller Server has progress_checker  progress checkers available.
+[component_container_isolated-1] [INFO] [1795783098.039247000] [controller_server]: Created goal checker : general_goal_checker of type nav2_controller::SimpleGoalChecker
+[component_container_isolated-1] [INFO] [1795783098.040496000] [controller_server]: Controller Server has general_goal_checker  goal checkers available.
+[component_container_isolated-1] [INFO] [1795783098.048495000] [controller_server]: Created controller : FollowPath of type nav2_regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[rviz2-2] [INFO] [1795783098.077487000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795783097.637 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-1] [INFO] [1795783098.158396000] [controller_server]: Controller Server has FollowPath  controllers available.
+[component_container_isolated-1] [INFO] [1795783098.371769000] [lifecycle_manager_navigation]: [34m[1mConfiguring smoother_server[0m[0m
+[component_container_isolated-1] [INFO] [1795783098.371933000] [smoother_server]: Configuring smoother server
+[component_container_isolated-1] [INFO] [1795783098.392664000] [smoother_server]: Created smoother : simple_smoother of type nav2_smoother::SimpleSmoother
+[component_container_isolated-1] [INFO] [1795783098.394706000] [smoother_server]: Smoother Server has simple_smoother  smoothers available.
+[component_container_isolated-1] [INFO] [1795783098.451768000] [lifecycle_manager_navigation]: [34m[1mConfiguring planner_server[0m[0m
+[component_container_isolated-1] [INFO] [1795783098.451894000] [planner_server]: Configuring
+[component_container_isolated-1] [INFO] [1795783098.451916000] [global_costmap.global_costmap]: Configuring
+[component_container_isolated-1] [INFO] [1795783098.459649000] [global_costmap.global_costmap]: Using plugin "static_layer"
+[component_container_isolated-1] [INFO] [1795783098.461317000] [global_costmap.global_costmap]: Subscribing to the map topic (/map) with transient local durability
+[component_container_isolated-1] [INFO] [1795783098.462768000] [global_costmap.global_costmap]: Initialized plugin "static_layer"
+[component_container_isolated-1] [INFO] [1795783098.462821000] [global_costmap.global_costmap]: Using plugin "obstacle_layer"
+[component_container_isolated-1] [INFO] [1795783098.464369000] [global_costmap.global_costmap]: Subscribed to Topics: scan
+[component_container_isolated-1] [INFO] [1795783098.471171000] [global_costmap.global_costmap]: Initialized plugin "obstacle_layer"
+[component_container_isolated-1] [INFO] [1795783098.471190000] [global_costmap.global_costmap]: Using plugin "inflation_layer"
+[component_container_isolated-1] [INFO] [1795783098.472275000] [global_costmap.global_costmap]: Initialized plugin "inflation_layer"
+[component_container_isolated-1] [INFO] [1795783098.505350000] [planner_server]: Created global planner plugin GridBased of type nav2_navfn_planner::NavfnPlanner
+[component_container_isolated-1] [INFO] [1795783098.505423000] [planner_server]: Configuring plugin GridBased of type NavfnPlanner
+[component_container_isolated-1] [INFO] [1795783098.505934000] [amcl]: Message Filter dropping message: frame 'laser_frame' at time 1795783097.362 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-1] [INFO] [1795783098.506445000] [planner_server]: Planner Server has GridBased  planners available.
+[component_container_isolated-1] [INFO] [1795783098.531786000] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 342 X 331 at 0.050000 m/pix
+[component_container_isolated-1] [INFO] [1795783098.606560000] [lifecycle_manager_navigation]: [34m[1mConfiguring route_server[0m[0m
+[component_container_isolated-1] [INFO] [1795783098.606658000] [route_server]: Configuring
+[component_container_isolated-1] [INFO] [1795783098.755922000] [route_server]: Created GraphFileLoader GeoJsonGraphFileLoader of type nav2_route::GeoJsonGraphFileLoader
+[component_container_isolated-1] [INFO] [1795783098.756011000] [route_server]: Configuring geojson graph file loader
+[component_container_isolated-1] [INFO] [1795783098.756022000] [route_server]: No graph file provided to load yet.
+[component_container_isolated-1] [INFO] [1795783098.764927000] [route_server]: Created edge cost function plugin DistanceScorer of type nav2_route::DistanceScorer
+[component_container_isolated-1] [INFO] [1795783098.764942000] [route_server]: Configuring distance scorer.
+[component_container_isolated-1] [INFO] [1795783098.765563000] [route_server]: Created edge cost function plugin CostmapScorer of type nav2_route::CostmapScorer
+[component_container_isolated-1] [INFO] [1795783098.765571000] [route_server]: Configuring costmap scorer.
+[component_container_isolated-1] [INFO] [1795783098.775526000] [route_server]: Created route operation AdjustSpeedLimit of type nav2_route::AdjustSpeedLimit
+[component_container_isolated-1] [INFO] [1795783098.775536000] [route_server]: Configuring Adjust speed limit operation.
+[component_container_isolated-1] [INFO] [1795783098.777768000] [route_server]: Created route operation ReroutingService of type nav2_route::ReroutingService
+[component_container_isolated-1] [INFO] [1795783098.777775000] [route_server]: Configuring Rerouting service operation.
+[component_container_isolated-1] [INFO] [1795783098.779747000] [route_server]: Created route operation CollisionMonitor of type nav2_route::CollisionMonitor
+[component_container_isolated-1] [INFO] [1795783098.779980000] [route_server]: Using costmap topic: local_costmap/costmap_raw instead of server costmap topic: global_costmap/costmap_raw for CollisionMonitor.
+[component_container_isolated-1] [INFO] [1795783098.786120000] [lifecycle_manager_navigation]: [34m[1mConfiguring behavior_server[0m[0m
+[component_container_isolated-1] [INFO] [1795783098.786201000] [behavior_server]: Configuring
+[component_container_isolated-1] [INFO] [1795783098.790227000] [behavior_server]: Creating behavior plugin spin of type nav2_behaviors::Spin
+[component_container_isolated-1] [INFO] [1795783098.797610000] [behavior_server]: Creating behavior plugin backup of type nav2_behaviors::BackUp
+[component_container_isolated-1] [INFO] [1795783098.804392000] [behavior_server]: Creating behavior plugin drive_on_heading of type nav2_behaviors::DriveOnHeading
+[component_container_isolated-1] [INFO] [1795783098.810753000] [behavior_server]: Creating behavior plugin assisted_teleop of type nav2_behaviors::AssistedTeleop
+[component_container_isolated-1] [INFO] [1795783098.818016000] [behavior_server]: Creating behavior plugin wait of type nav2_behaviors::Wait
+[component_container_isolated-1] [INFO] [1795783098.827579000] [behavior_server]: Configuring spin
+[component_container_isolated-1] [INFO] [1795783098.886856000] [behavior_server]: Configuring backup
+[component_container_isolated-1] [INFO] [1795783098.942774000] [behavior_server]: Configuring drive_on_heading
+[component_container_isolated-1] [INFO] [1795783098.998252000] [behavior_server]: Configuring assisted_teleop
+[component_container_isolated-1] [INFO] [1795783099.087244000] [behavior_server]: Configuring wait
+[component_container_isolated-1] [INFO] [1795783099.149020000] [lifecycle_manager_navigation]: [34m[1mConfiguring velocity_smoother[0m[0m
+[component_container_isolated-1] [INFO] [1795783099.149178000] [velocity_smoother]: Configuring velocity smoother
+[component_container_isolated-1] [INFO] [1795783099.156643000] [lifecycle_manager_navigation]: [34m[1mConfiguring collision_monitor[0m[0m
+[component_container_isolated-1] [INFO] [1795783099.156754000] [collision_monitor]: Configuring
+[component_container_isolated-1] [INFO] [1795783099.164294000] [collision_monitor]: [scan]: Creating Scan
+[component_container_isolated-1] [INFO] [1795783099.166863000] [collision_monitor]: [FrontStop]: Creating Polygon
+[component_container_isolated-1] [INFO] [1795783099.170424000] [collision_monitor]: [FootprintApproach]: Creating Polygon
+[component_container_isolated-1] [INFO] [1795783099.170774000] [collision_monitor]: [FootprintApproach]: Polygon points are not defined. Using dynamic subscription instead.
+[component_container_isolated-1] [INFO] [1795783099.172918000] [collision_monitor]: [FootprintApproach]: Making footprint subscriber on /local_costmap/published_footprint topic
+[component_container_isolated-1] [INFO] [1795783099.217337000] [lifecycle_manager_navigation]: [34m[1mConfiguring bt_navigator[0m[0m
+[component_container_isolated-1] [INFO] [1795783099.217433000] [bt_navigator]: Configuring
+[component_container_isolated-1] [INFO] [1795783099.223146000] [bt_navigator]: Creating navigator id navigate_to_pose of type nav2_bt_navigator::NavigateToPoseNavigator
+[component_container_isolated-1] [INFO] [1795783099.957923000] [bt_navigator]: Creating navigator id navigate_through_poses of type nav2_bt_navigator::NavigateThroughPosesNavigator
+[component_container_isolated-1] [INFO] [1795783100.248594000] [lifecycle_manager_navigation]: [34m[1mConfiguring waypoint_follower[0m[0m
+[component_container_isolated-1] [INFO] [1795783100.248688000] [waypoint_follower]: Configuring
+[component_container_isolated-1] [INFO] [1795783100.765035000] [waypoint_follower]: Created waypoint_task_executor : wait_at_waypoint of type nav2_waypoint_follower::WaitAtWaypoint
+[component_container_isolated-1] [INFO] [1795783100.766176000] [lifecycle_manager_navigation]: [34m[1mConfiguring docking_server[0m[0m
+[component_container_isolated-1] [INFO] [1795783100.766284000] [docking_server]: Configuring docking_server
+[component_container_isolated-1] [INFO] [1795783100.766342000] [docking_server]: Controller frequency set to 50.0000Hz
+[rviz2-2] [INFO] [1795783100.829247000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795783100.189 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-1] [INFO] [1795783101.060490000] [amcl]: Message Filter dropping message: frame 'laser_frame' at time 1795783099.735 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-1] [INFO] [1795783101.288561000] [docking_server]: Created charging dock plugin simple_charging_dock of type opennav_docking::SimpleChargingDock
+[component_container_isolated-1] [WARN] [1795783101.298163000] [docking_server]: Dock database filepath nor dock parameters set. Docking actions can only be executed specifying the dock pose via the action request. Or update the dock database via the reload_database service.
+[component_container_isolated-1] [INFO] [1795783101.298180000] [docking_server]: Docking Server has 1 dock types and 0 dock instances available.
+[component_container_isolated-1] [INFO] [1795783101.363817000] [lifecycle_manager_navigation]: [34m[1mActivating controller_server[0m[0m
+[component_container_isolated-1] [INFO] [1795783101.363921000] [controller_server]: Activating
+[component_container_isolated-1] [INFO] [1795783101.363961000] [local_costmap.local_costmap]: Activating
+[component_container_isolated-1] [INFO] [1795783101.363969000] [local_costmap.local_costmap]: Checking transform
+[component_container_isolated-1] [INFO] [1795783101.363978000] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-1] [INFO] [1795783101.869043000] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-1] [INFO] [1795783102.368262000] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-1] [INFO] [1795783102.868845000] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-1] [INFO] [1795783103.367904000] [local_costmap.local_costmap]: start
+[rviz2-2] [INFO] [1795783103.422382000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795783103.127 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-1] [INFO] [1795783103.576285000] [controller_server]: Activating controller: FollowPath of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[component_container_isolated-1] [INFO] [1795783103.576357000] [controller_server]: Creating bond (controller_server) to lifecycle manager.
+[component_container_isolated-1] [INFO] [1795783103.594771000] [amcl]: Message Filter dropping message: frame 'laser_frame' at time 1795783102.489 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795783103.646599000] [rviz]: Message Filter dropping message: frame 'odom' at time 1795783103.572 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795783103.648411000] [rviz]: Message Filter dropping message: frame 'odom' at time 1795783101.000 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-1] [INFO] [1795783103.695566000] [lifecycle_manager_navigation]: Server controller_server connected with bond.
+[component_container_isolated-1] [INFO] [1795783103.695631000] [lifecycle_manager_navigation]: [34m[1mActivating smoother_server[0m[0m
+[component_container_isolated-1] [INFO] [1795783103.696137000] [smoother_server]: Activating
+[component_container_isolated-1] [INFO] [1795783103.696185000] [smoother_server]: Creating bond (smoother_server) to lifecycle manager.
+[component_container_isolated-1] [INFO] [1795783103.807629000] [lifecycle_manager_navigation]: Server smoother_server connected with bond.
+[component_container_isolated-1] [INFO] [1795783103.807694000] [lifecycle_manager_navigation]: [34m[1mActivating planner_server[0m[0m
+[component_container_isolated-1] [INFO] [1795783103.808189000] [planner_server]: Activating
+[component_container_isolated-1] [INFO] [1795783103.808251000] [global_costmap.global_costmap]: Activating
+[component_container_isolated-1] [INFO] [1795783103.808275000] [global_costmap.global_costmap]: Checking transform
+[component_container_isolated-1] [INFO] [1795783103.808326000] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-1] [INFO] [1795783103.910464000] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser_frame' at time 1795783103.218 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-1] [INFO] [1795783104.312738000] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-1] [INFO] [1795783104.812713000] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-1] [INFO] [1795783105.313332000] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-1] [INFO] [1795783105.813340000] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[rviz2-2] [INFO] [1795783105.950238000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795783105.761 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-1] [INFO] [1795783106.238986000] [amcl]: Message Filter dropping message: frame 'laser_frame' at time 1795783105.127 for reason 'discarding message because the queue is full'
+[rviz2-2] [INFO] [1795783106.269576000] [rviz]: Message Filter dropping message: frame 'odom' at time 1795783103.300 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-1] [INFO] [1795783106.309809000] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-1] [INFO] [1795783106.525101000] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser_frame' at time 1795783105.852 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795783106.653621000] [rviz]: Message Filter dropping message: frame 'odom' at time 1795783106.573 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-1] [INFO] [1795783106.812710000] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-1] [INFO] [1795783107.313336000] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-1] [INFO] [1795783107.813332000] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-1] [INFO] [1795783108.313425000] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[rviz2-2] [INFO] [1795783108.573529000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795783108.385 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-1] [INFO] [1795783108.782818000] [amcl]: Message Filter dropping message: frame 'laser_frame' at time 1795783107.662 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-1] [INFO] [1795783108.812043000] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[rviz2-2] [INFO] [1795783108.861947000] [rviz]: Message Filter dropping message: frame 'odom' at time 1795783108.500 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-1] [INFO] [1795783109.311103000] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[rviz2-2] [INFO] [1795783109.385129000] [rviz2]: Setting estimate pose: Frame:map, Position(0.0124601, -0.0500094, 0), Orientation(0, 0, 0.00647979, 0.999979) = Angle: 0.0129597
+[component_container_isolated-1] [INFO] [1795783109.388191000] [amcl]: initialPoseReceived
+[component_container_isolated-1] [INFO] [1795783109.389148000] [amcl]: Setting pose (1795783109.389147): 0.012 -0.050 0.013
+[component_container_isolated-1] [INFO] [1795783109.478843000] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser_frame' at time 1795783108.836 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795783109.662348000] [rviz]: Message Filter dropping message: frame 'odom' at time 1795783109.573 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-1] [INFO] [1795783109.812700000] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-1] [INFO] [1795783110.313356000] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-1] [INFO] [1795783110.811472000] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[rviz2-2] [INFO] [1795783111.133180000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795783110.911 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-1] [INFO] [1795783111.305375000] [amcl]: Message Filter dropping message: frame 'laser_frame' at time 1795783110.190 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-1] [INFO] [1795783111.312683000] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[rviz2-2] [INFO] [1795783111.452669000] [rviz]: Message Filter dropping message: frame 'odom' at time 1795783108.500 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-1] [INFO] [1795783111.812181000] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-1] [INFO] [1795783112.313361000] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[rviz2-2] [INFO] [1795783112.637466000] [rviz]: Message Filter dropping message: frame 'odom' at time 1795783112.573 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-1] [INFO] [1795783112.811176000] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-1] [INFO] [1795783113.313381000] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[rviz2-2] [INFO] [1795783113.661661000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795783113.437 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-1] [INFO] [1795783113.808593000] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[rviz2-2] [INFO] [1795783114.013131000] [rviz]: Message Filter dropping message: frame 'odom' at time 1795783108.500 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-1] [INFO] [1795783114.311150000] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-1] [INFO] [1795783114.813332000] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-1] [INFO] [1795783115.312181000] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-1] [INFO] [1795783115.508474000] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser_frame' at time 1795783114.878 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795783115.613514000] [rviz]: Message Filter dropping message: frame 'odom' at time 1795783115.571 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-1] [INFO] [1795783115.812789000] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-1] [INFO] [1795783116.004183000] [amcl]: Message Filter dropping message: frame 'laser_frame' at time 1795783114.878 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795783116.189751000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795783115.960 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-1] [INFO] [1795783116.313380000] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[rviz2-2] [INFO] [1795783116.669756000] [rviz]: Message Filter dropping message: frame 'odom' at time 1795783111.830 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-1] [INFO] [1795783116.811852000] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-1] [INFO] [1795783117.313073000] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-1] [INFO] [1795783117.813349000] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-1] [INFO] [1795783118.134881000] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser_frame' at time 1795783117.495 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-1] [INFO] [1795783118.313341000] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-1] [INFO] [1795783118.632678000] [amcl]: Message Filter dropping message: frame 'laser_frame' at time 1795783117.495 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795783118.653563000] [rviz]: Message Filter dropping message: frame 'odom' at time 1795783118.572 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-1] [INFO] [1795783118.813337000] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[rviz2-2] [INFO] [1795783118.845383000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795783118.578 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795783119.261616000] [rviz]: Message Filter dropping message: frame 'odom' at time 1795783117.200 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-1] [INFO] [1795783119.313335000] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-1] [INFO] [1795783119.813337000] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-1] [INFO] [1795783120.313356000] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-1] [INFO] [1795783120.720327000] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser_frame' at time 1795783119.753 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-1] [INFO] [1795783120.811528000] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-1] [INFO] [1795783121.215703000] [amcl]: Message Filter dropping message: frame 'laser_frame' at time 1795783119.753 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-1] [INFO] [1795783121.313334000] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[rviz2-2] [INFO] [1795783121.373364000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795783120.927 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795783121.662392000] [rviz]: Message Filter dropping message: frame 'odom' at time 1795783121.570 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-1] [INFO] [1795783121.813338000] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[rviz2-2] [INFO] [1795783121.853182000] [rviz]: Message Filter dropping message: frame 'odom' at time 1795783118.930 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-1] [INFO] [1795783122.313334000] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-1] [INFO] [1795783122.813410000] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-1] [INFO] [1795783123.311136000] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-1] [INFO] [1795783123.389268000] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser_frame' at time 1795783122.643 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-1] [INFO] [1795783123.604318000] [amcl]: createLaserObject
+[component_container_isolated-1] [INFO] [1795783123.813355000] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Lookup would require extrapolation at time 1795783122.460426, but only time 1795783123.371552 is in the buffer, when looking up transform from frame [base_link] to frame [map]
+[component_container_isolated-1] [INFO] [1795783123.842799000] [amcl]: Message Filter dropping message: frame 'laser_frame' at time 1795783122.643 for reason 'discarding message because the queue is full'
+[rviz2-2] [INFO] [1795783123.932780000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795783123.726 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-1] [INFO] [1795783124.313338000] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Lookup would require extrapolation into the past.  Requested time 1795783123.160572 but the earliest data is at time 1795783123.371552, when looking up transform from frame [base_link] to frame [map]
+[rviz2-2] [INFO] [1795783124.444572000] [rviz]: Message Filter dropping message: frame 'odom' at time 1795783123.161 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795783124.637027000] [rviz]: Message Filter dropping message: frame 'odom' at time 1795783124.573 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-1] [INFO] [1795783124.813370000] [global_costmap.global_costmap]: start
+[rviz2-2] [ERROR] [1795783125.022869000] [rviz2]: Lookup would require extrapolation into the future.  Requested time 1795783124.992923 but the latest data is at time 1795783124.960443, when looking up transform from frame [laser_frame] to frame [map]
+[rviz2-2] [INFO] [1795783125.182635000] [rviz2]: Trying to create a map of size 60 x 60 using 1 swatches
+[component_container_isolated-1] [INFO] [1795783125.819962000] [planner_server]: Activating plugin GridBased of type NavfnPlanner
+[rviz2-2] [INFO] [1795783125.854041000] [rviz2]: Trying to create a map of size 342 x 331 using 1 swatches
+[component_container_isolated-1] [INFO] [1795783125.889286000] [planner_server]: Creating bond (planner_server) to lifecycle manager.
+[component_container_isolated-1] [INFO] [1795783125.995061000] [lifecycle_manager_navigation]: Server planner_server connected with bond.
+[component_container_isolated-1] [INFO] [1795783125.995103000] [lifecycle_manager_navigation]: [34m[1mActivating route_server[0m[0m
+[component_container_isolated-1] [INFO] [1795783125.995392000] [route_server]: Activating
+[component_container_isolated-1] [INFO] [1795783125.995440000] [route_server]: Creating bond (route_server) to lifecycle manager.
+[component_container_isolated-1] [INFO] [1795783126.104631000] [lifecycle_manager_navigation]: Server route_server connected with bond.
+[component_container_isolated-1] [INFO] [1795783126.104673000] [lifecycle_manager_navigation]: [34m[1mActivating behavior_server[0m[0m
+[component_container_isolated-1] [INFO] [1795783126.104999000] [behavior_server]: Activating
+[component_container_isolated-1] [INFO] [1795783126.105021000] [behavior_server]: Activating spin
+[component_container_isolated-1] [INFO] [1795783126.105034000] [behavior_server]: Activating backup
+[component_container_isolated-1] [INFO] [1795783126.105048000] [behavior_server]: Activating drive_on_heading
+[component_container_isolated-1] [INFO] [1795783126.105060000] [behavior_server]: Activating assisted_teleop
+[component_container_isolated-1] [INFO] [1795783126.105068000] [behavior_server]: Activating wait
+[component_container_isolated-1] [INFO] [1795783126.105076000] [behavior_server]: Creating bond (behavior_server) to lifecycle manager.
+[component_container_isolated-1] [INFO] [1795783126.214703000] [lifecycle_manager_navigation]: Server behavior_server connected with bond.
+[component_container_isolated-1] [INFO] [1795783126.214734000] [lifecycle_manager_navigation]: [34m[1mActivating velocity_smoother[0m[0m
+[component_container_isolated-1] [INFO] [1795783126.214977000] [velocity_smoother]: Activating
+[component_container_isolated-1] [INFO] [1795783126.215003000] [velocity_smoother]: Creating bond (velocity_smoother) to lifecycle manager.
+[component_container_isolated-1] [INFO] [1795783126.324001000] [lifecycle_manager_navigation]: Server velocity_smoother connected with bond.
+[component_container_isolated-1] [INFO] [1795783126.324037000] [lifecycle_manager_navigation]: [34m[1mActivating collision_monitor[0m[0m
+[component_container_isolated-1] [INFO] [1795783126.324331000] [collision_monitor]: Activating
+[component_container_isolated-1] [INFO] [1795783126.324471000] [collision_monitor]: Creating bond (collision_monitor) to lifecycle manager.
+[component_container_isolated-1] [INFO] [1795783126.432894000] [lifecycle_manager_navigation]: Server collision_monitor connected with bond.
+[component_container_isolated-1] [INFO] [1795783126.432925000] [lifecycle_manager_navigation]: [34m[1mActivating bt_navigator[0m[0m
+[component_container_isolated-1] [INFO] [1795783126.433148000] [bt_navigator]: Activating
+[component_container_isolated-1] [INFO] [1795783126.782720000] [bt_navigator]: Creating bond (bt_navigator) to lifecycle manager.
+[component_container_isolated-1] [INFO] [1795783126.890114000] [lifecycle_manager_navigation]: Server bt_navigator connected with bond.
+[component_container_isolated-1] [INFO] [1795783126.890144000] [lifecycle_manager_navigation]: [34m[1mActivating waypoint_follower[0m[0m
+[component_container_isolated-1] [INFO] [1795783126.890373000] [waypoint_follower]: Activating
+[component_container_isolated-1] [INFO] [1795783126.890392000] [waypoint_follower]: Creating bond (waypoint_follower) to lifecycle manager.
+[component_container_isolated-1] [INFO] [1795783126.999615000] [lifecycle_manager_navigation]: Server waypoint_follower connected with bond.
+[component_container_isolated-1] [INFO] [1795783126.999654000] [lifecycle_manager_navigation]: [34m[1mActivating docking_server[0m[0m
+[component_container_isolated-1] [INFO] [1795783127.000021000] [docking_server]: Activating docking_server
+[component_container_isolated-1] [INFO] [1795783127.014832000] [docking_server]: Creating bond (docking_server) to lifecycle manager.
+[rviz2-2] [INFO] [1795783127.037680000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795783126.708 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-1] [INFO] [1795783127.124882000] [lifecycle_manager_navigation]: Server docking_server connected with bond.
+[component_container_isolated-1] [INFO] [1795783127.124919000] [lifecycle_manager_navigation]: [34m[1mManaged nodes are active[0m[0m
+[component_container_isolated-1] [INFO] [1795783127.124925000] [lifecycle_manager_navigation]: [34m[1mCreating bond timer...[0m[0m
+[component_container_isolated-1] [INFO] [1795783128.056417000] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser_frame' at time 1795783126.888 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795783128.254484000] [rviz]: Message Filter dropping message: frame 'odom' at time 1795783128.170 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-1] [INFO] [1795783128.275222000] [amcl]: Message Filter dropping message: frame 'laser_frame' at time 1795783126.888 for reason 'discarding message because the queue is full'
+[rviz2-2] [INFO] [1795783129.628782000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795783129.419 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-1] [INFO] [1795783130.588200000] [global_costmap.global_costmap]: Message Filter dropping message: frame 'laser_frame' at time 1795783129.961 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-1] [INFO] [1795783130.802670000] [amcl]: Message Filter dropping message: frame 'laser_frame' at time 1795783129.780 for reason 'discarding message because the queue is full'
+[rviz2-2] [INFO] [1795783131.261046000] [rviz]: Message Filter dropping message: frame 'odom' at time 1795783131.170 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795783133.139035000] [rviz_navigation_dialog_action_client]: NavigateToPose will be called using the BT Navigator's default behavior tree.
+[component_container_isolated-1] [INFO] [1795783133.144600000] [bt_navigator]: Begin navigating from current location (-0.00, -0.03) to (3.61, 1.40)
+[component_container_isolated-1] [INFO] [1795783133.167008000] [controller_server]: Received a goal, begin computing control effort.
+[component_container_isolated-1] [WARN] [1795783133.167046000] [controller_server]: No goal checker was specified in parameter 'current_goal_checker'. Server will use only plugin loaded general_goal_checker . This warning will appear once.
+[component_container_isolated-1] [WARN] [1795783133.167054000] [controller_server]: No progress checker was specified in parameter 'current_progress_checker'. Server will use only plugin loaded progress_checker . This warning will appear once.
+[component_container_isolated-1] [INFO] [1795783134.272135000] [controller_server]: Passing new path to controller.
+[component_container_isolated-1] [INFO] [1795783135.272088000] [controller_server]: Passing new path to controller.
+[component_container_isolated-1] [INFO] [1795783136.269762000] [controller_server]: Passing new path to controller.
+[component_container_isolated-1] [INFO] [1795783137.272075000] [controller_server]: Passing new path to controller.
+[component_container_isolated-1] [INFO] [1795783138.367963000] [controller_server]: Passing new path to controller.
+[component_container_isolated-1] [INFO] [1795783139.372080000] [controller_server]: Passing new path to controller.
+[component_container_isolated-1] [INFO] [1795783140.372076000] [controller_server]: Passing new path to controller.
+[component_container_isolated-1] [INFO] [1795783141.472074000] [controller_server]: Passing new path to controller.
+[component_container_isolated-1] [INFO] [1795783142.472086000] [controller_server]: Passing new path to controller.
+[rviz2-2] [INFO] [1795783143.100494000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795783142.918 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-1] [WARN] [1795783143.172519000] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[component_container_isolated-1] [INFO] [1795783143.472066000] [controller_server]: Passing new path to controller.
+[component_container_isolated-1] [INFO] [1795783144.472066000] [controller_server]: Passing new path to controller.
+[component_container_isolated-1] [ERROR] [1795783145.258129000] [getTransform]: Failed to get "laser_frame"->"base_link" frame transform: Lookup would require extrapolation into the future.  Requested time 1795783144.751995 but the latest data is at time 1795783144.730206, when looking up transform from frame [odom] to frame [base_link]
+[component_container_isolated-1] [WARN] [1795783145.258227000] [collision_monitor]: Robot to stop due to invalid source. Either due to data not published yet, or to lack of new data received within the sensor timeout, or if impossible to transform data to base frame
+[component_container_isolated-1] [INFO] [1795783145.373314000] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser_frame' at time 1795783144.731 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-1] [INFO] [1795783145.572064000] [controller_server]: Passing new path to controller.
+[component_container_isolated-1] [ERROR] [1795783145.766039000] [getTransform]: Failed to get "laser_frame"->"base_link" frame transform: Lookup would require extrapolation into the future.  Requested time 1795783144.730656 but the latest data is at time 1795783144.730206, when looking up transform from frame [laser_frame] to frame [odom]
+[component_container_isolated-1] [INFO] [1795783145.872904000] [amcl]: Message Filter dropping message: frame 'laser_frame' at time 1795783144.731 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795783145.981182000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795783145.727 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795783146.204352000] [rviz]: Message Filter dropping message: frame 'odom' at time 1795783146.168 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-1] [ERROR] [1795783146.273564000] [getTransform]: Failed to get "laser_frame"->"base_link" frame transform: Lookup would require extrapolation into the future.  Requested time 1795783145.000683 but the latest data is at time 1795783144.730206, when looking up transform from frame [laser_frame] to frame [odom]
+[component_container_isolated-1] [INFO] [1795783146.567319000] [controller_server]: Passing new path to controller.
+[component_container_isolated-1] [ERROR] [1795783146.568002000] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-1] [ERROR] [1795783146.568036000] [tf_help]: Data time: 1795783146s 486505000ns, Transform time: 1795783145s 640661000ns
+[component_container_isolated-1] [INFO] [1795783146.627249000] [collision_monitor]: Robot to continue normal operation
+[component_container_isolated-1] [WARN] [1795783146.672484000] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[component_container_isolated-1] [WARN] [1795783146.770388000] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[component_container_isolated-1] [WARN] [1795783146.870624000] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[component_container_isolated-1] [WARN] [1795783146.972580000] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[component_container_isolated-1] [WARN] [1795783147.072679000] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[component_container_isolated-1] [WARN] [1795783147.172905000] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[component_container_isolated-1] [WARN] [1795783147.272895000] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[component_container_isolated-1] [ERROR] [1795783147.333273000] [getTransform]: Failed to get "laser_frame"->"base_link" frame transform: Lookup would require extrapolation into the future.  Requested time 1795783146.832909 but the latest data is at time 1795783146.800234, when looking up transform from frame [odom] to frame [base_link]
+[component_container_isolated-1] [WARN] [1795783147.333344000] [collision_monitor]: Robot to stop due to invalid source. Either due to data not published yet, or to lack of new data received within the sensor timeout, or if impossible to transform data to base frame
+[component_container_isolated-1] [WARN] [1795783147.371734000] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[component_container_isolated-1] [WARN] [1795783147.473061000] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[component_container_isolated-1] [INFO] [1795783147.570879000] [controller_server]: Passing new path to controller.
+[component_container_isolated-1] [ERROR] [1795783147.841693000] [getTransform]: Failed to get "laser_frame"->"base_link" frame transform: Lookup would require extrapolation into the future.  Requested time 1795783147.333679 but the latest data is at time 1795783146.800234, when looking up transform from frame [odom] to frame [base_link]
+[component_container_isolated-1] [INFO] [1795783147.947326000] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser_frame' at time 1795783147.266 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-1] [ERROR] [1795783148.352014000] [getTransform]: Failed to get "laser_frame"->"base_link" frame transform: Lookup would require extrapolation into the future.  Requested time 1795783147.266022 but the latest data is at time 1795783146.800234, when looking up transform from frame [laser_frame] to frame [odom]
+[component_container_isolated-1] [INFO] [1795783148.384050000] [amcl]: Message Filter dropping message: frame 'laser_frame' at time 1795783147.266 for reason 'discarding message because the queue is full'
+[component_container_isolated-1] [INFO] [1795783148.572058000] [controller_server]: Passing new path to controller.
+[component_container_isolated-1] [ERROR] [1795783148.572768000] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-1] [ERROR] [1795783148.572834000] [tf_help]: Data time: 1795783148s 546069000ns, Transform time: 1795783147s 723933000ns
+[rviz2-2] [INFO] [1795783148.637924000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795783148.357 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-1] [ERROR] [1795783148.672639000] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-1] [ERROR] [1795783148.672732000] [tf_help]: Data time: 1795783148s 546069000ns, Transform time: 1795783147s 723933000ns
+[component_container_isolated-1] [ERROR] [1795783148.773004000] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-1] [ERROR] [1795783148.773099000] [tf_help]: Data time: 1795783148s 546069000ns, Transform time: 1795783147s 723933000ns
+[component_container_isolated-1] [ERROR] [1795783148.856666000] [getTransform]: Failed to get "laser_frame"->"base_link" frame transform: Lookup would require extrapolation into the future.  Requested time 1795783147.721339 but the latest data is at time 1795783146.800234, when looking up transform from frame [laser_frame] to frame [odom]
+[component_container_isolated-1] [ERROR] [1795783148.871108000] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-1] [ERROR] [1795783148.871165000] [tf_help]: Data time: 1795783148s 546069000ns, Transform time: 1795783147s 723933000ns
+[component_container_isolated-1] [ERROR] [1795783148.970470000] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-1] [ERROR] [1795783148.970556000] [tf_help]: Data time: 1795783148s 546069000ns, Transform time: 1795783147s 723933000ns
+[component_container_isolated-1] [ERROR] [1795783149.072606000] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-1] [ERROR] [1795783149.072660000] [tf_help]: Data time: 1795783148s 546069000ns, Transform time: 1795783147s 723933000ns
+[component_container_isolated-1] [ERROR] [1795783149.170518000] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-1] [ERROR] [1795783149.170677000] [tf_help]: Data time: 1795783148s 546069000ns, Transform time: 1795783147s 723933000ns
+[rviz2-2] [INFO] [1795783149.245578000] [rviz]: Message Filter dropping message: frame 'odom' at time 1795783149.169 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-1] [ERROR] [1795783149.272408000] [tf_help]: Transform data too old when converting from map to odom
+[component_container_isolated-1] [ERROR] [1795783149.272507000] [tf_help]: Data time: 1795783148s 546069000ns, Transform time: 1795783147s 723933000ns
+[component_container_isolated-1] [INFO] [1795783149.363991000] [collision_monitor]: Robot to approach for 1.200000 seconds away from collision
+[component_container_isolated-1] [INFO] [1795783149.490251000] [collision_monitor]: Robot to continue normal operation
+[component_container_isolated-1] [INFO] [1795783149.672065000] [controller_server]: Passing new path to controller.
+[component_container_isolated-1] [WARN] [1795783149.972659000] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[component_container_isolated-1] [WARN] [1795783150.072552000] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[component_container_isolated-1] [WARN] [1795783150.172565000] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[component_container_isolated-1] [INFO] [1795783150.216353000] [collision_monitor]: Robot to stop due to FrontStop polygon
+[component_container_isolated-1] [WARN] [1795783150.271914000] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[component_container_isolated-1] [WARN] [1795783150.372511000] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[component_container_isolated-1] [WARN] [1795783150.472604000] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[component_container_isolated-1] [WARN] [1795783150.572591000] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[component_container_isolated-1] [INFO] [1795783150.582043000] [collision_monitor]: Robot to continue normal operation
+[component_container_isolated-1] [INFO] [1795783150.618719000] [collision_monitor]: Robot to stop due to FrontStop polygon
+[component_container_isolated-1] [INFO] [1795783150.667951000] [controller_server]: Passing new path to controller.
+[component_container_isolated-1] [WARN] [1795783150.668928000] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[component_container_isolated-1] [WARN] [1795783150.772576000] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[component_container_isolated-1] [WARN] [1795783150.872584000] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[component_container_isolated-1] [ERROR] [1795783150.872720000] [controller_server]: Controller patience exceeded
+[component_container_isolated-1] [WARN] [1795783150.872821000] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[component_container_isolated-1] [INFO] [1795783150.885988000] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[component_container_isolated-1] [INFO] [1795783150.886234000] [controller_server]: Received a goal, begin computing control effort.
+[component_container_isolated-1] [WARN] [1795783150.977544000] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[component_container_isolated-1] [WARN] [1795783150.988928000] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[component_container_isolated-1] [WARN] [1795783151.087774000] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[component_container_isolated-1] [WARN] [1795783151.187344000] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[component_container_isolated-1] [WARN] [1795783151.289759000] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[component_container_isolated-1] [WARN] [1795783151.387380000] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[component_container_isolated-1] [WARN] [1795783151.491699000] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[component_container_isolated-1] [WARN] [1795783151.591884000] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[component_container_isolated-1] [INFO] [1795783151.686725000] [controller_server]: Passing new path to controller.
+[component_container_isolated-1] [WARN] [1795783151.687492000] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[component_container_isolated-1] [WARN] [1795783151.791787000] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[component_container_isolated-1] [INFO] [1795783151.860956000] [collision_monitor]: Robot to continue normal operation
+[component_container_isolated-1] [WARN] [1795783151.891306000] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[component_container_isolated-1] [ERROR] [1795783151.891445000] [controller_server]: Controller patience exceeded
+[component_container_isolated-1] [WARN] [1795783151.891529000] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[component_container_isolated-1] [INFO] [1795783151.905209000] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[component_container_isolated-1] [INFO] [1795783151.905375000] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[component_container_isolated-1] [WARN] [1795783152.828175000] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 1.0839 Hz
+[component_container_isolated-1] [INFO] [1795783152.847120000] [controller_server]: Received a goal, begin computing control effort.
+[component_container_isolated-1] [WARN] [1795783152.847843000] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[component_container_isolated-1] [WARN] [1795783152.952686000] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[component_container_isolated-1] [WARN] [1795783153.052650000] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[component_container_isolated-1] [WARN] [1795783153.152228000] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[component_container_isolated-1] [WARN] [1795783153.252859000] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[component_container_isolated-1] [WARN] [1795783153.352664000] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[component_container_isolated-1] [WARN] [1795783153.452806000] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[component_container_isolated-1] [WARN] [1795783153.552666000] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[component_container_isolated-1] [WARN] [1795783153.652661000] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[component_container_isolated-1] [WARN] [1795783153.752664000] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[component_container_isolated-1] [INFO] [1795783153.952202000] [controller_server]: Passing new path to controller.
+[component_container_isolated-1] [INFO] [1795783154.952201000] [controller_server]: Passing new path to controller.
+[component_container_isolated-1] [INFO] [1795783155.947505000] [controller_server]: Passing new path to controller.
+[component_container_isolated-1] [INFO] [1795783157.052207000] [controller_server]: Passing new path to controller.
+[component_container_isolated-1] [INFO] [1795783158.052197000] [controller_server]: Passing new path to controller.
+[component_container_isolated-1] [INFO] [1795783159.049733000] [controller_server]: Passing new path to controller.
+[component_container_isolated-1] [INFO] [1795783160.051265000] [controller_server]: Passing new path to controller.
+[component_container_isolated-1] [INFO] [1795783161.152217000] [controller_server]: Passing new path to controller.
+[component_container_isolated-1] [INFO] [1795783162.152196000] [controller_server]: Passing new path to controller.
+[component_container_isolated-1] [INFO] [1795783163.152188000] [controller_server]: Passing new path to controller.
+[component_container_isolated-1] [INFO] [1795783163.450807000] [controller_server]: Reached the goal!
+[component_container_isolated-1] [INFO] [1795783163.476778000] [bt_navigator]: Goal succeeded
+[rviz2-2] [INFO] [1795783170.782883000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795783170.551 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-1] [INFO] [1795783171.193783000] [global_costmap.global_costmap]: Message Filter dropping message: frame 'laser_frame' at time 1795783170.551 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795783171.453457000] [rviz]: Message Filter dropping message: frame 'odom' at time 1795783171.372 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-1] [INFO] [1795783171.604663000] [amcl]: Message Filter dropping message: frame 'laser_frame' at time 1795783170.551 for reason 'discarding message because the queue is full'
+[rviz2-2] [INFO] [1795783173.341613000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795783173.165 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-1] [INFO] [1795783175.592872000] [global_costmap.global_costmap]: Message Filter dropping message: frame 'laser_frame' at time 1795783174.790 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795783175.785088000] [rviz_navigation_dialog_action_client]: NavigateToPose will be called using the BT Navigator's default behavior tree.
+[component_container_isolated-1] [INFO] [1795783175.785859000] [bt_navigator]: Begin navigating from current location (3.92, 1.43) to (0.04, -0.03)
+[component_container_isolated-1] [INFO] [1795783175.788732000] [amcl]: Message Filter dropping message: frame 'laser_frame' at time 1795783174.790 for reason 'discarding message because the queue is full'
+[component_container_isolated-1] [INFO] [1795783175.808000000] [controller_server]: Received a goal, begin computing control effort.
+[rviz2-2] [INFO] [1795783175.870605000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795783175.692 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795783176.220225000] [rviz]: Message Filter dropping message: frame 'odom' at time 1795783176.168 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-1] [ERROR] [1795783176.324399000] [getTransform]: Failed to get "laser_frame"->"base_link" frame transform: Lookup would require extrapolation into the future.  Requested time 1795783175.692435 but the latest data is at time 1795783174.770271, when looking up transform from frame [laser_frame] to frame [odom]
+[component_container_isolated-1] [WARN] [1795783176.324518000] [collision_monitor]: Robot to stop due to invalid source. Either due to data not published yet, or to lack of new data received within the sensor timeout, or if impossible to transform data to base frame
+[component_container_isolated-1] [INFO] [1795783176.359769000] [collision_monitor]: Robot to continue normal operation
+[component_container_isolated-1] [INFO] [1795783176.911632000] [controller_server]: Passing new path to controller.
+[component_container_isolated-1] [INFO] [1795783177.912917000] [controller_server]: Passing new path to controller.
+[component_container_isolated-1] [INFO] [1795783178.913068000] [controller_server]: Passing new path to controller.
+[component_container_isolated-1] [INFO] [1795783179.913054000] [controller_server]: Passing new path to controller.
+[rviz2-2] [INFO] [1795783179.932115000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795783179.766 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-1] [INFO] [1795783181.013052000] [controller_server]: Passing new path to controller.
+[component_container_isolated-1] [ERROR] [1795783181.428077000] [getTransform]: Failed to get "laser_frame"->"base_link" frame transform: Lookup would require extrapolation into the future.  Requested time 1795783180.915343 but the latest data is at time 1795783180.870293, when looking up transform from frame [odom] to frame [base_link]
+[component_container_isolated-1] [WARN] [1795783181.428185000] [collision_monitor]: Robot to stop due to invalid source. Either due to data not published yet, or to lack of new data received within the sensor timeout, or if impossible to transform data to base frame
+[component_container_isolated-1] [INFO] [1795783181.495426000] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser_frame' at time 1795783180.851 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-1] [ERROR] [1795783181.939775000] [getTransform]: Failed to get "laser_frame"->"base_link" frame transform: Lookup would require extrapolation into the future.  Requested time 1795783181.428532 but the latest data is at time 1795783180.870293, when looking up transform from frame [odom] to frame [base_link]
+[component_container_isolated-1] [INFO] [1795783181.956082000] [amcl]: Message Filter dropping message: frame 'laser_frame' at time 1795783180.941 for reason 'discarding message because the queue is full'
+[component_container_isolated-1] [INFO] [1795783182.012787000] [controller_server]: Passing new path to controller.
+[rviz2-2] [INFO] [1795783182.205789000] [rviz]: Message Filter dropping message: frame 'odom' at time 1795783182.171 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-1] [ERROR] [1795783182.450504000] [getTransform]: Failed to get "laser_frame"->"base_link" frame transform: Lookup would require extrapolation into the future.  Requested time 1795783181.392129 but the latest data is at time 1795783180.870293, when looking up transform from frame [laser_frame] to frame [odom]
+[component_container_isolated-1] [INFO] [1795783182.486304000] [collision_monitor]: Robot to continue normal operation
+[component_container_isolated-1] [INFO] [1795783183.009971000] [controller_server]: Passing new path to controller.
+[component_container_isolated-1] [INFO] [1795783184.109960000] [controller_server]: Passing new path to controller.
+[component_container_isolated-1] [INFO] [1795783185.109946000] [controller_server]: Passing new path to controller.
+[component_container_isolated-1] [INFO] [1795783186.113070000] [controller_server]: Passing new path to controller.
+[component_container_isolated-1] [INFO] [1795783187.113046000] [controller_server]: Passing new path to controller.
+[rviz2-2] [INFO] [1795783187.133470000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795783186.891 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-1] [ERROR] [1795783187.415584000] [getTransform]: Failed to get "laser_frame"->"base_link" frame transform: Lookup would require extrapolation into the future.  Requested time 1795783186.915257 but the latest data is at time 1795783186.870232, when looking up transform from frame [odom] to frame [base_link]
+[component_container_isolated-1] [WARN] [1795783187.415693000] [collision_monitor]: Robot to stop due to invalid source. Either due to data not published yet, or to lack of new data received within the sensor timeout, or if impossible to transform data to base frame
+[component_container_isolated-1] [INFO] [1795783187.545532000] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser_frame' at time 1795783186.891 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-1] [ERROR] [1795783187.923454000] [getTransform]: Failed to get "laser_frame"->"base_link" frame transform: Lookup would require extrapolation into the future.  Requested time 1795783187.416009 but the latest data is at time 1795783186.870232, when looking up transform from frame [odom] to frame [base_link]
+[component_container_isolated-1] [INFO] [1795783187.985165000] [amcl]: Message Filter dropping message: frame 'laser_frame' at time 1795783186.891 for reason 'discarding message because the queue is full'
+[component_container_isolated-1] [INFO] [1795783188.210387000] [controller_server]: Passing new path to controller.
+[rviz2-2] [INFO] [1795783188.253311000] [rviz]: Message Filter dropping message: frame 'odom' at time 1795783188.168 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-1] [INFO] [1795783188.369090000] [collision_monitor]: Robot to continue normal operation
+[component_container_isolated-1] [INFO] [1795783189.211264000] [controller_server]: Passing new path to controller.
+[component_container_isolated-1] [INFO] [1795783190.213043000] [controller_server]: Passing new path to controller.
+[rviz2-2] [INFO] [1795783190.941259000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795783190.766 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-1] [INFO] [1795783191.313034000] [controller_server]: Passing new path to controller.
+[component_container_isolated-1] [INFO] [1795783192.313035000] [controller_server]: Passing new path to controller.
+[component_container_isolated-1] [INFO] [1795783193.313015000] [controller_server]: Passing new path to controller.
+[component_container_isolated-1] [INFO] [1795783194.313034000] [controller_server]: Passing new path to controller.
+[component_container_isolated-1] [INFO] [1795783195.413029000] [controller_server]: Passing new path to controller.
+[rviz2-2] [INFO] [1795783196.093301000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795783195.907 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-1] [INFO] [1795783196.409933000] [controller_server]: Passing new path to controller.
+[component_container_isolated-1] [INFO] [1795783197.411459000] [controller_server]: Passing new path to controller.
+[component_container_isolated-1] [INFO] [1795783198.413019000] [controller_server]: Passing new path to controller.
+[component_container_isolated-1] [INFO] [1795783199.511000000] [controller_server]: Passing new path to controller.
+[component_container_isolated-1] [INFO] [1795783200.513027000] [controller_server]: Passing new path to controller.
+[component_container_isolated-1] [INFO] [1795783200.812444000] [controller_server]: Reached the goal!
+[component_container_isolated-1] [INFO] [1795783200.838120000] [bt_navigator]: Goal succeeded
+[rviz2-2] [INFO] [1795783204.733227000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795783204.565 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795783207.708925000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795783207.542 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795783209.801127000] [rviz_navigation_dialog_action_client]: NavigateToPose will be called using the BT Navigator's default behavior tree.
+[component_container_isolated-1] [INFO] [1795783209.803485000] [bt_navigator]: Begin navigating from current location (0.14, -0.15) to (3.26, 0.70)
+[component_container_isolated-1] [INFO] [1795783209.825768000] [controller_server]: Received a goal, begin computing control effort.
+[component_container_isolated-1] [INFO] [1795783210.930688000] [controller_server]: Passing new path to controller.
+[component_container_isolated-1] [INFO] [1795783211.928153000] [controller_server]: Passing new path to controller.
+[component_container_isolated-1] [INFO] [1795783212.928884000] [controller_server]: Passing new path to controller.
+[component_container_isolated-1] [INFO] [1795783214.030817000] [controller_server]: Passing new path to controller.
+[component_container_isolated-1] [INFO] [1795783215.028138000] [controller_server]: Passing new path to controller.
+[component_container_isolated-1] [INFO] [1795783216.030819000] [controller_server]: Passing new path to controller.
+[component_container_isolated-1] [INFO] [1795783217.030810000] [controller_server]: Passing new path to controller.
+[component_container_isolated-1] [ERROR] [1795783217.930198000] [controller_server]: Resulting plan has 0 poses in it.
+[component_container_isolated-1] [WARN] [1795783217.930299000] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[component_container_isolated-1] [WARN] [1795783217.955429000] [bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+[component_container_isolated-1] [ERROR] [1795783217.955519000] [bt_navigator]: Goal failed
+[rviz2-2] [INFO] [1795783218.365017000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795783218.192 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795783227.389037000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795783227.204 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795783232.989024000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795783232.827 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795783238.716909000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795783238.536 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795783242.748919000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795783242.563 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795783247.741489000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795783247.573 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795783260.349530000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795783260.175 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795783266.525110000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795783266.337 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795783270.492156000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795783270.332 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795783285.245400000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795783285.060 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795783289.949122000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795783289.788 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795783295.869120000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795783295.691 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795783299.357234000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795783299.229 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795783304.669149000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795783304.497 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795783308.476406000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795783308.304 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795783311.645126000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795783311.483 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795783314.812409000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795783314.663 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795783317.853316000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795783317.676 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-1] [INFO] [1795783318.463207000] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser_frame' at time 1795783317.766 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-1] [INFO] [1795783318.962373000] [amcl]: Message Filter dropping message: frame 'laser_frame' at time 1795783317.766 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795783319.036882000] [rviz]: Message Filter dropping message: frame 'odom' at time 1795783318.973 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795783320.668822000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795783320.503 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795783323.228938000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795783323.052 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-1] [INFO] [1795783325.651138000] [global_costmap.global_costmap]: Message Filter dropping message: frame 'laser_frame' at time 1795783324.873 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795783325.660894000] [rviz]: Message Filter dropping message: frame 'odom' at time 1795783325.571 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795783326.013598000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795783325.696 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-1] [INFO] [1795783326.151728000] [amcl]: Message Filter dropping message: frame 'laser_frame' at time 1795783324.873 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-1] [INFO] [1795783328.265502000] [global_costmap.global_costmap]: Message Filter dropping message: frame 'laser_frame' at time 1795783327.509 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795783328.669613000] [rviz]: Message Filter dropping message: frame 'odom' at time 1795783328.574 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795783328.669979000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795783328.237 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-1] [INFO] [1795783328.713059000] [amcl]: Message Filter dropping message: frame 'laser_frame' at time 1795783327.509 for reason 'discarding message because the queue is full'
+[rviz2-2] [INFO] [1795783328.829597000] [rviz]: Message Filter dropping message: frame 'odom' at time 1795783325.465 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-1] [INFO] [1795783330.924499000] [global_costmap.global_costmap]: Message Filter dropping message: frame 'laser_frame' at time 1795783329.510 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795783331.230137000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795783331.059 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-1] [INFO] [1795783331.240650000] [amcl]: Message Filter dropping message: frame 'laser_frame' at time 1795783330.239 for reason 'discarding message because the queue is full'
+[rviz2-2] [INFO] [1795783331.421042000] [rviz]: Message Filter dropping message: frame 'odom' at time 1795783325.895 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795783334.076866000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795783333.904 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-1] [INFO] [1795783334.600348000] [global_costmap.global_costmap]: Message Filter dropping message: frame 'laser_frame' at time 1795783333.996 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-1] [INFO] [1795783335.016753000] [amcl]: Message Filter dropping message: frame 'laser_frame' at time 1795783333.996 for reason 'discarding message because the queue is full'
+[rviz2-2] [INFO] [1795783335.260989000] [rviz]: Message Filter dropping message: frame 'odom' at time 1795783335.173 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795783336.669859000] [rviz]: Message Filter dropping message: frame 'odom' at time 1795783335.103 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795783336.765369000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795783336.568 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-1] [INFO] [1795783337.180541000] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser_frame' at time 1795783336.568 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795783341.020642000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795783340.869 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795783344.189095000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795783344.036 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795783347.837193000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795783347.667 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-1] [INFO] [1795783348.367247000] [global_costmap.global_costmap]: Message Filter dropping message: frame 'laser_frame' at time 1795783347.757 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795783359.356044000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795783359.210 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795783364.093282000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795783363.921 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795783368.061101000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795783367.914 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795783382.203662000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795783382.049 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795783387.869036000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795783387.705 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795783394.781619000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795783394.624 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795783397.981326000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795783397.811 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-1] [INFO] [1795783399.238474000] [global_costmap.global_costmap]: Message Filter dropping message: frame 'laser_frame' at time 1795783398.628 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795783407.485491000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795783407.332 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795783411.580585000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795783411.423 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-1] [INFO] [1795783413.831722000] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser_frame' at time 1795783413.241 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795783414.108457000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795783413.967 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795783414.429930000] [rviz]: Message Filter dropping message: frame 'odom' at time 1795783414.372 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-1] [INFO] [1795783414.501458000] [amcl]: Message Filter dropping message: frame 'laser_frame' at time 1795783413.423 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795783427.773035000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795783427.594 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-1] [INFO] [1795783428.189223000] [global_costmap.global_costmap]: Message Filter dropping message: frame 'laser_frame' at time 1795783427.594 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795783433.917038000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795783433.753 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-1] [INFO] [1795783434.350681000] [global_costmap.global_costmap]: Message Filter dropping message: frame 'laser_frame' at time 1795783433.753 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795783441.404642000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795783441.247 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-1] [INFO] [1795783441.925782000] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser_frame' at time 1795783441.338 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-1] [INFO] [1795783442.361950000] [amcl]: Message Filter dropping message: frame 'laser_frame' at time 1795783441.338 for reason 'discarding message because the queue is full'
+[rviz2-2] [INFO] [1795783442.619546000] [rviz]: Message Filter dropping message: frame 'odom' at time 1795783442.573 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795783446.556234000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795783446.404 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-1] [INFO] [1795783447.731643000] [global_costmap.global_costmap]: Message Filter dropping message: frame 'laser_frame' at time 1795783447.140 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-1] [INFO] [1795783448.228543000] [amcl]: Message Filter dropping message: frame 'laser_frame' at time 1795783447.140 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795783448.669072000] [rviz]: Message Filter dropping message: frame 'odom' at time 1795783448.574 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795783449.148504000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795783448.983 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795783455.132937000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795783454.964 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795783457.724838000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795783457.543 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-1] [INFO] [1795783457.949641000] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser_frame' at time 1795783457.349 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795783458.268232000] [rviz]: Message Filter dropping message: frame 'odom' at time 1795783458.174 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-1] [INFO] [1795783458.449148000] [amcl]: Message Filter dropping message: frame 'laser_frame' at time 1795783457.349 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795783475.836645000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795783475.641 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-1] [INFO] [1795783476.245744000] [local_costmap.local_costmap]: Message Filter dropping message: frame 'laser_frame' at time 1795783475.641 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-1] [INFO] [1795783476.744298000] [amcl]: Message Filter dropping message: frame 'laser_frame' at time 1795783475.641 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795783476.860836000] [rviz]: Message Filter dropping message: frame 'odom' at time 1795783476.772 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795783479.516109000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795783479.351 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795783489.916759000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795783489.779 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795783492.924709000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795783492.753 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795783499.805982000] [rviz]: Message Filter dropping message: frame 'laser_frame' at time 1795783499.649 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-2] [INFO] [1795783500.862036000] [rviz]: Message Filter dropping message: frame 'odom' at time 1795783500.774 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-1] [INFO] [1795784094.379171000] [lifecycle_manager_localization]: [34m[1mHave not received a heartbeat from map_server.[0m[0m
+[component_container_isolated-1] [ERROR] [1795784094.379238000] [lifecycle_manager_localization]: CRITICAL FAILURE: SERVER map_server IS DOWN after not receiving a heartbeat for 4000 ms. Shutting down related nodes.
+[component_container_isolated-1] [INFO] [1795784094.379317000] [lifecycle_manager_localization]: [34m[1mTerminating bond timer...[0m[0m
+[component_container_isolated-1] [INFO] [1795784094.379323000] [lifecycle_manager_localization]: [34m[1mResetting managed nodes...[0m[0m
+[component_container_isolated-1] [INFO] [1795784094.379327000] [lifecycle_manager_localization]: [34m[1mDeactivating amcl[0m[0m
+[component_container_isolated-1] [INFO] [1795784094.426657000] [amcl]: Deactivating
+[component_container_isolated-1] [INFO] [1795784094.426700000] [amcl]: Destroying bond (amcl) to lifecycle manager.
+[component_container_isolated-1] [INFO] [1795784094.537431000] [lifecycle_manager_navigation]: [34m[1mHave not received a heartbeat from controller_server.[0m[0m
+[component_container_isolated-1] [ERROR] [1795784094.537506000] [lifecycle_manager_navigation]: CRITICAL FAILURE: SERVER controller_server IS DOWN after not receiving a heartbeat for 4000 ms. Shutting down related nodes.
+[component_container_isolated-1] [INFO] [1795784094.537566000] [lifecycle_manager_navigation]: [34m[1mTerminating bond timer...[0m[0m
+[component_container_isolated-1] [INFO] [1795784094.537575000] [lifecycle_manager_navigation]: [34m[1mResetting managed nodes...[0m[0m
+[component_container_isolated-1] [INFO] [1795784094.537581000] [lifecycle_manager_navigation]: [34m[1mDeactivating docking_server[0m[0m
+[component_container_isolated-1] [INFO] [1795784094.566996000] [docking_server]: Deactivating docking_server
+[component_container_isolated-1] [INFO] [1795784094.591354000] [docking_server]: Destroying bond (docking_server) to lifecycle manager.
+[component_container_isolated-1] [INFO] [1795784094.593026000] [lifecycle_manager_localization]: [34m[1mDeactivating map_server[0m[0m
+[component_container_isolated-1] [INFO] [1795784094.593328000] [map_server]: Deactivating
+[component_container_isolated-1] [INFO] [1795784094.593341000] [map_server]: Destroying bond (map_server) to lifecycle manager.
+[component_container_isolated-1] [INFO] [1795784094.712489000] [lifecycle_manager_navigation]: [34m[1mDeactivating waypoint_follower[0m[0m
+[component_container_isolated-1] [INFO] [1795784094.712670000] [lifecycle_manager_localization]: [34m[1mCleaning up amcl[0m[0m
+[component_container_isolated-1] [INFO] [1795784094.712945000] [waypoint_follower]: Deactivating
+[component_container_isolated-1] [INFO] [1795784094.713041000] [amcl]: Cleaning up
+[component_container_isolated-1] [INFO] [1795784094.713217000] [waypoint_follower]: Destroying bond (waypoint_follower) to lifecycle manager.
+[component_container_isolated-1] [INFO] [1795784094.753823000] [lifecycle_manager_localization]: [34m[1mCleaning up map_server[0m[0m
+[component_container_isolated-1] [INFO] [1795784094.753943000] [map_server]: Cleaning up
+[component_container_isolated-1] [INFO] [1795784094.759886000] [lifecycle_manager_localization]: [34m[1mManaged nodes have been reset[0m[0m
+[component_container_isolated-1] [INFO] [1795784094.830863000] [lifecycle_manager_navigation]: [34m[1mDeactivating bt_navigator[0m[0m
+[component_container_isolated-1] [INFO] [1795784094.831364000] [bt_navigator]: Deactivating
+[component_container_isolated-1] [INFO] [1795784094.831401000] [bt_navigator]: Destroying bond (bt_navigator) to lifecycle manager.
+[component_container_isolated-1] [INFO] [1795784094.953588000] [lifecycle_manager_navigation]: [34m[1mDeactivating collision_monitor[0m[0m
+[component_container_isolated-1] [INFO] [1795784094.953909000] [collision_monitor]: Deactivating
+[component_container_isolated-1] [INFO] [1795784094.953933000] [collision_monitor]: Destroying bond (collision_monitor) to lifecycle manager.
+[component_container_isolated-1] [INFO] [1795784095.073263000] [lifecycle_manager_navigation]: [34m[1mDeactivating velocity_smoother[0m[0m
+[component_container_isolated-1] [INFO] [1795784095.073407000] [velocity_smoother]: Deactivating
+[component_container_isolated-1] [INFO] [1795784095.073429000] [velocity_smoother]: Destroying bond (velocity_smoother) to lifecycle manager.
+[component_container_isolated-1] [INFO] [1795784095.194736000] [lifecycle_manager_navigation]: [34m[1mDeactivating behavior_server[0m[0m
+[component_container_isolated-1] [INFO] [1795784095.194881000] [behavior_server]: Deactivating
+[component_container_isolated-1] [INFO] [1795784095.195314000] [behavior_server]: Destroying bond (behavior_server) to lifecycle manager.
+[rviz2-2] [INFO] [1795784095.374476000] [rviz]: Message Filter dropping message: frame 'odom' at time 1795784095.055 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[component_container_isolated-1] [INFO] [1795784095.539670000] [lifecycle_manager_navigation]: [34m[1mDeactivating route_server[0m[0m
+[component_container_isolated-1] [INFO] [1795784095.540299000] [route_server]: Deactivating
+[component_container_isolated-1] [INFO] [1795784095.540370000] [route_server]: Destroying bond (route_server) to lifecycle manager.
+[component_container_isolated-1] [INFO] [1795784095.662217000] [lifecycle_manager_navigation]: [34m[1mDeactivating planner_server[0m[0m
+[component_container_isolated-1] [INFO] [1795784095.662708000] [planner_server]: Deactivating
+[component_container_isolated-1] [INFO] [1795784095.662779000] [global_costmap.global_costmap]: Deactivating
+[component_container_isolated-1] [INFO] [1795784095.770764000] [lifecycle_manager_localization]: [34m[1mSuccessfully re-established connections from server respawns, starting back up.[0m[0m
+[component_container_isolated-1] [INFO] [1795784095.770833000] [lifecycle_manager_localization]: [34m[1mStarting managed nodes bringup...[0m[0m
+[component_container_isolated-1] [INFO] [1795784095.770847000] [lifecycle_manager_localization]: [34m[1mConfiguring map_server[0m[0m
+[component_container_isolated-1] [INFO] [1795784095.770980000] [map_server]: Configuring
+[component_container_isolated-1] [INFO] [1795784095.771034000] [map_io]: Loading yaml file: /Users/rohitjg/maps/control_systems_lab_2.yaml
+[component_container_isolated-1] [INFO] [1795784095.771900000] [map_io]: resolution: 0.05
+[component_container_isolated-1] [INFO] [1795784095.771925000] [map_io]: origin[0]: -6.88105
+[component_container_isolated-1] [INFO] [1795784095.771931000] [map_io]: origin[1]: -8.75366
+[component_container_isolated-1] [INFO] [1795784095.771938000] [map_io]: origin[2]: 0
+[component_container_isolated-1] [INFO] [1795784095.771944000] [map_io]: free_thresh: 0.25
+[component_container_isolated-1] [INFO] [1795784095.771948000] [map_io]: occupied_thresh: 0.65
+[component_container_isolated-1] [INFO] [1795784095.771953000] [map_io]: mode: trinary
+[component_container_isolated-1] [INFO] [1795784095.771961000] [map_io]: negate: 0
+[component_container_isolated-1] [INFO] [1795784095.771978000] [map_io]: Loading image_file: /Users/rohitjg/maps/control_systems_lab_2.pgm
+[component_container_isolated-1] [INFO] [1795784095.774670000] [map_io]: Read map /Users/rohitjg/maps/control_systems_lab_2.pgm: 342 X 331 map @ 0.05 m/cell
+[component_container_isolated-1] [INFO] [1795784095.782733000] [lifecycle_manager_localization]: [34m[1mConfiguring amcl[0m[0m
+[component_container_isolated-1] [INFO] [1795784095.782925000] [amcl]: Configuring
+[component_container_isolated-1] [INFO] [1795784095.783008000] [amcl]: initTransforms
+[component_container_isolated-1] [INFO] [1795784095.789452000] [amcl]: initPubSub
+[component_container_isolated-1] [INFO] [1795784095.791694000] [amcl]: Subscribed to map topic.
+[component_container_isolated-1] [INFO] [1795784095.794487000] [lifecycle_manager_localization]: [34m[1mActivating map_server[0m[0m
+[component_container_isolated-1] [INFO] [1795784095.794608000] [map_server]: Activating
+[component_container_isolated-1] [INFO] [1795784095.794703000] [amcl]: Received a 342 X 331 map @ 0.050 m/pix
+[component_container_isolated-1] [INFO] [1795784095.794706000] [map_server]: Creating bond (map_server) to lifecycle manager.
+[component_container_isolated-1] [INFO] [1795784095.901581000] [lifecycle_manager_localization]: Server map_server connected with bond.
+[component_container_isolated-1] [INFO] [1795784095.901634000] [lifecycle_manager_localization]: [34m[1mActivating amcl[0m[0m
+[component_container_isolated-1] [INFO] [1795784095.901984000] [amcl]: Activating
+[component_container_isolated-1] [INFO] [1795784095.902025000] [amcl]: initialPoseReceived
+[component_container_isolated-1] [INFO] [1795784095.902565000] [amcl]: Setting pose (1795784095.902564): 3.008 -2.943 -0.423
+[component_container_isolated-1] [INFO] [1795784095.902898000] [amcl]: Creating bond (amcl) to lifecycle manager.
+[component_container_isolated-1] [INFO] [1795784096.012099000] [lifecycle_manager_localization]: Server amcl connected with bond.
+[component_container_isolated-1] [INFO] [1795784096.012167000] [lifecycle_manager_localization]: [34m[1mManaged nodes are active[0m[0m
+[component_container_isolated-1] [INFO] [1795784096.012194000] [lifecycle_manager_localization]: [34m[1mCreating bond timer...[0m[0m
+[component_container_isolated-1] [INFO] [1795784096.446204000] [planner_server]: Deactivating plugin GridBased of type NavfnPlanner
+[component_container_isolated-1] [INFO] [1795784096.446286000] [planner_server]: Destroying bond (planner_server) to lifecycle manager.
+[component_container_isolated-1] [INFO] [1795784096.569661000] [lifecycle_manager_navigation]: [34m[1mDeactivating smoother_server[0m[0m
+[component_container_isolated-1] [INFO] [1795784096.570350000] [smoother_server]: Deactivating
+[component_container_isolated-1] [INFO] [1795784096.570874000] [smoother_server]: Destroying bond (smoother_server) to lifecycle manager.
+[component_container_isolated-1] [INFO] [1795784096.693550000] [lifecycle_manager_navigation]: [34m[1mDeactivating controller_server[0m[0m
+[component_container_isolated-1] [INFO] [1795784096.694379000] [controller_server]: Deactivating
+[component_container_isolated-1] [INFO] [1795784096.694433000] [controller_server]: Deactivating controller: FollowPath of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[component_container_isolated-1] [INFO] [1795784096.694467000] [local_costmap.local_costmap]: Deactivating
+[component_container_isolated-1] [INFO] [1795784096.726891000] [controller_server]: Destroying bond (controller_server) to lifecycle manager.
+[component_container_isolated-1] [INFO] [1795784096.848365000] [lifecycle_manager_navigation]: [34m[1mCleaning up docking_server[0m[0m
+[component_container_isolated-1] [INFO] [1795784096.849163000] [docking_server]: Cleaning up docking_server
+[component_container_isolated-1] [INFO] [1795784096.882052000] [lifecycle_manager_navigation]: [34m[1mCleaning up waypoint_follower[0m[0m
+[component_container_isolated-1] [INFO] [1795784096.882179000] [waypoint_follower]: Cleaning up
+[component_container_isolated-1] [INFO] [1795784096.894999000] [lifecycle_manager_navigation]: [34m[1mCleaning up bt_navigator[0m[0m
+[component_container_isolated-1] [INFO] [1795784096.895100000] [bt_navigator]: Cleaning up
+[component_container_isolated-1] [INFO] [1795784096.957092000] [bt_navigator]: Completed Cleaning up
+[component_container_isolated-1] [INFO] [1795784096.957304000] [lifecycle_manager_navigation]: [34m[1mCleaning up collision_monitor[0m[0m
+[component_container_isolated-1] [INFO] [1795784096.957378000] [collision_monitor]: Cleaning up
+[component_container_isolated-1] [INFO] [1795784096.959289000] [collision_monitor]: [FootprintApproach]: Destroying Polygon
+[component_container_isolated-1] [INFO] [1795784096.959753000] [collision_monitor]: [FrontStop]: Destroying Polygon
+[component_container_isolated-1] [INFO] [1795784096.960134000] [collision_monitor]: [scan]: Destroying Scan
+[component_container_isolated-1] [INFO] [1795784096.962172000] [lifecycle_manager_navigation]: [34m[1mCleaning up velocity_smoother[0m[0m
+[component_container_isolated-1] [INFO] [1795784096.962254000] [velocity_smoother]: Cleaning up
+[component_container_isolated-1] [INFO] [1795784096.963234000] [lifecycle_manager_navigation]: [34m[1mCleaning up behavior_server[0m[0m
+[component_container_isolated-1] [INFO] [1795784096.963330000] [behavior_server]: Cleaning up
+[component_container_isolated-1] [INFO] [1795784096.986673000] [lifecycle_manager_navigation]: [34m[1mCleaning up route_server[0m[0m
+[component_container_isolated-1] [INFO] [1795784096.986817000] [route_server]: Cleaning up
+[component_container_isolated-1] [INFO] [1795784097.016470000] [lifecycle_manager_navigation]: [34m[1mCleaning up planner_server[0m[0m
+[component_container_isolated-1] [INFO] [1795784097.016565000] [planner_server]: Cleaning up
+[component_container_isolated-1] [INFO] [1795784097.023198000] [global_costmap.global_costmap]: Cleaning up
+[component_container_isolated-1] [INFO] [1795784097.025915000] [planner_server]: Cleaning up plugin GridBased of type NavfnPlanner
+[component_container_isolated-1] [INFO] [1795784097.025931000] [planner_server]: Destroying plugin GridBased of type NavfnPlanner
+[component_container_isolated-1] [INFO] [1795784097.035838000] [lifecycle_manager_navigation]: [34m[1mCleaning up smoother_server[0m[0m
+[component_container_isolated-1] [INFO] [1795784097.035902000] [smoother_server]: Cleaning up
+[component_container_isolated-1] [INFO] [1795784097.041570000] [lifecycle_manager_navigation]: [34m[1mCleaning up controller_server[0m[0m
+[component_container_isolated-1] [INFO] [1795784097.041636000] [controller_server]: Cleaning up
+[component_container_isolated-1] [INFO] [1795784097.041644000] [controller_server]: Cleaning up controller: FollowPath of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[component_container_isolated-1] [INFO] [1795784097.043584000] [local_costmap.local_costmap]: Cleaning up
+[component_container_isolated-1] [INFO] [1795784097.058414000] [lifecycle_manager_navigation]: [34m[1mManaged nodes have been reset[0m[0m
+[component_container_isolated-1] [INFO] [1795784098.071296000] [lifecycle_manager_navigation]: [34m[1mSuccessfully re-established connections from server respawns, starting back up.[0m[0m
+[component_container_isolated-1] [INFO] [1795784098.071358000] [lifecycle_manager_navigation]: [34m[1mStarting managed nodes bringup...[0m[0m
+[component_container_isolated-1] [INFO] [1795784098.071366000] [lifecycle_manager_navigation]: [34m[1mConfiguring controller_server[0m[0m
+[component_container_isolated-1] [INFO] [1795784098.071770000] [controller_server]: Configuring controller interface
+[component_container_isolated-1] [INFO] [1795784098.071791000] [controller_server]: getting progress checker plugins..
+[component_container_isolated-1] [INFO] [1795784098.071812000] [controller_server]: getting goal checker plugins..
+[component_container_isolated-1] [INFO] [1795784098.071826000] [controller_server]: Controller frequency set to 10.0000Hz
+[component_container_isolated-1] [INFO] [1795784098.071848000] [local_costmap.local_costmap]: Configuring
+[component_container_isolated-1] [INFO] [1795784098.083449000] [local_costmap.local_costmap]: Using plugin "obstacle_layer"
+[component_container_isolated-1] [INFO] [1795784098.083562000] [local_costmap.local_costmap]: Subscribed to Topics: scan
+[component_container_isolated-1] [INFO] [1795784098.084964000] [local_costmap.local_costmap]: Initialized plugin "obstacle_layer"
+[component_container_isolated-1] [INFO] [1795784098.084980000] [local_costmap.local_costmap]: Using plugin "inflation_layer"
+[component_container_isolated-1] [INFO] [1795784098.085052000] [local_costmap.local_costmap]: Initialized plugin "inflation_layer"
+[component_container_isolated-1] [INFO] [1795784098.091879000] [controller_server]: Created progress_checker : progress_checker of type nav2_controller::SimpleProgressChecker
+[component_container_isolated-1] [INFO] [1795784098.091900000] [controller_server]: Controller Server has progress_checker progress_checker  progress checkers available.
+[component_container_isolated-1] [INFO] [1795784098.091921000] [controller_server]: Created goal checker : general_goal_checker of type nav2_controller::SimpleGoalChecker
+[component_container_isolated-1] [INFO] [1795784098.091936000] [controller_server]: Controller Server has general_goal_checker general_goal_checker  goal checkers available.
+[component_container_isolated-1] [INFO] [1795784098.091957000] [controller_server]: Created controller : FollowPath of type nav2_regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[component_container_isolated-1] [INFO] [1795784098.093017000] [controller_server]: Controller Server has FollowPath FollowPath  controllers available.
+[component_container_isolated-1] [INFO] [1795784098.095758000] [lifecycle_manager_navigation]: [34m[1mConfiguring smoother_server[0m[0m
+[component_container_isolated-1] [INFO] [1795784098.095863000] [smoother_server]: Configuring smoother server
+[component_container_isolated-1] [INFO] [1795784098.098510000] [smoother_server]: Created smoother : simple_smoother of type nav2_smoother::SimpleSmoother
+[component_container_isolated-1] [INFO] [1795784098.098539000] [smoother_server]: Smoother Server has simple_smoother simple_smoother  smoothers available.
+[component_container_isolated-1] [INFO] [1795784098.100655000] [lifecycle_manager_navigation]: [34m[1mConfiguring planner_server[0m[0m
+[component_container_isolated-1] [INFO] [1795784098.100714000] [planner_server]: Configuring
+[component_container_isolated-1] [INFO] [1795784098.100729000] [global_costmap.global_costmap]: Configuring
+[component_container_isolated-1] [INFO] [1795784098.102508000] [global_costmap.global_costmap]: Using plugin "static_layer"
+[component_container_isolated-1] [INFO] [1795784098.102554000] [global_costmap.global_costmap]: Subscribing to the map topic (/map) with transient local durability
+[component_container_isolated-1] [INFO] [1795784098.102791000] [global_costmap.global_costmap]: Initialized plugin "static_layer"
+[component_container_isolated-1] [INFO] [1795784098.102798000] [global_costmap.global_costmap]: Using plugin "obstacle_layer"
+[component_container_isolated-1] [INFO] [1795784098.102823000] [global_costmap.global_costmap]: Subscribed to Topics: scan
+[component_container_isolated-1] [INFO] [1795784098.103562000] [global_costmap.global_costmap]: Initialized plugin "obstacle_layer"
+[component_container_isolated-1] [INFO] [1795784098.103569000] [global_costmap.global_costmap]: Using plugin "inflation_layer"
+[component_container_isolated-1] [INFO] [1795784098.103608000] [global_costmap.global_costmap]: Initialized plugin "inflation_layer"
+[component_container_isolated-1] [INFO] [1795784098.109381000] [planner_server]: Created global planner plugin GridBased of type nav2_navfn_planner::NavfnPlanner
+[component_container_isolated-1] [INFO] [1795784098.109391000] [planner_server]: Configuring plugin GridBased of type NavfnPlanner
+[component_container_isolated-1] [INFO] [1795784098.109409000] [planner_server]: Planner Server has GridBased GridBased  planners available.
+[component_container_isolated-1] [INFO] [1795784098.112428000] [lifecycle_manager_navigation]: [34m[1mConfiguring route_server[0m[0m
+[component_container_isolated-1] [INFO] [1795784098.112493000] [route_server]: Configuring
+[component_container_isolated-1] [INFO] [1795784098.128272000] [route_server]: Created GraphFileLoader GeoJsonGraphFileLoader of type nav2_route::GeoJsonGraphFileLoader
+[component_container_isolated-1] [INFO] [1795784098.128297000] [route_server]: Configuring geojson graph file loader
+[component_container_isolated-1] [INFO] [1795784098.128303000] [route_server]: No graph file provided to load yet.
+[component_container_isolated-1] [INFO] [1795784098.137147000] [route_server]: Created edge cost function plugin DistanceScorer of type nav2_route::DistanceScorer
+[component_container_isolated-1] [INFO] [1795784098.137163000] [route_server]: Configuring distance scorer.
+[component_container_isolated-1] [INFO] [1795784098.137183000] [route_server]: Created edge cost function plugin CostmapScorer of type nav2_route::CostmapScorer
+[component_container_isolated-1] [INFO] [1795784098.137188000] [route_server]: Configuring costmap scorer.
+[component_container_isolated-1] [INFO] [1795784098.145813000] [route_server]: Created route operation AdjustSpeedLimit of type nav2_route::AdjustSpeedLimit
+[component_container_isolated-1] [INFO] [1795784098.145823000] [route_server]: Configuring Adjust speed limit operation.
+[component_container_isolated-1] [INFO] [1795784098.146512000] [route_server]: Created route operation ReroutingService of type nav2_route::ReroutingService
+[component_container_isolated-1] [INFO] [1795784098.146519000] [route_server]: Configuring Rerouting service operation.
+[component_container_isolated-1] [INFO] [1795784098.147232000] [route_server]: Created route operation CollisionMonitor of type nav2_route::CollisionMonitor
+[component_container_isolated-1] [INFO] [1795784098.147243000] [route_server]: Using costmap topic: local_costmap/costmap_raw instead of server costmap topic: global_costmap/costmap_raw for CollisionMonitor.
+[ERROR] [component_container_isolated-1]: process has died [pid 17767, exit code -10, cmd '/Users/rohitjg/Desktop/projects/ros2/.pixi/envs/default/lib/rclcpp_components/component_container_isolated --ros-args --log-level info --ros-args -r __node:=nav2_container --params-file /var/folders/0k/fp0jgq_573b4cx69r7sljjlc0000gn/T/launch_params_uzi9fgxh --params-file /var/folders/0k/fp0jgq_573b4cx69r7sljjlc0000gn/T/launch_params_fvkutmy8 -r /tf:=tf -r /tf_static:=tf_static'].
