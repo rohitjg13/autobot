@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Autobot – Project Summary</title>
+<style>
+@page { size: A4; margin: 18mm 16mm; }
+body { font: 10.5pt/1.45 -apple-system, "Helvetica Neue", Arial, sans-serif; color: #1d1d1f; }
+h1 { font-size: 24pt; margin: 0 0 4px; }
+h2 { font-size: 15pt; margin: 22px 0 6px; padding-bottom: 3px; border-bottom: 2px solid #2f6fdf; page-break-after: avoid; }
+h3 { font-size: 11.5pt; margin: 14px 0 4px; page-break-after: avoid; }
+.sub { color: #555; margin-bottom: 14px; }
+table { border-collapse: collapse; width: 100%; margin: 6px 0 10px; font-size: 9.5pt; page-break-inside: avoid; }
+th, td { border: 1px solid #ccc; padding: 4px 7px; text-align: left; vertical-align: top; }
+th { background: #eef3fc; }
+.math { background: #f6f7f9; border-left: 3px solid #2f6fdf; padding: 6px 10px; margin: 6px 0 10px;
+        font-family: "SF Mono", Menlo, monospace; font-size: 9.5pt; white-space: pre-wrap; page-break-inside: avoid; }
+.box { background: #fff8e6; border: 1px solid #f0d58a; padding: 6px 10px; margin: 8px 0; page-break-inside: avoid; }
+ul { margin: 4px 0 8px; padding-left: 20px; } li { margin: 2px 0; }
+pre.diagram { font: 9pt/1.3 Menlo, monospace; background: #f6f7f9; padding: 8px 10px; page-break-inside: avoid; }
+.pb { page-break-before: always; }
+</style></head><body>
+
+<h1>Autobot</h1>
+<div class="sub">An indoor robot that builds a map, drives itself, and takes orders in plain English.<br>
+Project summary for the presentation · November 2026</div>
+
+<h2>1. Overview</h2>
+<p>Autobot is a small four-wheel robot that:</p>
+<ul>
+  <li><b>Maps</b> a room with a spinning laser scanner (LiDAR), a technique called <b>SLAM</b> (Simultaneous Localization And Mapping).</li>
+  <li><b>Knows where it is</b> on that map and <b>drives itself</b> to a goal while avoiding obstacles (ROS 2 <b>Nav2</b>).</li>
+  <li><b>Understands language</b>: an AI model (LLM) turns sentences like "go to the door and tell me what you see" into robot actions, using a camera and a memory of past events.</li>
+</ul>
+<p>Software: <b>ROS 2 Jazzy</b> (Robot Operating System). About 70 commits over 8 days, all kept in a Git repository.</p>
+
+<h2>2. Hardware</h2>
+<table>
+<tr><th>Part</th><th>What it does</th></tr>
+<tr><td>Raspberry Pi 5 (4 GB)</td><td>On-robot computer: runs the sensor and motor drivers only</td></tr>
+<tr><td>MacBook (laptop)</td><td>Heavy computing over Wi-Fi: mapping, navigation, the AI, the visualization (RViz)</td></tr>
+<tr><td>Arduino Nano + L298N motor driver</td><td>Low-level motor control: speed (PID) loop and encoder counting</td></tr>
+<tr><td>4 DC gear motors, 86.5 mm wheels</td><td>Skid-steer drive: the 2 wheels on each side are driven together</td></tr>
+<tr><td>Optical wheel encoders (20-slot discs)</td><td>Count wheel rotation: 40 counts per wheel turn</td></tr>
+<tr><td>YDLIDAR X2</td><td>360° laser scanner, about 8 m range, ~11 scans/s, ~270 points per scan</td></tr>
+<tr><td>MPU-6500 IMU</td><td>Gyroscope (turn rate) and accelerometer, on the I2C bus</td></tr>
+<tr><td>Pi Camera Module 3 (imx708)</td><td>Images for the AI to "look" with, 640×360, autofocus</td></tr>
+<tr><td>Phone hotspot</td><td>Wi-Fi link between the Pi and the Mac</td></tr>
+</table>
+<p>Robot footprint: <b>19 cm long × 25 cm wide</b>. Top speed is capped at 0.5 m/s; it cruises at 0.35 m/s.</p>
+
+<h2>3. System architecture</h2>
+<pre class="diagram">
+ ┌──────────────── MacBook (heavy work) ────────────────┐
+ │  LLM agent (Gemini) ── tools: go_to, look, turn,     │
+ │   │                    move, save_place, recall      │
+ │   ├── memory: SQLite + Qdrant (vector search)        │
+ │   ▼                                                  │
+ │  Nav2 (planner, controller, AMCL)   slam_toolbox     │
+ │  RViz (live view)   web dashboard (chat, camera)     │
+ └───────────────▲──────────── Wi-Fi (DDS) ─────────────┘
+                 │  /scan  /odom  /tf  /imu  /camera     ▲ /cmd_vel
+ ┌───────────────┴──── Raspberry Pi 5 (drivers) ────────┴┐
+ │  LiDAR driver · IMU node · camera node · EKF          │
+ │  ros2_control diff-drive ── serial ── Arduino Nano    │
+ └───────────────────────────────────────────┬───────────┘
+                                 PWM / encoders│
+                                   L298N + 4 motors
+</pre>
+<p><b>Why split it?</b> The Pi 5 can't run mapping, navigation and AI at once, and it had power problems. The Mac does the heavy work. The Pi only reads sensors and drives motors, so a Pi crash can't corrupt the AI's memory.</p>
+
+<h2>4. How it works, step by step</h2>
+<h3>4.1 Motor control (Arduino)</h3>
+<ul>
+  <li>The Pi sends a target wheel speed. The Arduino measures the actual speed from the encoders and adjusts the motor power with a <b>PID controller</b>, which corrects in proportion to the speed error.</li>
+  <li>Tuned gains: Kp = 100, Ki = Kd = 0. Motors don't turn below PWM ≈ 140, so the PID output starts at 140.</li>
+</ul>
+<h3>4.2 Odometry: how far did the wheels move?</h3>
+<div class="math">distance per encoder count = π × wheel diameter / counts per turn
+                            = π × 86.5 mm / 40 = 6.79 mm</div>
+<p><b>Differential-drive kinematics</b> turn wheel speeds into robot motion. Here v is forward speed, ω is turn rate, and b is the track width (distance between the left and right wheels):</p>
+<div class="math">v = (v_R + v_L) / 2          ω = (v_R − v_L) / b
+v_L = v − ω·b/2              v_R = v + ω·b/2
+Effective track width b = 0.253 m (measured with the gyro;
+the physical spacing is 0.225 m, but skid-steer wheels slide on turns)</div>
+
+<h3>4.3 Sensor fusion: EKF</h3>
+<ul>
+  <li>An <b>Extended Kalman Filter</b> (robot_localization) combines the <b>wheel speed</b> (forward motion) and the <b>gyro</b> (turning).</li>
+  <li>Heading comes from the gyro only, because skid-steer wheels slip during turns and give the wrong rotation.</li>
+  <li>The gyro has a small constant error called <b>bias</b>, which makes the heading drift. It's measured automatically at every start, over 2 s with the robot still:</li>
+</ul>
+<div class="math">heading θ(t) = Σ (ω_gyro − bias) · Δt
+uncorrected bias 0.0093 rad/s → 0.53°/s → 32° of error per minute!</div>
+<p>Gyro accuracy was verified: a near-360° spin read 353° on the gyro, but only 343° on the wheels (slip).</p>
+
+<h3>4.4 Heading hold: driving straight</h3>
+<p>Skid steer drifts sideways, so when the robot is told to go straight, a small controller holds the gyro heading:</p>
+<div class="math">ω_correction = K × (θ_target − θ_now),   K = 4,  capped at ±0.8 rad/s</div>
+
+<h3>4.5 Mapping: SLAM</h3>
+<ul>
+  <li><b>slam_toolbox</b> matches each new laser scan against the map so far. That corrects the odometry and grows the map.</li>
+  <li>The map is an <b>occupancy grid</b>: 5 cm cells marked free, occupied or unknown, saved as an image (.pgm) and a settings file (.yaml).</li>
+  <li><b>Loop closure:</b> when the robot comes back to a place it has seen, slam recognizes it and straightens the whole map.</li>
+</ul>
+
+<h3>4.6 Localization: AMCL</h3>
+<ul>
+  <li><b>Adaptive Monte Carlo Localization</b> is a particle filter. It keeps hundreds of guesses ("particles") of the robot's position.</li>
+  <li>Each laser scan is compared against the map from every particle. Guesses that match survive and wrong ones die out, so the cloud shrinks onto the true position.</li>
+  <li>It needs a starting guess: the map's home point (0,0), or "2D Pose Estimate" clicked in RViz.</li>
+</ul>
+
+<h3>4.7 Navigation: Nav2</h3>
+<table>
+<tr><th>Piece</th><th>Job</th><th>Setting</th></tr>
+<tr><td>Global planner (NavFn)</td><td>Shortest path on the map</td><td>Dijkstra/A* on the costmap</td></tr>
+<tr><td>Controller (Regulated Pure Pursuit)</td><td>Follows the path by steering toward a point ahead</td><td>Cruise 0.35 m/s</td></tr>
+<tr><td>Costmaps</td><td>Mark walls plus a safety margin ("inflation")</td><td>Inflation 0.35 m</td></tr>
+<tr><td>Collision monitor</td><td>Hard stop if something is right in front</td><td>Box 30 cm ahead</td></tr>
+<tr><td>Goal checker</td><td>When is the robot "there"?</td><td>±25 cm, ±11° (0.2 rad)</td></tr>
+</table>
+
+<h3>4.8 The AI layer (LLM)</h3>
+<ul>
+  <li>Model: <b>Google Gemini</b> (free tier; OpenAI optional), through "tool calling". The model picks which robot function to run.</li>
+  <li>Tools: <b>go_to</b>(place), <b>save_place</b>(name), <b>list_places</b>, <b>where_am_i</b>, <b>turn</b>(degrees), <b>move</b>(meters), <b>look</b>(question), which takes a photo for the model to see, and <b>recall</b>(query).</li>
+  <li><b>Memory:</b> every command, trip and sighting goes into SQLite. Text embeddings go into <b>Qdrant</b>, a vector database, so "where did you see my backpack?" finds results by meaning, not exact words.</li>
+  <li>On arriving somewhere, the robot automatically looks around and remembers what it sees.</li>
+  <li>The <b>web dashboard</b> shows chat, live camera, saved places, memory, and a STOP button.</li>
+  <li>Safety: the AI never drives the motors directly. It only gives goals to Nav2, which plans and avoids obstacles.</li>
+</ul>
+
+<h2 class="pb">5. Problems we hit and how we fixed them</h2>
+<table>
+<tr><th>Problem</th><th>Cause</th><th>Fix</th></tr>
+<tr><td>Pi crashed when motors started</td><td>Motor inrush current dragged the power down</td><td>Soft-start speed ramp</td></tr>
+<tr><td>Robot curved right on straights</td><td>Skid steer slips unevenly; one encoder over-counted</td><td>Gyro heading hold; use the reliable encoder only</td></tr>
+<tr><td>Robot wouldn't start turning</td><td>Motors stall below ~0.27 m/s per wheel</td><td>Minimum speeds above the stall; spin at ≥ 2.1 rad/s</td></tr>
+<tr><td>Map drawn like a starburst</td><td>Stale gyro bias; heading target drifted while parked</td><td>Measure gyro bias at every start; forget the target after 3 s idle</td></tr>
+<tr><td>Nav2 stopped constantly</td><td>LiDAR saw the robot's own body at 10 cm</td><td>Ignore ranges under 13 cm</td></tr>
+<tr><td>Map front/back, then left/right swapped</td><td>LiDAR mounted backwards; spins clockwise</td><td>Rotate 180° in the robot model; LiDAR "inverted" setting</td></tr>
+<tr><td>Mac and Pi couldn't see each other</td><td>Phone hotspot blocks multicast discovery</td><td>Direct (unicast) discovery list; tuned message sizes</td></tr>
+<tr><td>Navigation transforms stalled ~3 s</td><td>Lost Wi-Fi packets</td><td>Faster resend (0.1 s heartbeat)</td></tr>
+<tr><td>Pi unreachable after a reboot</td><td>Hotspot gave the Pi a new address</td><td>Try every hotspot address; use the name autobot.local</td></tr>
+<tr><td>Heading spun by itself in RViz</td><td>Loose IMU wires: I2C dropouts under motor vibration</td><td>Auto-restart the IMU node; glue and remount the wires</td></tr>
+<tr><td>Lab map's far walls rotated</td><td>Big open room: few, far, thin LiDAR targets</td><td>Map close to walls, slowly, and close the loop (see 6.2)</td></tr>
+</table>
+
+<h2>6. Some numbers and technicals</h2>
+<h3>6.1 Why the motors force fast turns</h3>
+<div class="math">each wheel needs ≥ 0.27 m/s to move  (motor stall)
+in-place spin: wheel speed = ω × b/2
+ω_min = 2 × 0.27 / 0.253 ≈ 2.1 rad/s ≈ 120°/s
+→ spins overshoot by ~5–10°, so the final heading tolerance is ±11°</div>
+<h3>6.2 Why big rooms map worse</h3>
+<div class="math">LiDAR angular resolution = 360° / 270 points ≈ 1.33°
+gap between points at distance d = d × 1.33° (in radians)
+  at 1 m: 2.3 cm     at 6 m: 14 cm
+small heading error Δθ → wall shift at distance d = d × sin(Δθ)
+  3° error, wall 16 m away → 16 × sin 3° ≈ 0.84 m</div>
+<p>That's why the far ends of a big room look rotated while the middle stays sharp. Near walls give dense points and accurate matching.</p>
+<h3>6.3 Key settings</h3>
+<table>
+<tr><th>Setting</th><th>Value</th></tr>
+<tr><td>Map resolution</td><td>5 cm per cell</td></tr>
+<tr><td>Max LiDAR range used</td><td>8 m (min 0.13 m)</td></tr>
+<tr><td>Wheel radius / effective track</td><td>43.25 mm / 0.253 m</td></tr>
+<tr><td>Speed limits</td><td>0.5 m/s, 3 rad/s</td></tr>
+<tr><td>Goal tolerance</td><td>25 cm, 11°</td></tr>
+<tr><td>Control rates</td><td>EKF 30 Hz, IMU 100 Hz, controller 30 Hz</td></tr>
+</table>
+
+<h2>7. Results</h2>
+<ul>
+  <li>Built clean maps of a 15.6 × 3.9 m corridor. Partial maps of an 18 × 17 m lab: the middle is good, the far walls rotate.</li>
+  <li>Autonomous navigation to clicked goals, with obstacle avoidance and an emergency front stop.</li>
+  <li>Final position within ~25 cm and heading within ~11°.</li>
+  <li>Gyro heading accurate to about 1–2%.</li>
+  <li>AI control: named places, "go to", "turn", "move", camera questions, and memory recall, from a web dashboard.</li>
+</ul>
+
+<h2>8. Future improvements</h2>
+<table>
+<tr><th>Upgrade</th><th>Benefit</th></tr>
+<tr><td>Better LiDAR (LDROBOT LD19 / RPLIDAR C1, ~12 m)</td><td>Denser, longer scans: much better maps of big rooms</td></tr>
+<tr><td>2 drive wheels + caster instead of skid steer</td><td>Wheels roll instead of sliding on turns: accurate odometry</td></tr>
+<tr><td>Encoder gear motors (JGB37-520, Pololu 37D) or smart servos</td><td>Smooth low speeds, no stall, precise slow turns</td></tr>
+<tr><td>Soldered IMU, short twisted wires</td><td>No more I2C dropouts under vibration</td></tr>
+<tr><td>Remember the last position / AprilTag markers</td><td>The robot finds itself on the map without manual setup</td></tr>
+<tr><td>5 V / 5 A Pi power supply</td><td>No brownouts when motors start</td></tr>
+</table>
+
+<h2>9. Tech stack</h2>
+<p>ROS 2 Jazzy · slam_toolbox · Nav2 (AMCL, NavFn, Regulated Pure Pursuit, collision monitor) · robot_localization (EKF) · ros2_control with diffdrive_arduino · Fast DDS · Arduino (C++ firmware) · Python · Google Gemini API · SQLite · Qdrant · RViz · Git.</p>
+
+</body></html>
