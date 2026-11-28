@@ -70,9 +70,39 @@ Project summary for the presentation · November 2026</div>
 <h2>4. How it works, step by step</h2>
 <h3>4.1 Motor control (Arduino)</h3>
 <ul>
-  <li>The Pi sends a target wheel speed. The Arduino measures the actual speed from the encoders and adjusts the motor power with a <b>PID controller</b>, which corrects in proportion to the speed error.</li>
-  <li>Tuned gains: Kp = 100, Ki = Kd = 0. Motors don't turn below PWM ≈ 140, so the PID output starts at 140.</li>
+  <li>The Pi sends a target wheel speed. The Arduino measures the actual speed from the encoders and adjusts the motor power with a <b>PID controller</b>: one loop per side, and each side drives its 2 motors in parallel.</li>
+  <li>Speed is measured in <b>encoder ticks per 0.1 s frame</b>. 1 tick = 6.79 mm, so 1 tick/frame ≈ 6.8 cm/s.</li>
 </ul>
+<table>
+<tr><th>Parameter</th><th>Value</th><th>Meaning</th></tr>
+<tr><td>Kp</td><td>100</td><td>Proportional gain</td></tr>
+<tr><td>Ki / Kd</td><td>0 / 0</td><td>Integral and derivative off (see why below)</td></tr>
+<tr><td>Ko</td><td>50</td><td>Output divisor: effective gain Kp/Ko = 2</td></tr>
+<tr><td>minPwm</td><td>140</td><td>Motors don't turn below PWM ~120–140 (dead zone)</td></tr>
+<tr><td>Loop rate</td><td>10 Hz</td><td>One update every 0.1 s</td></tr>
+<tr><td>PWM range</td><td>0–255</td><td>8-bit Arduino PWM to the L298N driver</td></tr>
+</table>
+<div class="math">error e      = target_ticks − measured_ticks        (per 0.1 s frame)
+Δoutput      = (Kp·e − Kd·Δmeasured + Σ Ki·e) / Ko
+output       = output_previous + Δoutput           ← incremental (velocity) form
+output clamped to ±255, then mapped past the dead zone:
+PWM          = 140 + |output| × (255 − 140) / 255</div>
+<p><b>Why Ki = Kd = 0 works:</b> the firmware uses the <i>incremental</i> PID form, which adds each correction to the previous output. With Kp alone, the output keeps growing while there's an error and holds once the error is zero, so it already acts like an integral controller with no steady-state error. Kd is off because the encoders are coarse (40 ticks/turn at 10 Hz), so the derivative would be mostly noise.</p>
+<p><b>How it was tuned:</b></p>
+<ul>
+  <li>Wheels lifted first, with all 4 encoders; then re-checked on the floor.</li>
+  <li>Found the dead zone and set minPwm = 140, so small outputs don't just hum.</li>
+  <li>Raised Kp until it tracked well without oscillating.</li>
+  <li>Tried Ki = 10: it closed the gap at top speed, but made slow speeds noisy, so it went back to 0.</li>
+</ul>
+<table>
+<tr><th>Target (ticks/s)</th><th>Measured left / right</th></tr>
+<tr><td>40</td><td>38 / 38</td></tr>
+<tr><td>60</td><td>59 / 63</td></tr>
+<tr><td>90</td><td>80 / 90 (left tops out ~85 ticks/s ≈ 0.58 m/s)</td></tr>
+</table>
+<p><b>Limits:</b> the single-channel encoders can't sense direction (it comes from the command), there's ±1 tick (±6.8 cm/s) of speed noise, and the motors stall below ~0.27 m/s. Quadrature encoders with a 50–100 Hz loop would allow full PID and smooth crawling.</p>
+<p><b>Other control loops:</b> heading hold (a P-controller, K = 4), Nav2's Regulated Pure Pursuit (path following), and the EKF (a state estimator, not a controller).</p>
 <h3>4.2 Odometry: how far did the wheels move?</h3>
 <div class="math">distance per encoder count = π × wheel diameter / counts per turn
                             = π × 86.5 mm / 40 = 6.79 mm</div>
