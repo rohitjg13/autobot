@@ -68,6 +68,19 @@ Project summary for the presentation · November 2026</div>
 <p><b>Why split it?</b> The Pi 5 can't run mapping, navigation and AI at once, and it had power problems. The Mac does the heavy work. The Pi only reads sensors and drives motors, so a Pi crash can't corrupt the AI's memory.</p>
 
 <h2>4. How it works, step by step</h2>
+<h3>4.0 Why an Arduino Nano for the encoders and motors?</h3>
+<p>The Nano is the robot's <b>reflexes</b>: it counts encoder pulses, runs the speed loop and drives the motors. The Pi is the <b>brain</b>: it sends speed targets over USB and never touches the motors directly.</p>
+<table>
+<tr><th>Reason</th><th>Explanation</th></tr>
+<tr><td>Real-time pulse counting</td><td>Encoder pulses are caught with <b>hardware interrupts</b> within microseconds. Linux on the Pi can pause a program for milliseconds (Wi-Fi, ROS, camera), so pulses would be missed and odometry would drift.</td></tr>
+<tr><td>Steady control timing</td><td>The PID loop runs exactly every 0.1 s on the Nano because nothing competes for it. On the Pi, the timing would jitter with CPU load.</td></tr>
+<tr><td>5 V vs 3.3 V</td><td>The encoders and motor driver use 5 V signals, and the Pi's pins are 3.3 V only, so a direct connection could damage the Pi. The Nano is 5 V native: no level shifters.</td></tr>
+<tr><td>Safety</td><td>If the Pi crashes or Wi-Fi drops, the Nano stops the motors by itself 2 s after the last command.</td></tr>
+<tr><td>Isolation</td><td>The noisy motor electronics connect to a cheap, replaceable board. The Pi sees one clean USB cable.</td></tr>
+<tr><td>Proven software</td><td>ros_arduino_bridge firmware plus the ROS 2 diffdrive_arduino driver: a standard combination, with no custom low-level driver needed.</td></tr>
+</table>
+<p>Could the Pi do it alone? Yes, with pigpio and level shifters, but with worse timing, risk to the Pi, and no independent safety stop. Splitting the fast, simple real-time work (microcontroller) from the smart, heavy work (computer) is standard robot design.</p>
+
 <h3>4.1 Motor control (Arduino)</h3>
 <ul>
   <li>The Pi sends a target wheel speed. The Arduino measures the actual speed from the encoders and adjusts the motor power with a <b>PID controller</b>: one loop per side, and each side drives its 2 motors in parallel.</li>
