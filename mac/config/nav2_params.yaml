@@ -6,7 +6,7 @@
 #   linear  0.28..0.5 m/s
 #   spin in place needs each side >= 0.27 m/s -> >= 0.27/0.1265 = ~2.1 rad/s (track 0.253 m)
 # Footprint is defined once (YAML anchor &footprint in local_costmap): measured 19 x 25 cm.
-# Wi-Fi + an undervolting Pi: transform tolerances / timeouts are deliberately generous.
+# Wi-Fi link: transform tolerances / timeouts are deliberately generous.
 # Robot takes unstamped geometry_msgs/Twist on /cmd_vel: enable_stamped_cmd_vel: false
 # everywhere (Jazzy default is false; set explicitly so a Kilted upgrade can't flip it).
 # Chain: controller/behaviors -> cmd_vel_nav -> velocity_smoother -> cmd_vel_smoothed
@@ -327,7 +327,8 @@ velocity_smoother:
     # stall floor lives in the controller (RPP min speeds) and deadband_velocity below.
     max_velocity: [0.5, 0.0, 2.6]     # MOTOR: top ~0.58 m/s; 2.6 rad/s = 0.33 m/s per wheel
     min_velocity: [-0.5, 0.0, -2.6]   # MOTOR: mirror max (right turns were capped at 2.0 = stall)
-    max_accel: [0.8, 0.0, 4.0]        # MOTOR: gentle; motor inrush browns out the Pi
+    max_accel: [2.0, 0.0, 10.0]       # MOTOR: Pi on its own power bank since 2026-11-28, so no inrush brownout;
+                                      # quick ramp spends less time in the < 0.27 m/s stall band (was 0.8 / 4.0)
     max_decel: [-10.0, 0.0, -30.0]    # MOTOR: stop at once; a ramped stop crosses the stall band and hooks right
     odom_topic: "/odometry/filtered"
     odom_duration: 0.1

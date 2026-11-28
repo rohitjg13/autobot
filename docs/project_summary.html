@@ -43,6 +43,7 @@ Project summary for the presentation · November 2026</div>
 <tr><td>MPU-6500 IMU</td><td>Gyroscope (turn rate) and accelerometer, on the I2C bus</td></tr>
 <tr><td>Pi Camera Module 3 (imx708)</td><td>Images for the AI to "look" with, 640×360, autofocus</td></tr>
 <tr><td>Phone hotspot</td><td>Wi-Fi link between the Pi and the Mac</td></tr>
+<tr><td>Separate power bank for the Pi</td><td>Keeps the Pi powered independently of the motor battery</td></tr>
 </table>
 <p>Robot footprint: <b>19 cm long × 25 cm wide</b>. Top speed is capped at 0.5 m/s; it cruises at 0.35 m/s.</p>
 
@@ -132,7 +133,7 @@ uncorrected bias 0.0093 rad/s → 0.53°/s → 32° of error per minute!</div>
 <h2 class="pb">5. Problems we hit and how we fixed them</h2>
 <table>
 <tr><th>Problem</th><th>Cause</th><th>Fix</th></tr>
-<tr><td>Pi crashed when motors started</td><td>Motor inrush current dragged the power down</td><td>Soft-start speed ramp</td></tr>
+<tr><td>Pi crashed when motors started</td><td>Motor inrush current dragged the power down</td><td>Soft-start ramp at first; final fix: the Pi on its own power bank, so starts can be quick again</td></tr>
 <tr><td>Robot curved right on straights</td><td>Skid steer slips unevenly; one encoder over-counted</td><td>Gyro heading hold; use the reliable encoder only</td></tr>
 <tr><td>Robot wouldn't start turning</td><td>Motors stall below ~0.27 m/s per wheel</td><td>Minimum speeds above the stall; spin at ≥ 2.1 rad/s</td></tr>
 <tr><td>Map drawn like a starburst</td><td>Stale gyro bias; heading target drifted while parked</td><td>Measure gyro bias at every start; forget the target after 3 s idle</td></tr>
@@ -186,7 +187,6 @@ small heading error Δθ → wall shift at distance d = d × sin(Δθ)
 <tr><td>Encoder gear motors (JGB37-520, Pololu 37D) or smart servos</td><td>Smooth low speeds, no stall, precise slow turns</td></tr>
 <tr><td>Soldered IMU, short twisted wires</td><td>No more I2C dropouts under vibration</td></tr>
 <tr><td>Remember the last position / AprilTag markers</td><td>The robot finds itself on the map without manual setup</td></tr>
-<tr><td>5 V / 5 A Pi power supply</td><td>No brownouts when motors start</td></tr>
 </table>
 
 <h2>9. Tech stack</h2>

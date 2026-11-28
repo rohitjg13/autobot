@@ -34,11 +34,11 @@ diff_drive_controller:
     # set the Mac's Nav2 min rotation speed to ~2.2 rad/s.
     linear.x.max_velocity: 0.5
     linear.x.min_velocity: -0.5
-    linear.x.max_acceleration: 1.0
+    linear.x.max_acceleration: 2.0   # was 1.0; Pi on separate power, cross the stall band fast
     # Stop at once: a ramped stop crosses the stall band (< ~0.27 m/s) and one side stalls first, so the
     # robot hooks right as it stops. Braking needs no soft start (inrush is only a problem when starting).
     linear.x.max_deceleration: -10.0  # Jazzy: <= 0
     angular.z.max_velocity: 3.0  # wheel 0.38 m/s
     angular.z.min_velocity: -3.0
-    angular.z.max_acceleration: 6.0
+    angular.z.max_acceleration: 12.0  # was 6.0; 0 -> 2.2 rad/s in ~0.2 s
     angular.z.max_deceleration: -30.0
